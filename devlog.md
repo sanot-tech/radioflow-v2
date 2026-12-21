@@ -72,8 +72,9 @@ RF_HOST=127.0.0.1 RF_PORT=8787 cargo run --release --bin radioflow-relay
 ## 5. How to verify it
 ```bash
 cargo fmt --all -- --check
-cargo clippy --offline --all-targets -- -D warnings
+cargo clippy --offline --all-targets --all-features -- -D warnings
 cargo test --offline --all-targets        # 415 tests
+cargo build --offline --features cdp --bin rf-cdp
 ./target/debug/rf-cdp --url http://127.0.0.1:8787 --out artifacts/screenshots
 ```
 Expected: 415 Rust tests pass; CDP prints `TOTAL checks=489 failed=0` and writes

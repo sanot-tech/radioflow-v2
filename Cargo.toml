@@ -18,6 +18,11 @@ path = "src/main.rs"
 [[bin]]
 name = "rf-cdp"
 path = "src/bin/rf-cdp.rs"
+required-features = ["cdp"]
+
+[features]
+default = []
+cdp = ["dep:chromiumoxide"]
 
 [dependencies]
 axum = "0.8.9"
@@ -35,7 +40,7 @@ hmac = "0.12.1"
 sha2 = "0.10.9"
 hex = "0.4.3"
 base64 = "0.22.1"
-chromiumoxide = { version = "0.7.0", default-features = false, features = ["tokio-runtime"] }
+chromiumoxide = { version = "0.7.0", default-features = false, features = ["tokio-runtime"], optional = true }
 
 [dev-dependencies]
 tower = { version = "0.5.3", features = ["util"] }

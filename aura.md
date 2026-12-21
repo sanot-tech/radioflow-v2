@@ -20,7 +20,7 @@ Full evidence: `artifacts/screenshots/report.json`, `cargo test` output, guards 
 
 ## Totals (measured)
 
-- Rust tests passed: **415** across 18 test binaries.
+- Rust tests passed: **415** across 17 test binaries.
 - Native CDP checks passed: **489 / 489** (0 failed) across 3 devices.
 - File guards: **300+** invariants (see `tests/test-guards.rs`); 0 failures.
 - Banned timer calls in production `src/` + `ui/`: **0**.

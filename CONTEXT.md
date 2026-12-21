@@ -42,8 +42,9 @@ MMORPG-style browser persistence, and a lightweight YouTube enhancer extension.
 
 ```bash
 cargo fmt --all -- --check
-cargo clippy --offline --all-targets -- -D warnings
+cargo clippy --offline --all-targets --all-features -- -D warnings
 cargo test --offline --all-targets
 RF_PORT=8787 cargo run --release --bin radioflow-relay
+cargo build --offline --features cdp --bin rf-cdp
 ./target/debug/rf-cdp --url http://127.0.0.1:8787 --out artifacts/screenshots
 ```

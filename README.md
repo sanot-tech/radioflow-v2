@@ -155,15 +155,16 @@ plus station cards. Chat history and draft persist in the browser.
 
 ```bash
 cargo fmt --all -- --check
-cargo clippy --offline --all-targets -- -D warnings
+cargo clippy --offline --all-targets --all-features -- -D warnings
 cargo test --offline --all-targets
+cargo build --offline --features cdp --bin rf-cdp
 # live relay + native CDP screenshots/audit:
 (RF_PORT=8787 ./target/debug/radioflow-relay & echo $! > artifacts/relay.pid)
 ./target/debug/rf-cdp --url http://127.0.0.1:8787 --out artifacts/screenshots
 ```
 
 Latest verified results (2026-12-21):
-- **415 Rust tests passed** across 18 test binaries (laws, API/static, guards,
+- **415 Rust tests passed** across 17 test binaries (laws, API/static, guards,
   UI contract, CDP report, extension, tone DSP).
 - **489 CDP checks passed, 0 failed** across desktop/tablet/mobile; real audio
   graph built (`fftSize=1024`, 512 bins), real stream playing, EQ opened, chat
@@ -178,10 +179,12 @@ Latest verified results (2026-12-21):
 - **Production:** run the Rust binary behind HTTPS reverse proxy, or on a
   container/platform that supports long-lived HTTP streaming. Internal proxy to
   relay can use a Unix domain socket; no self-HTTP calls.
-- **Vercel:** useful for previews and static UI; the old Vercel serverless stream
-  died at a measured 302.96 s, so the audio relay needs a runtime/container that
-  truly supports long-lived streaming (or a separate persistent relay host). Use
-  `window.RF_RELAY_URL` in a static preview config to point at a public relay.
+- **Vercel:** the repo ships a root `Dockerfile` for Vercel Container Functions
+  (Fluid compute with HTTP response streaming): the relay binds `0.0.0.0:$PORT`
+  automatically when `PORT` is injected. Deploy with `vercel deploy --prod` or
+  connect the GitHub repo. The old serverless stream died at a measured 302.96 s;
+  streaming duration on the container runtime is verified during deployment. For a
+  static-only preview, use `window.RF_RELAY_URL` to point at a public relay.
 - **YouTube extension:** load `extension/youtube` unpacked in Chrome (see
   `extension/youtube/README.md`). No permissions beyond `storage`; network-free.
 

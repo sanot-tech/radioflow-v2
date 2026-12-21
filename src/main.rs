@@ -19,8 +19,13 @@ fn env_or(key: &str, default: &str) -> String {
 #[tokio::main]
 async fn main() -> Result<(), Box<dyn std::error::Error>> {
     tracing_subscriber::registry().with(EnvFilter::try_from_default_env().unwrap_or_else(|_| EnvFilter::new("info"))).with(fmt::layer().with_target(false).compact()).init();
-    let host = env_or("RF_HOST", "127.0.0.1");
-    let port: u16 = env_or("RF_PORT", "8787").parse().unwrap_or(8787);
+    // Container platforms (Vercel Docker Functions) provide PORT and expect 0.0.0.0.
+    // Local runs keep 127.0.0.1:8787 unless RF_HOST/RF_PORT are set explicitly.
+    let injected_port = std::env::var("PORT").ok();
+    let default_host = if injected_port.is_some() { "0.0.0.0" } else { "127.0.0.1" };
+    let host = env_or("RF_HOST", default_host);
+    let raw_port = std::env::var("RF_PORT").unwrap_or_else(|_| injected_port.unwrap_or_else(|| "8787".to_owned()));
+    let port: u16 = raw_port.parse().unwrap_or(8787);
     let max_streams: usize = env_or("RF_MAX_STREAMS", "200").parse().unwrap_or(200);
     let secret = env_or("RF_TOKEN_SECRET", "radioflow-dev-secret-change-me");
     let net_client = reqwest::Client::builder().user_agent("RadioFlow/0.2").redirect(reqwest::redirect::Policy::limited(5)).build()?;
