@@ -31,6 +31,6 @@
 - [x] 5. Mirror dock, scroll buttons, endless scroll, stylized cards/player backdrop.
 - [x] 6. Event-driven reconnect on pause/end/stall/error, offline/online resume, auto-skip.
 - [x] 7. Optional AI gateway + local fallback; YouTube enhancer extension.
-- [x] 8. 447 Rust tests, 676 CDP checks (4 devices), 300+ guards, production VPS deploy
-      (`http://vps.invalid:8787`, isolated `radioflow-v2.service`) + Vercel container preview.
+- [x] 8. 447 Rust tests, 681 CDP checks (4 devices), 300+ guards, production VPS deploy
+      (private host, isolated `radioflow-v2.service`) + Vercel container preview.
 - [x] 9. Public GitHub repository, compact professional README, refreshed screenshots, v0.3.0 tag.

@@ -87,7 +87,7 @@ nuances (see `docs/audit/NUANCES.md`).
   reach the browser.
 - **YouTube extension** — `extension/youtube/` MV3 adapter using native Web Audio
   nodes, local toggle persistence and YouTube SPA events; no network, no tracking.
-- **Deployment** — production runs on the VPS at `http://vps.invalid:8787` as
+- **Deployment** — production runs on a private VPS (host address intentionally unpublished) as
   `radioflow-v2.service` with user `radioflow`, `/opt/radioflow/radioflow-relay`,
   `/etc/radioflow/radioflow.env` (secret token generated on server), port 8787,
   64 stream slots, 256 MB memory cap and 50% CPU quota. Existing server services
@@ -143,8 +143,8 @@ cargo test --offline --all-targets        # 447 tests
 cargo build --offline --features cdp --bin rf-cdp
 ./target/debug/rf-cdp --url http://127.0.0.1:8787 --out artifacts/screenshots
 ```
-Expected: 447 Rust tests pass; CDP prints `TOTAL checks=676 failed=0` for desktop,
-tablet, mobile and car (local relay and production VPS both verified); screenshots and `report.json` update; guards verify
+Expected: 447 Rust tests pass; CDP prints `TOTAL checks=681 failed=0` for desktop,
+tablet, mobile and car (local relay); screenshots and `report.json` update; guards verify
 passports, ≤100 lines, no timers and embedded files. See `aura.md`.
 
 ## 7. How to change it
@@ -186,4 +186,4 @@ passports, ≤100 lines, no timers and embedded files. See `aura.md`.
   artwork-backed stylized cards and player backdrop, Record & Download row, all
   Radio Browser genres/countries, signed image proxy, genre normalization/empty
   results fix, event-driven reconnect on pause/end/stall/error + offline/online
-  resume + auto-skip, car/phone/tablet layouts, 676 CDP checks.
+  resume + auto-skip, car/phone/tablet layouts, 681 CDP checks.

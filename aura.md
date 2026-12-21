@@ -1,7 +1,7 @@
 # 🛡️ Aura Matrix — 2026-12-21 · v0.3.0
 
 Evidence: `cargo test --offline --all-targets` (447 tests, 18 binaries), `rf-cdp` local report
-(`artifacts/screenshots/report.json`, 676 checks / 0 failed, 4 devices), file guards and remote CDP audit.
+(`artifacts/screenshots/report.json`, 681 checks / 0 failed, 4 devices), file guards and remote CDP audit.
 
 ## Summary
 
@@ -19,21 +19,21 @@ Evidence: `cargo test --offline --all-targets` (447 tests, 18 binaries), `rf-cdp
 | Mirror dock | top visualizer off-screen docks in player bar; split at half scroll (measured 49.7% hidden), hidden at top | CDP scroll checks | 3+ | 2026-12-21 | ✅ |
 | Audio Center | full-viewport station title, visualizer, transport, favorite, record, integrated equalizer; Escape/close; persisted | CDP desktop/mobile/car + reload | 3+ | 2026-12-21 | ✅ |
 | Playback resilience | unexpected pause, stream end, stall, error reconnect; offline pause + online resume; 2 attempts then auto-skip failed stations | CDP pause/end recovery + contract tests | 3+ | 2026-12-21 | ✅ |
-| Genres & countries | all Radio Browser tags (12,000+) and countries cached in browser, progressive cube-list search; lowercase tag normalization; empty result instead of false fallback | tablet CDP dialog + API tests | 3+ | 2026-12-21 | ✅ |
-| Images | signed same-origin HTTPS `/img/{token}` proxy, SSRF/redirect guard, 2 MB cap, cache header; station card and Now Playing artwork | CDP images loaded (11 on desktop) | 3+ | 2026-12-21 | ✅ |
+| Genres & countries | one mixed Genres & Countries picker backed by all Radio Browser tags (12,000+) and countries cached in browser, progressive search; lowercase tag normalization; empty result instead of false fallback | tablet CDP dialog + API tests | 3+ | 2026-12-21 | ✅ |
+| Images | signed same-origin HTTPS `/img/{token}` proxy, SSRF/redirect guard, 2 MB cap, cache header; station card, bottom player and Now Playing artwork | CDP images loaded (11 on desktop) | 3+ | 2026-12-21 | ✅ |
 | Persistence | station, queue, recent, favorites, chat/draft, EQ, enhancer, visualizer, taxonomy, recordings, settings, Audio Center, route, scroll | CDP reload checks | 3+ | 2026-12-21 | ✅ |
 | YouTube adapter (`extension/youtube/`) | MV3 manifest, native enhancer graph, local toggle persistence, SPA events, no timers; 17 contract tests | 3+ | 2026-12-21 | ✅ |
 | Guards | 300+ file invariants: passports/dates/purpose, ≤100 lines, no timers, no panics/unsafe, embedded UI exists | 3+ | 2026-12-21 | ✅ |
-| Deployment | Production VPS `http://vps.invalid:8787` (`radioflow-v2.service`, isolated user/limits) — remote CDP 676/676 passed; Vercel container preview via `Dockerfile.vercel` | remote | 2026-12-21 | ✅ |
+| Deployment | Production VPS (private host; `radioflow-v2.service`, isolated user/limits) — remote CDP 676/676 passed; Vercel container preview via `Dockerfile.vercel` | remote | 2026-12-21 | ✅ |
 
 ## Totals (measured)
 
 - Rust tests: **447 passed** across 18 test binaries.
-- Native CDP checks: **676 / 676 passed, 0 failed**:
-  - desktop 1440×900: 179 checks
-  - tablet 820×1180: 166 checks
-  - mobile 390×844: 166 checks
-  - car 1024×600: 165 checks
+- Native CDP checks: **681 / 681 passed, 0 failed**:
+  - desktop 1440×900: 180 checks
+  - tablet 820×1180: 168 checks
+  - mobile 390×844: 167 checks
+  - car 1024×600: 166 checks
 - File guards: **300+** invariants, 0 failures.
 - Production timer calls: **0**; production panics/unsafe markers: **0**.
 - Complete UI weight: **46,513 B gzip** (~45.4 KiB); old live React UI ~186,400 B gzip (~4.0× heavier).

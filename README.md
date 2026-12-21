@@ -2,7 +2,7 @@
 
 A focused internet radio player: classic station grid, live search and filters, persistent favorites, a unified **Now Playing + Equalizer** block, a full-screen **Audio Center**, and complete browser-side persistence.
 
-[Live production](http://vps.invalid:8787) · [Architecture](#architecture) · [Verification](#verification) · [Audit notes](docs/audit/NUANCES.md)
+[Live preview](https://radioflow-v2.vercel.app) · [Architecture](#architecture) · [Verification](#verification) · [Audit notes](docs/audit/NUANCES.md)
 
 ---
 
@@ -89,7 +89,7 @@ Server environment (see `.env.example`):
 
 ## Deployment
 
-- **Production VPS** — `http://vps.invalid:8787` runs the release binary as the isolated `radioflow-v2.service` systemd unit (user `radioflow`, 256 MB memory cap, 50% CPU quota, 64 stream slots, port 8787) alongside the server's existing services without touching them. All UI assets are embedded in the binary.
+- **Production VPS** — the release binary runs privately as the isolated `radioflow-v2.service` systemd unit (user `radioflow`, 256 MB memory cap, 50% CPU quota, 64 stream slots, port 8787) alongside the host's existing services without touching them. The host address is intentionally not published. All UI assets are embedded in the binary.
 - **Vercel Container Functions** — the repository also includes `Dockerfile.vercel`; the project uses the `container` framework setting and binds `0.0.0.0:$PORT` automatically for preview deployments.
 - **Streaming duration** — Vercel Hobby functions have a 300-second invocation limit. The client handles a clean stream end by reconnecting immediately (and skips to the next station if a station stays unavailable), so playback continues automatically. For zero-gap unlimited streaming, run the same Rust binary on a persistent host or a runtime without a per-invocation limit.
 - **YouTube extension** — load `extension/youtube` unpacked in Chrome; see [`extension/youtube/README.md`](extension/youtube/README.md).
@@ -111,7 +111,7 @@ Verified on 2026-12-21:
 | Check | Result |
 | --- | --- |
 | Rust test suite | **447 passed** across 18 test binaries |
-| Native CDP audit | **676 checks passed, 0 failed** on desktop 1440×900, tablet 820×1180, mobile 390×844, car 1024×600 |
+| Native CDP audit | **681 checks passed, 0 failed** on desktop 1440×900, tablet 820×1180, mobile 390×844, car 1024×600 |
 | File and architecture guards | **300+ invariants**: passports, dates, purpose, ≤100 lines, no timers, no panics/unsafe in production sources, embedded UI presence |
 | Playback recovery | Unexpected pause recovery, stream-end reconnect, offline/online resume, failed-station auto-skip, 8-mode visualizer cycle, infinite scroll, mirror dock split at 49.7% scroll, Audio Center open and reload persistence |
 | Frontend weight | **46,513 B gzip** complete UI (old live React bundle: ~186,400 B gzip, ~4.0× heavier) |
