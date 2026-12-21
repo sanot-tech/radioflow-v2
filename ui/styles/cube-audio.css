@@ -1,0 +1,26 @@
+/* 🧊 CUBE: audio-panel-style | 📅 2026-12-21 | 🎯 equalizer drawer, enhancer toggles, toasts, fps */
+.rf-eq-panel { position: relative; z-index: 110; }
+.rf-drawer { position: fixed; right: 16px; bottom: calc(var(--player-h) + 14px); z-index: 115; width: min(390px, calc(100vw - 24px)); max-height: min(650px, calc(100vh - var(--player-h) - 40px)); overflow: auto; background: linear-gradient(165deg, #0e1524, #070b13); border: 1px solid var(--line-strong); border-radius: 20px; box-shadow: var(--shadow); padding: 14px; }
+.rf-drawer-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+.rf-eq-bands { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 4px; align-items: end; padding: 8px 0 4px; }
+.rf-eq-band { display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 0; }
+.rf-eq-band input { width: 100%; min-width: 0; height: 108px; writing-mode: vertical-lr; direction: rtl; accent-color: var(--accent); }
+.rf-eq-band label { font-family: var(--mono); font-size: 9px; color: var(--dim); white-space: nowrap; }
+.rf-eq-band output { font-family: var(--mono); font-size: 9px; color: var(--muted); }
+.rf-eq-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 0; border-top: 1px solid var(--line); font-size: 12px; color: var(--muted); }
+.rf-eq-select { border: 1px solid var(--line-strong); background: #070b13; color: var(--text); border-radius: 9px; padding: 6px 8px; font-size: 12px; min-height: 36px; }
+.rf-toast-root { position: fixed; top: calc(var(--header-h) + 68px); right: 14px; z-index: 160; display: flex; flex-direction: column; gap: 8px; pointer-events: none; width: min(360px, calc(100vw - 28px)); }
+.rf-toast { pointer-events: auto; display: flex; align-items: center; gap: 10px; border: 1px solid var(--line-strong); background: rgba(9, 13, 22, 0.96); color: var(--text); border-radius: 13px; padding: 10px 12px; box-shadow: var(--shadow); font-size: 13px; animation: rf-toast-in 0.22s var(--ease) both, rf-toast-out 0.3s var(--ease) 4.2s forwards; }
+.rf-toast[data-kind="error"] { border-color: rgba(255, 107, 122, 0.55); }
+.rf-toast[data-kind="ok"] { border-color: rgba(78, 230, 168, 0.45); }
+.rf-toast button { margin-left: auto; border: 0; background: transparent; color: var(--muted); font-size: 16px; min-width: 28px; min-height: 28px; }
+@keyframes rf-toast-in { from { opacity: 0; transform: translateX(14px); } to { opacity: 1; transform: translateX(0); } }
+@keyframes rf-toast-out { to { opacity: 0; transform: translateX(14px); pointer-events: none; } }
+.rf-fps { position: fixed; top: 8px; right: 10px; z-index: 999; background: rgba(0,0,0,0.82); border: 1px solid rgba(255,197,110,0.45); border-radius: 8px; padding: 4px 7px; font-family: var(--mono); font-size: 11px; color: var(--warn); pointer-events: none; }
+.rf-volume-card { display: grid; gap: 14px; justify-items: center; padding: 6px 0; }
+.rf-volume-dial { width: 132px; height: 132px; border-radius: 50%; border: 1px solid rgba(124,156,255,0.4); background: radial-gradient(circle at 35% 25%, rgba(124,156,255,0.18), rgba(5,8,14,0.9)); display: grid; place-items: center; font-family: var(--mono); font-size: 20px; color: var(--text); }
+.rf-overlay { position: fixed; inset: 0; z-index: 150; background: rgba(2, 4, 8, 0.7); display: grid; place-items: start center; padding: 12vh 14px 16px; }
+.rf-overlay-card { width: min(620px, 100%); background: linear-gradient(165deg, var(--surface-2), var(--surface)); border: 1px solid var(--line-strong); border-radius: 18px; box-shadow: var(--shadow); padding: 14px; }
+.rf-search-results { margin-top: 10px; display: grid; gap: 6px; max-height: 52vh; overflow: auto; }
+.rf-search-item { display: flex; align-items: center; justify-content: space-between; gap: 10px; border: 1px solid var(--line); background: var(--tile); border-radius: 10px; padding: 9px 10px; text-align: left; font-size: 13px; }
+.rf-search-item[data-active="true"], .rf-search-item:hover { border-color: rgba(124,156,255,0.55); background: rgba(124,156,255,0.08); }

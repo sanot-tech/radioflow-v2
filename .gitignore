@@ -6,3 +6,6 @@
 *.log
 node_modules/
 .DS_Store
+
+/artifacts/relay.log
+/artifacts/relay.pid
