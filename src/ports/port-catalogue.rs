@@ -4,10 +4,10 @@
 //! 🔲 FACES: input → Query | output → stations | errors → String
 //! 🧬 KIND: Port | REPLACE: stub, local file, radio-browser all implement it
 //! 🧩 NEIGHBORS: radio-browser adapter, tests | ⚡ PATH: async on request event
-use std::future::Future;
-use std::pin::Pin;
 use crate::cubes::law::cube_query::Query;
 use crate::cubes::law::cube_station::Station;
+use std::future::Future;
+use std::pin::Pin;
 pub type CatFuture<'a> = Pin<Box<dyn Future<Output = Result<Vec<Station>, String>> + Send + 'a>>;
 pub trait Catalogue: Send + Sync {
     fn search<'a>(&'a self, query: Query) -> CatFuture<'a>;

@@ -13,11 +13,13 @@
 - Persist everything in browser under `radioflow.v2.*` (MMORPG-style).
 - All repository artifacts in English; open-source later (MIT).
 
-## Phases
-1. Line-by-line audit + feature parity (this commit).
-2. Rust laws/gates/pumps + unit/contract tests.
-3. Vanilla UI cubes + dark design + persistence store.
-4. Audio engine: 10-band EQ, exciter, enhancer, color-music visualizer.
-5. Smart AI chat (Kilo gateway + deterministic fallback).
-6. Native CDP screenshots/audits across devices; visual fixes.
-7. 500+ test cases, 300 guards, weights, README, release tag, deploy preview.
+## Phases — status
+- [x] 1. Line-by-line audit + feature parity (`docs/audit/`).
+- [x] 2. Rust laws/gates/pumps + unit/contract tests.
+- [x] 3. Vanilla UI cubes + dark design + persistence store.
+- [x] 4. Audio engine: 10-band EQ, exciter, enhancer, color-music visualizer.
+- [x] 5. Smart AI chat (Kilo gateway + deterministic fallback).
+- [x] 6. Native CDP screenshots/audits across devices; visual fixes; 489 checks.
+- [x] 7. 415 tests, 300+ guards, weight budget, README/devlog/aura, license.
+- [ ] 8. Vercel preview deployment verification (Rust runtime/container test) +
+      external relay host; final v1.0.0 tag after deploy check.

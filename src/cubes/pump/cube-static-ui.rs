@@ -72,10 +72,18 @@ fn reply(ct: &'static str, body: &'static str) -> Response {
     (StatusCode::OK, [(header::CONTENT_TYPE, ct), (header::CACHE_CONTROL, "no-cache")], body).into_response()
 }
 
-pub async fn index() -> Response { reply("text/html; charset=utf-8", FILES[0].2) }
-pub async fn favicon() -> Response { reply(FILES[1].1, FILES[1].2) }
-pub async fn manifest() -> Response { reply(FILES[2].1, FILES[2].2) }
-pub async fn service_worker() -> Response { reply(FILES[3].1, FILES[3].2) }
+pub async fn index() -> Response {
+    reply("text/html; charset=utf-8", FILES[0].2)
+}
+pub async fn favicon() -> Response {
+    reply(FILES[1].1, FILES[1].2)
+}
+pub async fn manifest() -> Response {
+    reply(FILES[2].1, FILES[2].2)
+}
+pub async fn service_worker() -> Response {
+    reply(FILES[3].1, FILES[3].2)
+}
 pub async fn asset(Path(path): Path<String>) -> Response {
     match find(&path) {
         Some((ct, body)) => reply(ct, body),

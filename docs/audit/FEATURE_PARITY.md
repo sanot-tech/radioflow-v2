@@ -22,3 +22,11 @@
 | New: real color-music visualizer cube grid | — | `cube-visualizer.js` | CDP + audio |
 | New: smart server-side AI chat (Kilo free models) | — | `cube-chat.js`, `cube-ai-kilo.rs` | mock + CDP |
 | New: full browser persistence (`radioflow.v2.*`) | partial | `cube-storage.js`, `cube-state.js` | CDP reload tests |
+
+## Verification status (2026-12-21)
+
+All rows above implemented and covered by 415 Rust tests + 489 native CDP checks
+(0 failed). Screenshots on desktop/tablet/mobile committed in `artifacts/screenshots/`.
+Persistence proven across reload: current station, volume, EQ panel, chat history,
+drafts and settings; `localStorage` keys `radioflow.v2.state` (+ `radioflow.v2.scroll`).
+YouTube enhancer adapter delivered under `extension/youtube/` with 17 contract tests.

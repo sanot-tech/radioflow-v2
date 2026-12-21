@@ -2,13 +2,14 @@
 mod support;
 use axum::body::Body;
 use axum::http::{Request, StatusCode, header};
-use tower::ServiceExt;
 use support::{test_app, test_state};
+use tower::ServiceExt;
 
 async fn get(app: axum::Router, path: &str) -> (StatusCode, axum::http::HeaderMap, Vec<u8>) {
     let req = Request::builder().method("GET").uri(path).body(Body::empty()).expect("req");
     let res = app.oneshot(req).await.expect("res");
-    let status = res.status(); let headers = res.headers().clone();
+    let status = res.status();
+    let headers = res.headers().clone();
     let body = axum::body::to_bytes(res.into_body(), 2 * 1024 * 1024).await.expect("body").to_vec();
     (status, headers, body)
 }
@@ -61,5 +62,11 @@ async fn relay_private_url_token_is_blocked() {
     assert_eq!(status, StatusCode::BAD_REQUEST);
     assert!(String::from_utf8_lossy(&body).contains("blocked"));
 }
-trait IntoRouter { fn into_router_for_test(self) -> axum::Router; }
-impl IntoRouter for radioflow::AppState { fn into_router_for_test(self) -> axum::Router { radioflow::build_router(self) } }
+trait IntoRouter {
+    fn into_router_for_test(self) -> axum::Router;
+}
+impl IntoRouter for radioflow::AppState {
+    fn into_router_for_test(self) -> axum::Router {
+        radioflow::build_router(self)
+    }
+}

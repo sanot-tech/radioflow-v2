@@ -7,6 +7,5 @@
 #[must_use]
 pub fn is_audio_content_type(ct: &str) -> bool {
     let head = ct.split(';').next().unwrap_or("").trim().to_ascii_lowercase();
-    head.starts_with("audio/")
-        || matches!(head.as_str(), "application/ogg" | "application/octet-stream" | "video/mp2t")
+    head.starts_with("audio/") || matches!(head.as_str(), "application/ogg" | "application/octet-stream" | "video/mp2t")
 }

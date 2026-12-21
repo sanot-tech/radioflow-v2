@@ -1,34 +1,49 @@
 # 🗺️ RadioFlow v2 — Context Map
 
-A cube-first, event-driven internet radio player: Rust relay, vanilla-JS interface,
-real-time 10-band equalizer + exciter/enhancer, real color-music visualizer,
-smart server-side AI chat, and MMORPG-style browser persistence.
+Dark, event-driven internet radio: Rust relay + vanilla-JS cube UI, real 10-band
+EQ + exciter/maximizer, real FFT color music, smart server-side Kilo AI chat,
+MMORPG-style browser persistence, and a lightweight YouTube enhancer extension.
 
 ## Where things live
 
 | Path | Purpose |
 |---|---|
-| `src/main.rs` | Process entry point (composition only) |
-| `src/lib.rs` | Router and public library surface |
-| `src/cubes/law/` | Pure laws: URL, SSRF, station, tokens, presets, chat intent |
-| `src/cubes/gate/` | Boundaries: radio-browser, Kilo AI, signed stream tokens |
-| `src/cubes/pump/` | Transport and UI delivery: relay, chat, static assets |
-| `src/ports/` | Contracts for replaceable neighbours |
-| `ui/cubes/` | One UI cube per file (vanilla ES modules) |
-| `ui/styles/` | One style cube per file |
-| `tests/` | Rust test suite (aura, guards, contracts) |
-| `src/bin/rf-cdp.rs` | Native CDP screenshot + UI audit runner (chromiumoxide) |
-| `docs/audit/` | Old-code line-by-line audit and feature parity |
-| `artifacts/screenshots/` | Device screenshots produced by `rf-cdp` |
-| `registry.md` | Cube registry: cube, path, date, status |
-| `aura.md` | Test matrix per cube |
-| `devlog.md` | Human-readable living book |
-| `plan.md` | Delivery plan and decisions |
+| `src/main.rs` | Process entry point (env + composition only) |
+| `src/lib.rs` | Library surface: `build_router`, `AppState` |
+| `src/cubes/law/` | Pure laws: station, query, SSRF, presets, chat intent/words/types/validation, audio format |
+| `src/cubes/gate/` | Boundaries: radio-browser + parser, HMAC token, station view, Kilo adapter + parse |
+| `src/cubes/pump/` | Transport: http router, stations/chat API, relay stream, static UI, tone, health |
+| `src/ports/` | `Catalogue`, `Assistant` contracts (stubs implement them in tests) |
+| `src/root/app.rs` | `AppState` injection, semaphore slots, in-flight counters |
+| `src/cdp/` | Native CDP device runner, helpers, JS checks/interactions |
+| `src/bin/rf-cdp.rs` | CLI: `--url`, `--out` → screenshots + `report.json` |
+| `ui/index.html` | Shell: landmarks, skip-link, hero, player, script module |
+| `ui/styles/` | Dark cube tokens + responsive CSS cubes |
+| `ui/cubes/` | One UI cube per file (state/storage, audio graph/engine, player, EQ, visualizer, chat, dialogs, home, ...) |
+| `ui/main.js` | Composition root |
+| `extension/youtube/` | MV3 YouTube enhancer adapter (`audio.js`, `content.js`, `manifest.json`) |
+| `tests/` | 415 Rust tests: laws, API/static, guards, UI contract, extension, CDP report, tone |
+| `artifacts/screenshots/` | Device screenshots + `report.json` (489 checks) |
+| `docs/audit/` | Old-code audit, nuance registry, feature parity |
+| `registry.md` | Every cube: name, path, date, status |
+| `aura.md` | Test evidence matrix, totals, replacement proofs |
+| `devlog.md` | Human-readable living book: what/why/how/verify/change/pitfalls/history |
+| `plan.md` | Delivery plan and completed phases |
 
 ## Rules in one screen
 
-- One cube = one file, small files, passport header with 🧊 / 📅 / 🎯.
+- One cube = one file, ≤100 lines, passport `🧊 CUBE / 📅 DATE / 🎯 PURPOSE`.
 - Event-driven, zero timers: no `sleep`, `timeout`, `setTimeout`, `setInterval`, polling.
-- All repository text is English (code, commits, docs, UI).
-- Everything the user can change persists in the browser, keyed by `radioflow.v2.*`.
-- External keys live only on the Rust server; never in UI or git.
+- All repository text is English. No secrets in UI or git; server env only.
+- Everything user-changeable persists in `localStorage` under `radioflow.v2.*`.
+- No fake visualizer data; no client provider keys; no open proxy.
+
+## Run / verify
+
+```bash
+cargo fmt --all -- --check
+cargo clippy --offline --all-targets -- -D warnings
+cargo test --offline --all-targets
+RF_PORT=8787 cargo run --release --bin radioflow-relay
+./target/debug/rf-cdp --url http://127.0.0.1:8787 --out artifacts/screenshots
+```

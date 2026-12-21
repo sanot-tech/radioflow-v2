@@ -4,10 +4,6 @@
 //! 🔲 FACES: input → AppState | output → axum Router | errors → none
 //! 🧬 KIND: Pump | REPLACE: routes can be added per cube without touching handlers
 //! 🧩 NEIGHBORS: all pump handlers, static UI | ⚡ PATH: static middleware, no timers
-use axum::extract::DefaultBodyLimit;
-use axum::routing::{get, post};
-use axum::Router;
-use tower_http::compression::CompressionLayer;
 use crate::cubes::pump::cube_chat_api;
 use crate::cubes::pump::cube_health;
 use crate::cubes::pump::cube_relay_stream;
@@ -15,6 +11,10 @@ use crate::cubes::pump::cube_static_ui;
 use crate::cubes::pump::cube_stations_api;
 use crate::cubes::pump::cube_tone;
 use crate::root::app::AppState;
+use axum::Router;
+use axum::extract::DefaultBodyLimit;
+use axum::routing::{get, post};
+use tower_http::compression::CompressionLayer;
 
 pub fn build_router(state: AppState) -> Router {
     Router::new()

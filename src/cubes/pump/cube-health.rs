@@ -4,10 +4,10 @@
 //! 🔲 FACES: input → GET /api/health | output → JSON counters | errors → none
 //! 🧬 KIND: Pump | REPLACE: health endpoint can grow fields; probes use ok only
 //! 🧩 NEIGHBORS: AppState | ⚡ PATH: sync, atomic semaphore read
+use crate::root::app::AppState;
 use axum::Json;
 use axum::extract::State;
 use serde_json::{Value, json};
-use crate::root::app::AppState;
 
 pub async fn handle(State(state): State<AppState>) -> Json<Value> {
     Json(json!({

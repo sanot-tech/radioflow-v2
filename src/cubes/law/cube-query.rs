@@ -43,11 +43,16 @@ impl Query {
                 _ => "clickcount".to_owned(),
             };
         }
-        if !allowed.contains(&self.order.as_str()) { self.order = "clickcount".to_owned(); }
-        if !matches!(self.mode.as_str(), "top" | "trending" | "random" | "name") { self.mode = "default".to_owned(); }
+        if !allowed.contains(&self.order.as_str()) {
+            self.order = "clickcount".to_owned();
+        }
+        if !matches!(self.mode.as_str(), "top" | "trending" | "random" | "name") {
+            self.mode = "default".to_owned();
+        }
         self
     }
-    #[must_use] pub fn cache_key(&self) -> String {
+    #[must_use]
+    pub fn cache_key(&self) -> String {
         format!("{:?}|{:?}|{:?}|{}|{}|{}|{}", self.q, self.country, self.tag, self.order, self.limit, self.offset, self.mode)
     }
 }

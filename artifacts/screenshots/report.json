@@ -502,31 +502,6 @@
             "pass": true
           },
           {
-            "detail": "KRAL FM",
-            "name": "tile name: KRAL FM",
-            "pass": true
-          },
-          {
-            "detail": "",
-            "name": "tile play: KRAL FM",
-            "pass": true
-          },
-          {
-            "detail": "",
-            "name": "tile favorite: KRAL FM",
-            "pass": true
-          },
-          {
-            "detail": "3",
-            "name": "tile badges: KRAL FM",
-            "pass": true
-          },
-          {
-            "detail": "262x187",
-            "name": "tile box: KRAL FM",
-            "pass": true
-          },
-          {
             "detail": "BBC World Service",
             "name": "tile name: BBC World Service",
             "pass": true
@@ -552,6 +527,31 @@
             "pass": true
           },
           {
+            "detail": "KRAL FM",
+            "name": "tile name: KRAL FM",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "tile play: KRAL FM",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "tile favorite: KRAL FM",
+            "pass": true
+          },
+          {
+            "detail": "3",
+            "name": "tile badges: KRAL FM",
+            "pass": true
+          },
+          {
+            "detail": "262x157",
+            "name": "tile box: KRAL FM",
+            "pass": true
+          },
+          {
             "detail": "Nostalgie HQ",
             "name": "tile name: Nostalgie HQ",
             "pass": true
@@ -572,7 +572,7 @@
             "pass": true
           },
           {
-            "detail": "262x187",
+            "detail": "262x157",
             "name": "tile box: Nostalgie HQ",
             "pass": true
           },
@@ -597,7 +597,7 @@
             "pass": true
           },
           {
-            "detail": "262x187",
+            "detail": "262x157",
             "name": "tile box: Bollywood Gaane Purane",
             "pass": true
           },
@@ -622,7 +622,7 @@
             "pass": true
           },
           {
-            "detail": "262x187",
+            "detail": "262x157",
             "name": "tile box: Rai Radio",
             "pass": true
           },
@@ -647,7 +647,7 @@
             "pass": true
           },
           {
-            "detail": "262x187",
+            "detail": "262x157",
             "name": "tile box: RMC Info Talk Sport",
             "pass": true
           },
@@ -807,7 +807,7 @@
             "pass": true
           },
           {
-            "detail": "\"playing\"",
+            "detail": "playing",
             "name": "desktop real audio playing",
             "pass": true
           },
@@ -817,7 +817,7 @@
             "pass": true
           },
           {
-            "detail": "\"Switched the equalizer to the jazz preset.SMOOTH JAZZeasy listening · The United States Of…▶Smooth Jazz Loungejazz · Brazil▶IBIZA CHILLOUT LOUNGE Ambient Deep H\"",
+            "detail": "Playing the best match from 8 stations I found.SMOOTH JAZZeasy listening · The United States Of…▶Smooth Jazz Loungejazz · Brazil▶IBIZA CHILLOUT LOUNGE Ambient D",
             "name": "desktop chat replies",
             "pass": true
           },
@@ -837,7 +837,7 @@
             "pass": true
           },
           {
-            "detail": "\"d28420a4-eccf-47a2-ace1-088c7e7cb7e0\"",
+            "detail": "d28420a4-eccf-47a2-ace1-088c7e7cb7e0",
             "name": "desktop station restored",
             "pass": true
           },
@@ -855,11 +855,11 @@
             "fftSize": 1024,
             "ready": true
           },
-          "canvasBefore": 24410,
+          "canvasBefore": 27966,
           "chatMessages": 2,
           "chatOpen": true,
           "eqOpen": true,
-          "lastAssistant": "Switched the equalizer to the jazz preset.SMOOTH JAZZeasy listening · The United States Of…▶Smooth Jazz Loungejazz · Brazil▶IBIZA CHILLOUT LOUNGE Ambient Deep H",
+          "lastAssistant": "Playing the best match from 8 stations I found.SMOOTH JAZZeasy listening · The United States Of…▶Smooth Jazz Loungejazz · Brazil▶IBIZA CHILLOUT LOUNGE Ambient D",
           "playingPhase": "playing",
           "stationAfterChat": "d28420a4-eccf-47a2-ace1-088c7e7cb7e0",
           "volume": 0.55
@@ -1405,31 +1405,6 @@
             "pass": true
           },
           {
-            "detail": "KRAL FM",
-            "name": "tile name: KRAL FM",
-            "pass": true
-          },
-          {
-            "detail": "",
-            "name": "tile play: KRAL FM",
-            "pass": true
-          },
-          {
-            "detail": "",
-            "name": "tile favorite: KRAL FM",
-            "pass": true
-          },
-          {
-            "detail": "3",
-            "name": "tile badges: KRAL FM",
-            "pass": true
-          },
-          {
-            "detail": "379x157",
-            "name": "tile box: KRAL FM",
-            "pass": true
-          },
-          {
             "detail": "BBC World Service",
             "name": "tile name: BBC World Service",
             "pass": true
@@ -1452,6 +1427,31 @@
           {
             "detail": "379x157",
             "name": "tile box: BBC World Service",
+            "pass": true
+          },
+          {
+            "detail": "KRAL FM",
+            "name": "tile name: KRAL FM",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "tile play: KRAL FM",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "tile favorite: KRAL FM",
+            "pass": true
+          },
+          {
+            "detail": "3",
+            "name": "tile badges: KRAL FM",
+            "pass": true
+          },
+          {
+            "detail": "379x157",
+            "name": "tile box: KRAL FM",
             "pass": true
           },
           {
@@ -2243,31 +2243,6 @@
             "pass": true
           },
           {
-            "detail": "KRAL FM",
-            "name": "tile name: KRAL FM",
-            "pass": true
-          },
-          {
-            "detail": "",
-            "name": "tile play: KRAL FM",
-            "pass": true
-          },
-          {
-            "detail": "",
-            "name": "tile favorite: KRAL FM",
-            "pass": true
-          },
-          {
-            "detail": "3",
-            "name": "tile badges: KRAL FM",
-            "pass": true
-          },
-          {
-            "detail": "366x157",
-            "name": "tile box: KRAL FM",
-            "pass": true
-          },
-          {
             "detail": "BBC World Service",
             "name": "tile name: BBC World Service",
             "pass": true
@@ -2290,6 +2265,31 @@
           {
             "detail": "366x157",
             "name": "tile box: BBC World Service",
+            "pass": true
+          },
+          {
+            "detail": "KRAL FM",
+            "name": "tile name: KRAL FM",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "tile play: KRAL FM",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "tile favorite: KRAL FM",
+            "pass": true
+          },
+          {
+            "detail": "3",
+            "name": "tile badges: KRAL FM",
+            "pass": true
+          },
+          {
+            "detail": "366x157",
+            "name": "tile box: KRAL FM",
             "pass": true
           },
           {

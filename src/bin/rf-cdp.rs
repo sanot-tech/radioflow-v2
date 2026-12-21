@@ -2,7 +2,8 @@
 //! 🔲 FACES: input → --url/--out | output → PNGs + report.json + console summary | errors → exit code 1
 //! 🧬 KIND: Pump (audit) | REPLACE: device table can grow without touching checks
 //! 🧩 NEIGHBORS: cdp-device, rf-checks.js, cdp-extra.js | ⚡ PATH: CDP events + rAF waits, zero sleep/timeouts
-#[path = "../cdp/cdp-device.rs"] mod cdp_device;
+#[path = "../cdp/cdp-device.rs"]
+mod cdp_device;
 use std::path::PathBuf;
 
 fn arg(args: &[String], key: &str, default: &str) -> String {
@@ -31,13 +32,25 @@ async fn main() {
                 }
                 report.push(serde_json::json!({ "device": name, "width": width, "height": height, "result": result }));
             }
-            Err(error) => { eprintln!("[{name}] ERROR: {error}"); failed += 1; report.push(serde_json::json!({ "device": name, "error": error })); }
+            Err(error) => {
+                eprintln!("[{name}] ERROR: {error}");
+                failed += 1;
+                report.push(serde_json::json!({ "device": name, "error": error }));
+            }
         }
     }
     let summary = serde_json::json!({ "url": url, "checks": total, "failed": failed, "devices": report });
-    if let Err(error) = std::fs::create_dir_all(&out) { eprintln!("out dir error: {error}"); std::process::exit(1); }
+    if let Err(error) = std::fs::create_dir_all(&out) {
+        eprintln!("out dir error: {error}");
+        std::process::exit(1);
+    }
     let path = out.join("report.json");
-    if let Err(error) = std::fs::write(&path, serde_json::to_string_pretty(&summary).unwrap_or_default()) { eprintln!("report write error: {error}"); std::process::exit(1); }
+    if let Err(error) = std::fs::write(&path, serde_json::to_string_pretty(&summary).unwrap_or_default()) {
+        eprintln!("report write error: {error}");
+        std::process::exit(1);
+    }
     println!("TOTAL checks={total} failed={failed} report={}", path.display());
-    if failed > 0 { std::process::exit(1); }
+    if failed > 0 {
+        std::process::exit(1);
+    }
 }

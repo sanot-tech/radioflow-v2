@@ -2,12 +2,14 @@
 mod support;
 use axum::body::Body;
 use axum::http::{Request, StatusCode, header};
-use tower::ServiceExt;
 use support::test_app;
+use tower::ServiceExt;
 
 async fn request(method: &str, path: &str, body: Option<&str>) -> (StatusCode, axum::http::HeaderMap, Vec<u8>) {
     let mut builder = Request::builder().method(method).uri(path);
-    if body.is_some() { builder = builder.header(header::CONTENT_TYPE, "application/json"); }
+    if body.is_some() {
+        builder = builder.header(header::CONTENT_TYPE, "application/json");
+    }
     let req = builder.body(body.map_or_else(Body::empty, |b| Body::from(b.to_owned()))).expect("request");
     let res = test_app().oneshot(req).await.expect("response");
     let status = res.status();

@@ -8,7 +8,11 @@ pub const BAND_COUNT: usize = 10;
 pub const BAND_HZ: [u32; BAND_COUNT] = [31, 62, 125, 250, 500, 1000, 2000, 4000, 8000, 16000];
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub struct Preset { pub id: &'static str, pub name: &'static str, pub gains: [i8; BAND_COUNT] }
+pub struct Preset {
+    pub id: &'static str,
+    pub name: &'static str,
+    pub gains: [i8; BAND_COUNT],
+}
 
 pub const PRESETS: &[Preset] = &[
     Preset { id: "flat", name: "Flat", gains: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0] },
@@ -54,7 +58,9 @@ pub fn preset_for(genre: &str, tags: &str) -> &'static str {
         (&["bass", "drum and bass", "dnb"], "bass"),
     ];
     for (needles, id) in rules {
-        if needles.iter().any(|needle| hay.contains(needle)) { return id; }
+        if needles.iter().any(|needle| hay.contains(needle)) {
+            return id;
+        }
     }
     "flat"
 }

@@ -6,8 +6,13 @@ fn collect(dir: &Path, exts: &[&str], out: &mut Vec<PathBuf>) {
     if let Ok(entries) = fs::read_dir(dir) {
         for entry in entries.flatten() {
             let path = entry.path();
-            if path.is_dir() { collect(&path, exts, out); }
-            else if let Some(ext) = path.extension().and_then(|e| e.to_str()) && exts.contains(&ext) { out.push(path); }
+            if path.is_dir() {
+                collect(&path, exts, out);
+            } else if let Some(ext) = path.extension().and_then(|e| e.to_str())
+                && exts.contains(&ext)
+            {
+                out.push(path);
+            }
         }
     }
 }
@@ -21,7 +26,9 @@ fn file_cube_guards_cover_300_plus_invariants() {
     let mut guards: Vec<(String, bool, String)> = Vec::new();
     for path in &files {
         let rel = path.strip_prefix(root).unwrap_or(path).to_string_lossy().replace('\\', "/");
-        if rel.contains("rf-checks.js") || rel.contains("cdp-extra.js") { continue; }
+        if rel.contains("rf-checks.js") || rel.contains("cdp-extra.js") {
+            continue;
+        }
         let text = fs::read_to_string(path).unwrap_or_default();
         let lines = text.lines().count();
         let is_rs = rel.ends_with(".rs");
@@ -29,7 +36,9 @@ fn file_cube_guards_cover_300_plus_invariants() {
         guards.push((format!("{rel}|passport-name"), text.contains("🧊 CUBE"), rel.clone()));
         guards.push((format!("{rel}|passport-date"), text.contains("📅 DATE: 2026-12-21") || text.contains("2026-12-21"), rel.clone()));
         guards.push((format!("{rel}|passport-purpose"), text.contains("🎯"), rel.clone()));
-        if is_code { guards.push((format!("{rel}|loc<=100"), lines <= 100, format!("{lines} lines"))); }
+        if is_code {
+            guards.push((format!("{rel}|loc<=100"), lines <= 100, format!("{lines} lines")));
+        }
         if is_rs || rel.ends_with(".js") {
             let banned = ["setTimeout(", "setInterval(", "tokio::time::sleep", "tokio::time::timeout", "std::thread::sleep", ".timeout(", "park_timeout"];
             let hit = banned.iter().find(|b| text.contains(**b)).copied().unwrap_or("");

@@ -9,7 +9,19 @@ use crate::cubes::law::cube_station::Station;
 
 #[allow(clippy::too_many_arguments, reason = "compact fixture row builder keeps data readable")]
 fn s(id: &str, name: &str, genre: &str, country: &str, bitrate: u32, image: &str, tags: &str, url: &str, votes: u32, clicks: u32) -> Station {
-    Station { id: id.into(), name: name.into(), genre: genre.into(), country: country.into(), bitrate, image: image.into(), tags: tags.into(), url: url.into(), preset: preset_for(genre, tags).into(), votes, clicks }
+    Station {
+        id: id.into(),
+        name: name.into(),
+        genre: genre.into(),
+        country: country.into(),
+        bitrate,
+        image: image.into(),
+        tags: tags.into(),
+        url: url.into(),
+        preset: preset_for(genre, tags).into(),
+        votes,
+        clicks,
+    }
 }
 
 #[must_use]

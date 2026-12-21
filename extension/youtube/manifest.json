@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "RadioFlow Enhancer for YouTube",
+  "version": "0.2.0",
+  "description": "Lightweight real-time exciter, maximizer and 10-band enhancer for YouTube audio. No tracking, no timers.",
+  "permissions": ["storage"],
+  "content_scripts": [
+    {
+      "matches": ["https://www.youtube.com/*"],
+      "js": ["audio.js", "content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

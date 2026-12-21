@@ -36,3 +36,19 @@ Every old behavior found during the line-by-line pass gets a row. Status values:
 | N028 | `src/pages/RadioFlow.tsx` | Random station button, filters, search scope | keep | `ui/cubes/cube-home.js` | CDP check |
 | N029 | `src/components/SettingsDialog.tsx` | Notifications switch | keep | `ui/cubes/cube-dialogs.js` | storage check |
 | N030 | `src/components/NowPlayingBackgroundEffect.tsx` | Blurred animated blobs behind now playing | improve | CSS light layers | visual check |
+
+## Implementation notes (2026-12-21)
+- N001 verified by CDP `global text selection disabled` + `input selection enabled`.
+- N002 Ctrl+Shift+F toggles persisted `settings.showFps`; rAF frame counter, no timers.
+- N004/N005/N029 persistence verified by desktop reload: station, volume 0.55, EQ open,
+  2 chat messages restored; extra `radioflow.v2.state` key; `radioflow.v2.scroll` for scroll.
+- N010 search overlay focus uses `queueMicrotask` (no 100 ms timer), arrows/Enter/Esc tested.
+- N014 notifications dismiss via `rf-toast-out` CSS animation + `animationend`.
+- N017 Record & Download uses `audio.captureStream()` + `MediaRecorder` WebM, metadata persisted.
+- N027 saved recording metadata list shown in Settings; files download locally.
+- N031 New: full state tree saved synchronously on every `dispatch`.
+- N032 New: 10-band EQ + 16 presets + custom curve persisted (`eq.preset/gains/customGains/open`).
+- N033 New: exciter/Bass/Maximizer toggles + amounts persisted (`enhancer.*`).
+- N034 New: visualizer mode/palette/quality persisted; click canvas cycles modes.
+- N035 New: AI chat quick chips, draft, history, source and safe station cards persisted.
+- N036 New: YouTube enhancer extension (MV3) with local toggle persistence.
