@@ -1,5 +1,5 @@
 {
-  "checks": 489,
+  "checks": 490,
   "devices": [
     {
       "device": "desktop",
@@ -452,6 +452,31 @@
             "pass": true
           },
           {
+            "detail": "80s80s Radio",
+            "name": "tile name: 80s80s Radio",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "tile play: 80s80s Radio",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "tile favorite: 80s80s Radio",
+            "pass": true
+          },
+          {
+            "detail": "3",
+            "name": "tile badges: 80s80s Radio",
+            "pass": true
+          },
+          {
+            "detail": "262x187",
+            "name": "tile box: 80s80s Radio",
+            "pass": true
+          },
+          {
             "detail": "Heart 80s",
             "name": "tile name: Heart 80s",
             "pass": true
@@ -477,28 +502,28 @@
             "pass": true
           },
           {
-            "detail": "80s80s Radio",
-            "name": "tile name: 80s80s Radio",
+            "detail": "KRAL FM",
+            "name": "tile name: KRAL FM",
             "pass": true
           },
           {
             "detail": "",
-            "name": "tile play: 80s80s Radio",
+            "name": "tile play: KRAL FM",
             "pass": true
           },
           {
             "detail": "",
-            "name": "tile favorite: 80s80s Radio",
+            "name": "tile favorite: KRAL FM",
             "pass": true
           },
           {
             "detail": "3",
-            "name": "tile badges: 80s80s Radio",
+            "name": "tile badges: KRAL FM",
             "pass": true
           },
           {
             "detail": "262x187",
-            "name": "tile box: 80s80s Radio",
+            "name": "tile box: KRAL FM",
             "pass": true
           },
           {
@@ -527,31 +552,6 @@
             "pass": true
           },
           {
-            "detail": "KRAL FM",
-            "name": "tile name: KRAL FM",
-            "pass": true
-          },
-          {
-            "detail": "",
-            "name": "tile play: KRAL FM",
-            "pass": true
-          },
-          {
-            "detail": "",
-            "name": "tile favorite: KRAL FM",
-            "pass": true
-          },
-          {
-            "detail": "3",
-            "name": "tile badges: KRAL FM",
-            "pass": true
-          },
-          {
-            "detail": "262x157",
-            "name": "tile box: KRAL FM",
-            "pass": true
-          },
-          {
             "detail": "Nostalgie HQ",
             "name": "tile name: Nostalgie HQ",
             "pass": true
@@ -572,7 +572,7 @@
             "pass": true
           },
           {
-            "detail": "262x157",
+            "detail": "262x187",
             "name": "tile box: Nostalgie HQ",
             "pass": true
           },
@@ -597,7 +597,7 @@
             "pass": true
           },
           {
-            "detail": "262x157",
+            "detail": "262x187",
             "name": "tile box: Bollywood Gaane Purane",
             "pass": true
           },
@@ -622,7 +622,7 @@
             "pass": true
           },
           {
-            "detail": "262x157",
+            "detail": "262x187",
             "name": "tile box: Rai Radio",
             "pass": true
           },
@@ -647,33 +647,8 @@
             "pass": true
           },
           {
-            "detail": "262x157",
-            "name": "tile box: RMC Info Talk Sport",
-            "pass": true
-          },
-          {
-            "detail": "Fox News Radio",
-            "name": "tile name: Fox News Radio",
-            "pass": true
-          },
-          {
-            "detail": "",
-            "name": "tile play: Fox News Radio",
-            "pass": true
-          },
-          {
-            "detail": "",
-            "name": "tile favorite: Fox News Radio",
-            "pass": true
-          },
-          {
-            "detail": "3",
-            "name": "tile badges: Fox News Radio",
-            "pass": true
-          },
-          {
             "detail": "262x187",
-            "name": "tile box: Fox News Radio",
+            "name": "tile box: RMC Info Talk Sport",
             "pass": true
           },
           {
@@ -699,6 +674,31 @@
           {
             "detail": "262x187",
             "name": "tile box: Deutschlandfunk DLF MP3 128k",
+            "pass": true
+          },
+          {
+            "detail": "Fox News Radio",
+            "name": "tile name: Fox News Radio",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "tile play: Fox News Radio",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "tile favorite: Fox News Radio",
+            "pass": true
+          },
+          {
+            "detail": "3",
+            "name": "tile badges: Fox News Radio",
+            "pass": true
+          },
+          {
+            "detail": "262x187",
+            "name": "tile box: Fox News Radio",
             "pass": true
           },
           {
@@ -817,6 +817,11 @@
             "pass": true
           },
           {
+            "detail": "",
+            "name": "desktop self-heals on stream end",
+            "pass": true
+          },
+          {
             "detail": "Playing the best match from 8 stations I found.SMOOTH JAZZeasy listening · The United States Of…▶Smooth Jazz Loungejazz · Brazil▶IBIZA CHILLOUT LOUNGE Ambient D",
             "name": "desktop chat replies",
             "pass": true
@@ -855,13 +860,31 @@
             "fftSize": 1024,
             "ready": true
           },
-          "canvasBefore": 27966,
+          "canvasBefore": 7962,
           "chatMessages": 2,
           "chatOpen": true,
+          "debug": {
+            "ended": false,
+            "events": [
+              "pause@2.00:playing",
+              "ended@0.00:loading",
+              "waiting@0.00:loading",
+              "loadstart@0.00:loading",
+              "canplay@0.00:loading",
+              "playing@0.00:playing",
+              "waiting@0.00:loading",
+              "loadstart@0.00:loading"
+            ],
+            "gotEnd": true,
+            "paused": false,
+            "phase": "playing",
+            "readyState": 4
+          },
           "eqOpen": true,
           "lastAssistant": "Playing the best match from 8 stations I found.SMOOTH JAZZeasy listening · The United States Of…▶Smooth Jazz Loungejazz · Brazil▶IBIZA CHILLOUT LOUNGE Ambient D",
           "playingPhase": "playing",
           "stationAfterChat": "d28420a4-eccf-47a2-ace1-088c7e7cb7e0",
+          "toneReconnected": true,
           "volume": 0.55
         },
         "metrics": {
@@ -1355,31 +1378,6 @@
             "pass": true
           },
           {
-            "detail": "Heart 80s",
-            "name": "tile name: Heart 80s",
-            "pass": true
-          },
-          {
-            "detail": "",
-            "name": "tile play: Heart 80s",
-            "pass": true
-          },
-          {
-            "detail": "",
-            "name": "tile favorite: Heart 80s",
-            "pass": true
-          },
-          {
-            "detail": "3",
-            "name": "tile badges: Heart 80s",
-            "pass": true
-          },
-          {
-            "detail": "379x157",
-            "name": "tile box: Heart 80s",
-            "pass": true
-          },
-          {
             "detail": "80s80s Radio",
             "name": "tile name: 80s80s Radio",
             "pass": true
@@ -1405,28 +1403,28 @@
             "pass": true
           },
           {
-            "detail": "BBC World Service",
-            "name": "tile name: BBC World Service",
+            "detail": "Heart 80s",
+            "name": "tile name: Heart 80s",
             "pass": true
           },
           {
             "detail": "",
-            "name": "tile play: BBC World Service",
+            "name": "tile play: Heart 80s",
             "pass": true
           },
           {
             "detail": "",
-            "name": "tile favorite: BBC World Service",
+            "name": "tile favorite: Heart 80s",
             "pass": true
           },
           {
             "detail": "3",
-            "name": "tile badges: BBC World Service",
+            "name": "tile badges: Heart 80s",
             "pass": true
           },
           {
             "detail": "379x157",
-            "name": "tile box: BBC World Service",
+            "name": "tile box: Heart 80s",
             "pass": true
           },
           {
@@ -1452,6 +1450,31 @@
           {
             "detail": "379x157",
             "name": "tile box: KRAL FM",
+            "pass": true
+          },
+          {
+            "detail": "BBC World Service",
+            "name": "tile name: BBC World Service",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "tile play: BBC World Service",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "tile favorite: BBC World Service",
+            "pass": true
+          },
+          {
+            "detail": "3",
+            "name": "tile badges: BBC World Service",
+            "pass": true
+          },
+          {
+            "detail": "379x157",
+            "name": "tile box: BBC World Service",
             "pass": true
           },
           {
@@ -1555,31 +1578,6 @@
             "pass": true
           },
           {
-            "detail": "Fox News Radio",
-            "name": "tile name: Fox News Radio",
-            "pass": true
-          },
-          {
-            "detail": "",
-            "name": "tile play: Fox News Radio",
-            "pass": true
-          },
-          {
-            "detail": "",
-            "name": "tile favorite: Fox News Radio",
-            "pass": true
-          },
-          {
-            "detail": "3",
-            "name": "tile badges: Fox News Radio",
-            "pass": true
-          },
-          {
-            "detail": "379x157",
-            "name": "tile box: Fox News Radio",
-            "pass": true
-          },
-          {
             "detail": "Deutschlandfunk DLF MP3 128k",
             "name": "tile name: Deutschlandfunk DLF MP3 128k",
             "pass": true
@@ -1602,6 +1600,31 @@
           {
             "detail": "379x157",
             "name": "tile box: Deutschlandfunk DLF MP3 128k",
+            "pass": true
+          },
+          {
+            "detail": "Fox News Radio",
+            "name": "tile name: Fox News Radio",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "tile play: Fox News Radio",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "tile favorite: Fox News Radio",
+            "pass": true
+          },
+          {
+            "detail": "3",
+            "name": "tile badges: Fox News Radio",
+            "pass": true
+          },
+          {
+            "detail": "379x157",
+            "name": "tile box: Fox News Radio",
             "pass": true
           },
           {
@@ -2193,31 +2216,6 @@
             "pass": true
           },
           {
-            "detail": "Heart 80s",
-            "name": "tile name: Heart 80s",
-            "pass": true
-          },
-          {
-            "detail": "",
-            "name": "tile play: Heart 80s",
-            "pass": true
-          },
-          {
-            "detail": "",
-            "name": "tile favorite: Heart 80s",
-            "pass": true
-          },
-          {
-            "detail": "3",
-            "name": "tile badges: Heart 80s",
-            "pass": true
-          },
-          {
-            "detail": "366x157",
-            "name": "tile box: Heart 80s",
-            "pass": true
-          },
-          {
             "detail": "80s80s Radio",
             "name": "tile name: 80s80s Radio",
             "pass": true
@@ -2243,28 +2241,28 @@
             "pass": true
           },
           {
-            "detail": "BBC World Service",
-            "name": "tile name: BBC World Service",
+            "detail": "Heart 80s",
+            "name": "tile name: Heart 80s",
             "pass": true
           },
           {
             "detail": "",
-            "name": "tile play: BBC World Service",
+            "name": "tile play: Heart 80s",
             "pass": true
           },
           {
             "detail": "",
-            "name": "tile favorite: BBC World Service",
+            "name": "tile favorite: Heart 80s",
             "pass": true
           },
           {
             "detail": "3",
-            "name": "tile badges: BBC World Service",
+            "name": "tile badges: Heart 80s",
             "pass": true
           },
           {
             "detail": "366x157",
-            "name": "tile box: BBC World Service",
+            "name": "tile box: Heart 80s",
             "pass": true
           },
           {
@@ -2290,6 +2288,31 @@
           {
             "detail": "366x157",
             "name": "tile box: KRAL FM",
+            "pass": true
+          },
+          {
+            "detail": "BBC World Service",
+            "name": "tile name: BBC World Service",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "tile play: BBC World Service",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "tile favorite: BBC World Service",
+            "pass": true
+          },
+          {
+            "detail": "3",
+            "name": "tile badges: BBC World Service",
+            "pass": true
+          },
+          {
+            "detail": "366x157",
+            "name": "tile box: BBC World Service",
             "pass": true
           },
           {
@@ -2393,31 +2416,6 @@
             "pass": true
           },
           {
-            "detail": "Fox News Radio",
-            "name": "tile name: Fox News Radio",
-            "pass": true
-          },
-          {
-            "detail": "",
-            "name": "tile play: Fox News Radio",
-            "pass": true
-          },
-          {
-            "detail": "",
-            "name": "tile favorite: Fox News Radio",
-            "pass": true
-          },
-          {
-            "detail": "3",
-            "name": "tile badges: Fox News Radio",
-            "pass": true
-          },
-          {
-            "detail": "366x157",
-            "name": "tile box: Fox News Radio",
-            "pass": true
-          },
-          {
             "detail": "Deutschlandfunk DLF MP3 128k",
             "name": "tile name: Deutschlandfunk DLF MP3 128k",
             "pass": true
@@ -2440,6 +2438,31 @@
           {
             "detail": "366x157",
             "name": "tile box: Deutschlandfunk DLF MP3 128k",
+            "pass": true
+          },
+          {
+            "detail": "Fox News Radio",
+            "name": "tile name: Fox News Radio",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "tile play: Fox News Radio",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "tile favorite: Fox News Radio",
+            "pass": true
+          },
+          {
+            "detail": "3",
+            "name": "tile badges: Fox News Radio",
+            "pass": true
+          },
+          {
+            "detail": "366x157",
+            "name": "tile box: Fox News Radio",
             "pass": true
           },
           {

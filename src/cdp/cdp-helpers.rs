@@ -35,6 +35,7 @@ pub fn add_desktop_checks(result: &mut serde_json::Value, extra: &serde_json::Va
     add_check(result, "desktop real audio playing", extra.get("playingPhase").and_then(serde_json::Value::as_str) == Some("playing"), detail(extra, "/playingPhase"));
     add_check(result, "desktop equalizer opens", extra.get("eqOpen").and_then(serde_json::Value::as_bool) == Some(true), "");
     let chat_ok = extra.get("chatMessages").and_then(serde_json::Value::as_u64).unwrap_or(0) >= 2 && !extra.get("lastAssistant").and_then(serde_json::Value::as_str).unwrap_or("").is_empty();
+    add_check(result, "desktop self-heals on stream end", extra.get("toneReconnected").and_then(serde_json::Value::as_bool) == Some(true), "");
     add_check(result, "desktop chat replies", chat_ok, detail(extra, "/lastAssistant"));
     let volume = restored.get("restoredVolume").and_then(serde_json::Value::as_f64).is_some_and(|v| (v - 0.55).abs() < 0.02);
     add_check(result, "desktop volume persisted", volume, detail(restored, "/restoredVolume"));

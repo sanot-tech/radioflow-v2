@@ -9,6 +9,7 @@ const audio = () => document.getElementById('rf-audio');
 let switching = false;
 let currentPhase = 'idle';
 let cancelGesture = null;
+let failures = 0;
 
 function setPhase(phase, error = '') {
   currentPhase = phase;
@@ -20,6 +21,13 @@ function handleError(message) {
 }
 function addRecent(station) {
   return [station, ...getState().recent.filter((s) => s.id !== station.id)].slice(0, 8);
+}
+function reconnect() {
+  const el = audio(); const station = getState().currentStation;
+  if (!el || !station || failures >= 2) return false;
+  failures += 1; switching = true;
+  el.src = streamUrl(station.stream); el.load(); playCurrent();
+  return true;
 }
 function playCurrent() {
   const el = audio(); const station = getState().currentStation;
@@ -63,12 +71,12 @@ function step(direction) {
 function bindAudio() {
   const el = audio(); if (!el) return;
   bindAudioEvents(el, {
-    onPlaying() { switching = false; dispatch({ wasPlaying: true }); setPhase('playing'); },
+    onPlaying() { failures = 0; switching = false; dispatch({ wasPlaying: true }); setPhase('playing'); },
     onWaiting() { if (!switching && currentPhase === 'playing') setPhase('loading'); },
     onStalled() { if (!switching && getState().currentStation) setPhase('loading'); },
     onPause() { if (switching || el.ended || currentPhase === 'error') return; dispatch({ wasPlaying: false }); setPhase('paused'); },
-    onEnded() { dispatch({ wasPlaying: false }); setPhase('paused'); },
-    onError() { if ((switching && !el.src) || !getState().currentStation) return; dispatch({ wasPlaying: false }); handleError(errorText(el)); },
+    onEnded() { if (reconnect()) return; dispatch({ wasPlaying: false }); setPhase('paused'); },
+    onError() { if ((switching && !el.src) || !getState().currentStation) return; if (reconnect()) return; dispatch({ wasPlaying: false }); handleError(errorText(el)); },
   });
 }
 function restore() {

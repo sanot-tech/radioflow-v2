@@ -8,6 +8,25 @@
     document.dispatchEvent(new CustomEvent('rf:play-station', { detail: { station, queue: [station] } }));
     await waitFor(() => $('.rf-status-pill')?.dataset.phase === 'playing');
     await raf(); await raf(); await raf();
+    if (mode === 'desktop') {
+      const audioEl = document.getElementById('rf-audio');
+      const events = [];
+      ['playing', 'ended', 'error', 'waiting', 'pause', 'loadstart', 'canplay'].forEach((name) => audioEl.addEventListener(name, () => events.push(name + '@' + audioEl.currentTime.toFixed(2) + ':' + ($('.rf-status-pill')?.dataset.phase || ''))));
+      const gotEnd = await new Promise((resolve) => {
+        let done = false;
+        const onEnd = () => { if (!done) { done = true; resolve(true); } };
+        audioEl.addEventListener('ended', onEnd);
+        (async () => { for (let i = 0; i < 170 && !done; i += 1) await raf(); if (!done) { audioEl.removeEventListener('ended', onEnd); resolve(false); } })();
+      });
+      const gotReplay = gotEnd ? await new Promise((resolve) => {
+        let done = false;
+        const onPlay = () => { if (!done) { done = true; resolve($('.rf-status-pill')?.dataset.phase === 'playing'); } };
+        audioEl.addEventListener('playing', onPlay);
+        (async () => { for (let i = 0; i < 120 && !done; i += 1) await raf(); if (!done) { audioEl.removeEventListener('playing', onPlay); resolve(false); } })();
+      }) : false;
+      out.toneReconnected = Boolean(gotReplay);
+      out.debug = { gotEnd, events, ended: audioEl.ended, paused: audioEl.paused, readyState: audioEl.readyState, phase: $('.rf-status-pill')?.dataset.phase };
+    }
     const wave = $('#rf-visualizer canvas');
     out.playingPhase = $('.rf-status-pill')?.dataset.phase;
     out.audio = window.__radioflow.audioDebug();
