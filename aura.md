@@ -17,6 +17,7 @@ Full evidence: `artifacts/screenshots/report.json`, `cargo test` output, guards 
 | YouTube enhancer adapter (`extension/youtube/`) | MV3 manifest, script order, native graph, persistence, no timers, SPA events (17 tests) | 3 | 2026-12-21 | ✅ |
 | CDP audit harness (`rf-cdp`, `cdp-device`, helpers, checks JS) | 489 checks: 168 desktop + 160 tablet + 161 mobile; screenshots 3 devices + states | 3 | 2026-12-21 | ✅ |
 | Architecture guards | 300+ file guards: passports/dates/purpose, LOC≤100, no timers, no panics/unsafe, embedded files exist | 3 | 2026-12-21 | ✅ |
+| Deployment (Vercel Container) | remote CDP 489/489 checks, stream HTTP 200 chunked audio/mpeg, health ok | 1 remote | 2026-12-21 | ✅ |
 
 ## Totals (measured)
 

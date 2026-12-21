@@ -21,5 +21,6 @@
 - [x] 5. Smart AI chat (Kilo gateway + deterministic fallback).
 - [x] 6. Native CDP screenshots/audits across devices; visual fixes; 489 checks.
 - [x] 7. 415 tests, 300+ guards, weight budget, README/devlog/aura, license.
-- [ ] 8. Vercel preview deployment verification (Rust runtime/container test) +
-      external relay host; final v1.0.0 tag after deploy check.
+- [x] 8. Vercel Container deployment live at https://radioflow-v2.vercel.app;
+      remote native CDP 489/489 checks passed; stream HTTP 200 chunked audio/mpeg.
+      Optional: 330 s long-stream soak and v1.0.0 release tag after review.

@@ -94,3 +94,5 @@ Generated from passport headers. Every production cube: passport ✅, aura ✅, 
 | `service-worker` | `ui/sw.js` | 2026-12-21 | ✅ verified |
 | `youtube-audio` | `extension/youtube/audio.js` | 2026-12-21 | ✅ verified |
 | `youtube-content` | `extension/youtube/content.js` | 2026-12-21 | ✅ verified |
+| `container-deploy` | `Dockerfile.vercel` | 2026-12-21 | ✅ deployed on Vercel Container |
+| `vercel-extension` | `extension/youtube/` | 2026-12-21 | ✅ 17 contract tests |
