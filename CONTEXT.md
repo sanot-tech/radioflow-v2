@@ -26,7 +26,7 @@ optional server-side AI chat, and a lightweight YouTube enhancer extension.
 | `extension/youtube/` | MV3 YouTube enhancer adapter (`audio.js`, `content.js`, `manifest.json`) |
 | `tests/` | 492 Rust tests: laws, API/static, guards, UI contract, taxonomy, CDP report, extension, tone, stream URL |
 | `artifacts/screenshots/` | Device screenshots + `report.json` (626 checks, 4 devices) |
-| `artifacts/vps-screenshots/` | Remote CDP audit of production VPS deployment |
+| `artifacts/vps-screenshots/` | Screenshots captured from the private VPS fallback deployment |
 | `artifacts/vercel-screenshots/` | Remote CDP audit of Vercel production (native Rust runtime Beta) |
 | `docs/audit/` | Old-project audit, nuance registry, feature parity |
 | `registry.md` / `aura.md` / `devlog.md` / `plan.md` | Cube registry, test evidence, living guide, delivery plan |

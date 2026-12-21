@@ -117,7 +117,7 @@ Verified on 2026-12-21:
 | Frontend weight | **49,328 B gzip** complete UI (old live React bundle: ~186,400 B gzip, ~3.8× heavier) |
 | Security checks | signed relay/image tokens, SSRF and redirect validation, audio/image content-type allowlists, size limits, server-only AI key |
 
-The Vercel production deployment (native Rust runtime) was verified with the same CDP runner (626/626 checks, 0 failed); results are stored in `artifacts/vercel-screenshots/`. The same binary is deployed to the private VPS fallback.
+The Vercel production deployment (native Rust runtime) was verified with the same CDP runner (626/626 checks, 0 failed); results are stored in `artifacts/vercel-screenshots/`. The same binary is deployed to the private VPS fallback (screenshots in `artifacts/vps-screenshots/`).
 
 ## Audit and design notes
 
