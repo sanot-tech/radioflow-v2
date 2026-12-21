@@ -27,6 +27,7 @@ pub async fn audit_device(url: &str, out_dir: &Path, name: &str, width: u32, hei
         .chrome_executable("/usr/bin/google-chrome")
         .no_sandbox()
         .user_data_dir(&profile)
+        .request_timeout(std::time::Duration::from_secs(120))
         .viewport(viewport)
         .arg("--disable-gpu")
         .arg("--disable-dev-shm-usage")
