@@ -70,3 +70,8 @@ impl IntoRouter for radioflow::AppState {
         radioflow::build_router(self)
     }
 }
+#[tokio::test]
+async fn bad_image_token_is_400() {
+    let (status, _, _) = get(test_app(), "/img/not-a-valid-token").await;
+    assert_eq!(status, StatusCode::BAD_REQUEST);
+}

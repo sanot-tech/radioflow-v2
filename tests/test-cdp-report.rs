@@ -1,4 +1,4 @@
-//! 🧪 CDP report contract: device screenshots exist, 480+ checks passed, audio and persistence verified.
+//! 🧪 CDP report contract: 4 devices, screenshots exist, real audio/recovery/equalizer/chat/persistence verified.
 #![allow(clippy::unwrap_used, clippy::expect_used)]
 macro_rules! t { ($name:ident, $body:block) => { #[test] fn $name() $body }; }
 fn report() -> serde_json::Value {
@@ -8,14 +8,14 @@ fn device(name: &str) -> serde_json::Value {
     let r = report();
     r["devices"].as_array().unwrap().iter().find(|d| d["device"] == name).unwrap()["result"].clone()
 }
-t!(report_total_checks_480_plus, {
-    assert!(report()["checks"].as_u64().unwrap() >= 480);
+t!(report_total_checks_600_plus, {
+    assert!(report()["checks"].as_u64().unwrap() >= 600);
 });
 t!(report_zero_failed, {
     assert_eq!(report()["failed"].as_u64().unwrap(), 0);
 });
-t!(report_three_devices, {
-    assert_eq!(report()["devices"].as_array().unwrap().len(), 3);
+t!(report_four_devices, {
+    assert_eq!(report()["devices"].as_array().unwrap().len(), 4);
 });
 t!(desktop_checks_160_plus, {
     assert!(device("desktop")["checks"].as_array().unwrap().len() >= 160);
@@ -26,59 +26,91 @@ t!(tablet_checks_150_plus, {
 t!(mobile_checks_150_plus, {
     assert!(device("mobile")["checks"].as_array().unwrap().len() >= 150);
 });
+t!(car_checks_150_plus, {
+    assert!(device("car")["checks"].as_array().unwrap().len() >= 150);
+});
 t!(desktop_audio_graph_built, {
     assert_eq!(device("desktop")["extra"]["audio"]["built"], true);
 });
-t!(desktop_audio_playing, {
-    assert_eq!(device("desktop")["extra"]["playingPhase"], "playing");
+t!(desktop_station_playing, {
+    assert_eq!(device("desktop")["extra"]["playingPhase"], "Playing");
 });
-t!(desktop_eq_open, {
+t!(desktop_recovers_unexpected_pause, {
+    assert_eq!(device("desktop")["extra"]["pauseRecovered"], true);
+});
+t!(desktop_recovers_stream_end, {
+    assert_eq!(device("desktop")["extra"]["toneReconnected"], true);
+});
+t!(desktop_cycles_all_eight_modes, {
+    assert_eq!(device("desktop")["extra"]["modeCycleOk"], true);
+});
+t!(desktop_now_playing_visible, {
+    assert_eq!(device("desktop")["extra"]["nowPlayingVisible"], true);
+});
+t!(desktop_equalizer_with_station, {
     assert_eq!(device("desktop")["extra"]["eqOpen"], true);
+    assert!(device("desktop")["extra"]["eqStation"].as_str().unwrap().contains("Test Tone"));
 });
 t!(desktop_chat_replies, {
     assert!(device("desktop")["extra"]["chatMessages"].as_u64().unwrap() >= 2);
     assert!(!device("desktop")["extra"]["lastAssistant"].as_str().unwrap().is_empty());
 });
-t!(desktop_restored_station, {
-    assert!(!device("desktop")["restored"]["restoredStation"].as_str().unwrap().is_empty());
+t!(desktop_audio_center_opens, {
+    assert_eq!(device("desktop")["center"]["open"], true);
+    assert!(!device("desktop")["center"]["title"].as_str().unwrap().is_empty());
 });
-t!(desktop_restored_volume, {
+t!(desktop_volume_persisted, {
     let v = device("desktop")["restored"]["restoredVolume"].as_f64().unwrap();
     assert!((v - 0.55).abs() < 0.02);
 });
-t!(desktop_restored_eq_open, {
-    assert_eq!(device("desktop")["restored"]["restoredEqOpen"], true);
+t!(desktop_audio_center_persisted, {
+    assert_eq!(device("desktop")["restored"]["restoredAudioCenter"], true);
 });
-t!(desktop_restored_chat, {
+t!(desktop_chat_persisted, {
     assert!(device("desktop")["restored"]["restoredChat"].as_u64().unwrap() >= 2);
 });
-t!(desktop_storage_key, {
-    assert!(device("desktop")["restored"]["storageKeys"].as_array().unwrap().iter().any(|v| v == "radioflow.v2.state"));
+t!(desktop_station_restored, {
+    assert!(!device("desktop")["restored"]["restoredStation"].as_str().unwrap().is_empty());
 });
-t!(mobile_menu_and_eq, {
+t!(tablet_genres_all_loaded, {
+    assert_eq!(device("tablet")["extra"]["genreDialogOpen"], true);
+    assert!(device("tablet")["extra"]["genreItems"].as_u64().unwrap() >= 10);
+    assert!(!device("tablet")["extra"]["genreFirst"].as_str().unwrap().is_empty());
+});
+t!(mobile_menu_and_audio_center, {
     assert_eq!(device("mobile")["extra"]["menuOpen"], true);
-    assert_eq!(device("mobile")["extra"]["eqOpen"], true);
+    assert_eq!(device("mobile")["extra"]["audioCenterOpen"], true);
+    assert!(!device("mobile")["extra"]["acTitle"].as_str().unwrap().is_empty());
 });
-t!(tablet_eq_open, {
-    assert_eq!(device("tablet")["extra"]["eqOpen"], true);
+t!(car_audio_center, {
+    assert_eq!(device("car")["extra"]["audioCenterOpen"], true);
+    assert!(!device("car")["extra"]["acTitle"].as_str().unwrap().is_empty());
 });
 t!(screenshots_exist, {
     let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR"));
-    for name in ["desktop", "tablet", "mobile"] {
-        for shot in device(name)["screenshots"].as_array().unwrap() {
+    for name in ["desktop", "tablet", "mobile", "car"] {
+        let dev = device(name);
+        let shots = dev["screenshots"].as_array().unwrap();
+        assert!(shots.len() >= 2, "{name} needs at least 2 screenshots");
+        for shot in shots {
             let rel = shot.as_str().unwrap();
             assert!(root.join(rel).exists(), "missing screenshot {rel}");
         }
     }
 });
 t!(no_runtime_errors_any_device, {
-    for name in ["desktop", "tablet", "mobile"] {
+    for name in ["desktop", "tablet", "mobile", "car"] {
         assert!(device(name)["metrics"]["errors"].as_array().unwrap().is_empty());
     }
 });
 t!(no_horizontal_overflow_any_device, {
-    for name in ["desktop", "tablet", "mobile"] {
+    for name in ["desktop", "tablet", "mobile", "car"] {
         let m = &device(name)["metrics"];
-        assert_eq!(m["scrollWidth"], m["innerWidth"]);
+        assert_eq!(m["scrollWidth"], m["innerWidth"], "{name} overflow");
+    }
+});
+t!(images_loaded_on_every_device, {
+    for name in ["desktop", "tablet", "mobile", "car"] {
+        assert!(device(name)["metrics"]["images"].as_u64().unwrap_or(0) >= 1, "{name} no images");
     }
 });

@@ -6,7 +6,7 @@ export function renderFavoritesPage(container, state) {
   const head = document.createElement('div'); head.className = 'rf-section-head';
   const left = document.createElement('div');
   const title = document.createElement('h2'); title.className = 'rf-section-title'; title.textContent = 'Favorites';
-  const sub = document.createElement('p'); sub.className = 'rf-section-sub'; sub.textContent = `${state.favorites.length} saved stations · stored in this browser forever`;
+  const sub = document.createElement('p'); sub.className = 'rf-section-sub'; sub.textContent = `${state.favorites.length} saved stations · saved on this device`;
   left.append(title, sub); head.appendChild(left);
   const back = document.createElement('button'); back.type = 'button'; back.className = 'rf-btn'; back.dataset.route = '/'; back.textContent = 'Back to radio'; head.appendChild(back);
   container.appendChild(head);

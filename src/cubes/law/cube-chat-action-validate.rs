@@ -3,7 +3,7 @@
 //! 🎯 PURPOSE: validate model-proposed actions against server-owned facts (no invented URLs).
 //! 🔲 FACES: input → candidate ids + action | output → safe action | errors → None
 //! 🧬 KIND: Law | REPLACE: any model adapter validates through this cube
-//! 🧩 NEIGHBORS: Kilo assistant | ⚡ PATH: sync, no IO
+//! 🧩 NEIGHBORS: AI gateway assistant | ⚡ PATH: sync, no IO
 use crate::cubes::law::cube_chat_types::{ChatAction, ChatResponse};
 use crate::cubes::law::cube_presets::preset_by_id;
 

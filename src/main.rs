@@ -4,7 +4,7 @@
 //! 🔲 FACES: input → env vars | output → listening socket | errors → startup error
 //! 🧬 KIND: Root | REPLACE: wiring only; no business logic here
 //! 🧩 NEIGHBORS: app state, catalogue, AI, token | ⚡ PATH: signal/event driven, no timers
-use radioflow::cubes::gate::cube_ai_kilo::KiloAssistant;
+use radioflow::cubes::gate::cube_ai_gateway::GatewayAssistant;
 use radioflow::cubes::gate::cube_radio_browser::RadioBrowser;
 use radioflow::cubes::gate::cube_token::TokenSigner;
 use radioflow::ports::port_assistant::Assistant;
@@ -31,11 +31,11 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     let net_client = reqwest::Client::builder().user_agent("RadioFlow/0.2").redirect(reqwest::redirect::Policy::limited(5)).build()?;
     let relay_client = reqwest::Client::builder().user_agent("RadioFlow/0.2").redirect(reqwest::redirect::Policy::none()).build()?;
     let catalogue: Arc<dyn Catalogue> = Arc::new(RadioBrowser::new(net_client.clone()));
-    let ai_base = env_or("RF_AI_BASE_URL", "https://ai-gateway.kilo.ai/api/v1");
-    let ai_model = env_or("RF_AI_MODEL", "kilo/reflection/beam-free");
+    let ai_base = env_or("RF_AI_BASE_URL", "https://ai-gateway.gateway.ai/api/v1");
+    let ai_model = env_or("RF_AI_MODEL", "gateway/reflection/beam-free");
     let ai_key = std::env::var("RF_AI_API_KEY").unwrap_or_default();
     let ai_configured = !ai_key.is_empty();
-    let assistant: Arc<dyn Assistant> = Arc::new(KiloAssistant::new(net_client, catalogue.clone(), ai_base, ai_model, ai_key));
+    let assistant: Arc<dyn Assistant> = Arc::new(GatewayAssistant::new(net_client, catalogue.clone(), ai_base, ai_model, ai_key));
     let state = radioflow::AppState::new(catalogue, assistant, TokenSigner::new(secret), relay_client, max_streams).with_ai_flag(ai_configured);
     let app = radioflow::build_router(state);
     let ip: std::net::IpAddr = host.parse().map_err(|_| format!("RF_HOST must be an IP address, got {host:?}"))?;

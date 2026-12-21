@@ -65,7 +65,7 @@ fn docs_and_audit_files_exist() {
 #[test]
 fn every_static_include_exists() {
     let root = Path::new(env!("CARGO_MANIFEST_DIR"));
-    let source = fs::read_to_string(root.join("src/cubes/pump/cube-static-ui.rs")).unwrap();
+    let source = fs::read_to_string(root.join("src/cubes/pump/cube-static-manifest.rs")).unwrap();
     let mut count = 0;
     for marker in ["include_str!(\"../../../ui/"] {
         for chunk in source.split(marker).skip(1) {
@@ -74,5 +74,5 @@ fn every_static_include_exists() {
             count += 1;
         }
     }
-    assert!(count >= 45, "expected 45+ embedded UI files, got {count}");
+    assert!(count >= 60, "expected 60+ embedded UI files, got {count}");
 }

@@ -1,10 +1,15 @@
 {
-  "checks": 490,
+  "checks": 676,
   "devices": [
     {
       "device": "desktop",
       "height": 900,
       "result": {
+        "center": {
+          "open": true,
+          "title": "SMOOTH JAZZ",
+          "visible": true
+        },
         "checks": [
           {
             "detail": "",
@@ -22,8 +27,8 @@
             "pass": true
           },
           {
-            "detail": "1",
-            "name": "single h1",
+            "detail": "0",
+            "name": "single h1 or page heading",
             "pass": true
           },
           {
@@ -38,17 +43,22 @@
           },
           {
             "detail": "",
-            "name": "hero visible",
+            "name": "logo RadioFlow",
             "pass": true
           },
           {
             "detail": "",
-            "name": "visualizer canvas exists",
+            "name": "logo made by Sanot",
             "pass": true
           },
           {
-            "detail": "657x250",
-            "name": "canvas sized",
+            "detail": "",
+            "name": "toolbar visible",
+            "pass": true
+          },
+          {
+            "detail": "7",
+            "name": "toolbar has 7 tools",
             "pass": true
           },
           {
@@ -58,12 +68,22 @@
           },
           {
             "detail": "",
-            "name": "fixed toolbar visible",
+            "name": "scroll buttons visible",
             "pass": true
           },
           {
             "detail": "",
             "name": "home root exists",
+            "pass": true
+          },
+          {
+            "detail": "All Stations",
+            "name": "page title All Stations",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "now playing hidden before play",
             "pass": true
           },
           {
@@ -98,7 +118,32 @@
           },
           {
             "detail": "",
-            "name": "no legacy font links",
+            "name": "no external font links",
+            "pass": true
+          },
+          {
+            "detail": "11/11",
+            "name": "station images loaded",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "visualizer canvas exists",
+            "pass": true
+          },
+          {
+            "detail": "200x120",
+            "name": "canvas sized",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "audio center hidden before open",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "mini visualizer hidden at top",
             "pass": true
           },
           {
@@ -133,7 +178,7 @@
           },
           {
             "detail": "",
-            "name": "hero buttons named",
+            "name": "logo is link home",
             "pass": true
           },
           {
@@ -142,12 +187,12 @@
             "pass": true
           },
           {
-            "detail": "0 unnamed / 128",
+            "detail": "0 unnamed / 119",
             "name": "visible controls named",
             "pass": true
           },
           {
-            "detail": "0 small / 51",
+            "detail": "0 small / 43",
             "name": "primary targets sized",
             "pass": true
           },
@@ -167,12 +212,12 @@
             "pass": true
           },
           {
-            "detail": "3",
+            "detail": "2",
             "name": "tile badges: Christmas Hits Radio NL",
             "pass": true
           },
           {
-            "detail": "262x187",
+            "detail": "320x218",
             "name": "tile box: Christmas Hits Radio NL",
             "pass": true
           },
@@ -192,12 +237,12 @@
             "pass": true
           },
           {
-            "detail": "3",
+            "detail": "2",
             "name": "tile badges: Classic Vinyl HD",
             "pass": true
           },
           {
-            "detail": "262x187",
+            "detail": "320x218",
             "name": "tile box: Classic Vinyl HD",
             "pass": true
           },
@@ -217,12 +262,12 @@
             "pass": true
           },
           {
-            "detail": "3",
+            "detail": "2",
             "name": "tile badges: RTL",
             "pass": true
           },
           {
-            "detail": "262x187",
+            "detail": "320x218",
             "name": "tile box: RTL",
             "pass": true
           },
@@ -242,12 +287,12 @@
             "pass": true
           },
           {
-            "detail": "3",
+            "detail": "2",
             "name": "tile badges: France Info",
             "pass": true
           },
           {
-            "detail": "262x187",
+            "detail": "320x218",
             "name": "tile box: France Info",
             "pass": true
           },
@@ -267,12 +312,12 @@
             "pass": true
           },
           {
-            "detail": "3",
+            "detail": "2",
             "name": "tile badges: SMOOTH JAZZ",
             "pass": true
           },
           {
-            "detail": "262x187",
+            "detail": "320x218",
             "name": "tile box: SMOOTH JAZZ",
             "pass": true
           },
@@ -292,12 +337,12 @@
             "pass": true
           },
           {
-            "detail": "3",
+            "detail": "2",
             "name": "tile badges: MANGORADIO",
             "pass": true
           },
           {
-            "detail": "262x187",
+            "detail": "320x218",
             "name": "tile box: MANGORADIO",
             "pass": true
           },
@@ -317,12 +362,12 @@
             "pass": true
           },
           {
-            "detail": "3",
+            "detail": "2",
             "name": "tile badges: Radio Armisa",
             "pass": true
           },
           {
-            "detail": "262x187",
+            "detail": "320x218",
             "name": "tile box: Radio Armisa",
             "pass": true
           },
@@ -342,12 +387,12 @@
             "pass": true
           },
           {
-            "detail": "3",
+            "detail": "2",
             "name": "tile badges: SWR3",
             "pass": true
           },
           {
-            "detail": "262x187",
+            "detail": "320x218",
             "name": "tile box: SWR3",
             "pass": true
           },
@@ -367,12 +412,12 @@
             "pass": true
           },
           {
-            "detail": "3",
+            "detail": "2",
             "name": "tile badges: Hindi Gold Radio",
             "pass": true
           },
           {
-            "detail": "262x187",
+            "detail": "320x218",
             "name": "tile box: Hindi Gold Radio",
             "pass": true
           },
@@ -392,12 +437,12 @@
             "pass": true
           },
           {
-            "detail": "3",
+            "detail": "2",
             "name": "tile badges: Radio Paradise Main Mix EU 320k AAC",
             "pass": true
           },
           {
-            "detail": "262x187",
+            "detail": "320x218",
             "name": "tile box: Radio Paradise Main Mix EU 320k AAC",
             "pass": true
           },
@@ -417,12 +462,12 @@
             "pass": true
           },
           {
-            "detail": "3",
+            "detail": "2",
             "name": "tile badges: Europe",
             "pass": true
           },
           {
-            "detail": "262x187",
+            "detail": "320x218",
             "name": "tile box: Europe",
             "pass": true
           },
@@ -442,12 +487,12 @@
             "pass": true
           },
           {
-            "detail": "3",
+            "detail": "2",
             "name": "tile badges: Power POP",
             "pass": true
           },
           {
-            "detail": "262x187",
+            "detail": "320x218",
             "name": "tile box: Power POP",
             "pass": true
           },
@@ -467,12 +512,12 @@
             "pass": true
           },
           {
-            "detail": "3",
+            "detail": "2",
             "name": "tile badges: 80s80s Radio",
             "pass": true
           },
           {
-            "detail": "262x187",
+            "detail": "320x218",
             "name": "tile box: 80s80s Radio",
             "pass": true
           },
@@ -492,12 +537,12 @@
             "pass": true
           },
           {
-            "detail": "3",
+            "detail": "2",
             "name": "tile badges: Heart 80s",
             "pass": true
           },
           {
-            "detail": "262x187",
+            "detail": "320x218",
             "name": "tile box: Heart 80s",
             "pass": true
           },
@@ -517,12 +562,12 @@
             "pass": true
           },
           {
-            "detail": "3",
+            "detail": "2",
             "name": "tile badges: KRAL FM",
             "pass": true
           },
           {
-            "detail": "262x187",
+            "detail": "320x218",
             "name": "tile box: KRAL FM",
             "pass": true
           },
@@ -542,38 +587,13 @@
             "pass": true
           },
           {
-            "detail": "3",
+            "detail": "2",
             "name": "tile badges: BBC World Service",
             "pass": true
           },
           {
-            "detail": "262x187",
+            "detail": "320x218",
             "name": "tile box: BBC World Service",
-            "pass": true
-          },
-          {
-            "detail": "Nostalgie HQ",
-            "name": "tile name: Nostalgie HQ",
-            "pass": true
-          },
-          {
-            "detail": "",
-            "name": "tile play: Nostalgie HQ",
-            "pass": true
-          },
-          {
-            "detail": "",
-            "name": "tile favorite: Nostalgie HQ",
-            "pass": true
-          },
-          {
-            "detail": "3",
-            "name": "tile badges: Nostalgie HQ",
-            "pass": true
-          },
-          {
-            "detail": "262x187",
-            "name": "tile box: Nostalgie HQ",
             "pass": true
           },
           {
@@ -592,38 +612,38 @@
             "pass": true
           },
           {
-            "detail": "3",
+            "detail": "2",
             "name": "tile badges: Bollywood Gaane Purane",
             "pass": true
           },
           {
-            "detail": "262x187",
+            "detail": "320x218",
             "name": "tile box: Bollywood Gaane Purane",
             "pass": true
           },
           {
-            "detail": "Rai Radio",
-            "name": "tile name: Rai Radio",
+            "detail": "Nostalgie HQ",
+            "name": "tile name: Nostalgie HQ",
             "pass": true
           },
           {
             "detail": "",
-            "name": "tile play: Rai Radio",
+            "name": "tile play: Nostalgie HQ",
             "pass": true
           },
           {
             "detail": "",
-            "name": "tile favorite: Rai Radio",
+            "name": "tile favorite: Nostalgie HQ",
             "pass": true
           },
           {
-            "detail": "3",
-            "name": "tile badges: Rai Radio",
+            "detail": "2",
+            "name": "tile badges: Nostalgie HQ",
             "pass": true
           },
           {
-            "detail": "262x187",
-            "name": "tile box: Rai Radio",
+            "detail": "320x218",
+            "name": "tile box: Nostalgie HQ",
             "pass": true
           },
           {
@@ -642,38 +662,38 @@
             "pass": true
           },
           {
-            "detail": "3",
+            "detail": "2",
             "name": "tile badges: RMC Info Talk Sport",
             "pass": true
           },
           {
-            "detail": "262x187",
+            "detail": "320x218",
             "name": "tile box: RMC Info Talk Sport",
             "pass": true
           },
           {
-            "detail": "Deutschlandfunk DLF MP3 128k",
-            "name": "tile name: Deutschlandfunk DLF MP3 128k",
+            "detail": "Rai Radio",
+            "name": "tile name: Rai Radio",
             "pass": true
           },
           {
             "detail": "",
-            "name": "tile play: Deutschlandfunk DLF MP3 128k",
+            "name": "tile play: Rai Radio",
             "pass": true
           },
           {
             "detail": "",
-            "name": "tile favorite: Deutschlandfunk DLF MP3 128k",
+            "name": "tile favorite: Rai Radio",
             "pass": true
           },
           {
-            "detail": "3",
-            "name": "tile badges: Deutschlandfunk DLF MP3 128k",
+            "detail": "2",
+            "name": "tile badges: Rai Radio",
             "pass": true
           },
           {
-            "detail": "262x187",
-            "name": "tile box: Deutschlandfunk DLF MP3 128k",
+            "detail": "320x218",
+            "name": "tile box: Rai Radio",
             "pass": true
           },
           {
@@ -692,13 +712,38 @@
             "pass": true
           },
           {
-            "detail": "3",
+            "detail": "2",
             "name": "tile badges: Fox News Radio",
             "pass": true
           },
           {
-            "detail": "262x187",
+            "detail": "320x218",
             "name": "tile box: Fox News Radio",
+            "pass": true
+          },
+          {
+            "detail": "Deutschlandfunk DLF MP3 128k",
+            "name": "tile name: Deutschlandfunk DLF MP3 128k",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "tile play: Deutschlandfunk DLF MP3 128k",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "tile favorite: Deutschlandfunk DLF MP3 128k",
+            "pass": true
+          },
+          {
+            "detail": "2",
+            "name": "tile badges: Deutschlandfunk DLF MP3 128k",
+            "pass": true
+          },
+          {
+            "detail": "320x218",
+            "name": "tile box: Deutschlandfunk DLF MP3 128k",
             "pass": true
           },
           {
@@ -717,12 +762,12 @@
             "pass": true
           },
           {
-            "detail": "3",
+            "detail": "2",
             "name": "tile badges: DamarTurk FM",
             "pass": true
           },
           {
-            "detail": "262x187",
+            "detail": "320x218",
             "name": "tile box: DamarTurk FM",
             "pass": true
           },
@@ -742,37 +787,17 @@
             "pass": true
           },
           {
-            "detail": "3",
+            "detail": "2",
             "name": "tile badges: MY RADIO DJ",
             "pass": true
           },
           {
-            "detail": "262x187",
+            "detail": "320x218",
             "name": "tile box: MY RADIO DJ",
             "pass": true
           },
           {
-            "detail": "18.24",
-            "name": "contrast .rf-hero-title",
-            "pass": true
-          },
-          {
-            "detail": "8.07",
-            "name": "contrast .rf-hero-sub",
-            "pass": true
-          },
-          {
-            "detail": "18.24",
-            "name": "contrast .rf-section-title",
-            "pass": true
-          },
-          {
-            "detail": "8.07",
-            "name": "contrast .rf-section-sub",
-            "pass": true
-          },
-          {
-            "detail": "18.24",
+            "detail": "18.58",
             "name": "contrast .rf-tile-name",
             "pass": true
           },
@@ -802,28 +827,58 @@
             "pass": true
           },
           {
-            "detail": "512",
+            "detail": "",
             "name": "desktop audio graph built",
             "pass": true
           },
           {
-            "detail": "playing",
-            "name": "desktop real audio playing",
+            "detail": "Playing",
+            "name": "desktop station playing",
             "pass": true
           },
           {
             "detail": "",
-            "name": "desktop equalizer opens",
+            "name": "desktop recovers unexpected pause",
             "pass": true
           },
           {
             "detail": "",
-            "name": "desktop self-heals on stream end",
+            "name": "desktop recovers stream end",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "desktop eight visualizer modes",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "desktop now playing visible",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "desktop visualizer sized",
+            "pass": true
+          },
+          {
+            "detail": "RadioFlow Test Tone",
+            "name": "desktop equalizer opens with station",
+            "pass": true
+          },
+          {
+            "detail": "RadioFlow Test Tone",
+            "name": "desktop equalizer shows station name",
             "pass": true
           },
           {
             "detail": "Playing the best match from 8 stations I found.SMOOTH JAZZeasy listening · The United States Of…▶Smooth Jazz Loungejazz · Brazil▶IBIZA CHILLOUT LOUNGE Ambient D",
             "name": "desktop chat replies",
+            "pass": true
+          },
+          {
+            "detail": "SMOOTH JAZZ",
+            "name": "desktop audio center opens",
             "pass": true
           },
           {
@@ -833,11 +888,11 @@
           },
           {
             "detail": "",
-            "name": "desktop eq open persisted",
+            "name": "desktop audio center persisted",
             "pass": true
           },
           {
-            "detail": "2",
+            "detail": "",
             "name": "desktop chat history persisted",
             "pass": true
           },
@@ -860,31 +915,24 @@
             "fftSize": 1024,
             "ready": true
           },
-          "canvasBefore": 7962,
           "chatMessages": 2,
           "chatOpen": true,
-          "debug": {
-            "ended": false,
-            "events": [
-              "pause@2.00:playing",
-              "ended@0.00:loading",
-              "waiting@0.00:loading",
-              "loadstart@0.00:loading",
-              "canplay@0.00:loading",
-              "playing@0.00:playing",
-              "waiting@0.00:loading",
-              "loadstart@0.00:loading"
-            ],
-            "gotEnd": true,
-            "paused": false,
-            "phase": "playing",
-            "readyState": 4
-          },
           "eqOpen": true,
+          "eqStation": "RadioFlow Test Tone",
+          "infiniteScrollLoaded": true,
           "lastAssistant": "Playing the best match from 8 stations I found.SMOOTH JAZZeasy listening · The United States Of…▶Smooth Jazz Loungejazz · Brazil▶IBIZA CHILLOUT LOUNGE Ambient D",
-          "playingPhase": "playing",
+          "miniDockClip": "0.0%",
+          "miniDockVisible": true,
+          "miniHiddenAtTop": true,
+          "mirrorSplitOk": true,
+          "mirrorSplitPct": 49.9,
+          "modeCycleOk": true,
+          "nowPlayingVisible": true,
+          "pauseRecovered": true,
+          "playingPhase": "Playing",
           "stationAfterChat": "d28420a4-eccf-47a2-ace1-088c7e7cb7e0",
           "toneReconnected": true,
+          "visualizerSized": true,
           "volume": 0.55
         },
         "metrics": {
@@ -897,8 +945,9 @@
           },
           "bg": "rgb(4, 6, 11)",
           "errors": [],
+          "images": 11,
           "innerWidth": 1440,
-          "interactive": 128,
+          "interactive": 119,
           "scrollWidth": 1440,
           "state": {
             "eqPreset": "flat",
@@ -910,19 +959,21 @@
           "tiles": 24
         },
         "restored": {
+          "restoredAudioCenter": true,
           "restoredChat": 2,
           "restoredDraft": true,
-          "restoredEqOpen": true,
           "restoredStation": "d28420a4-eccf-47a2-ace1-088c7e7cb7e0",
           "restoredVolume": 0.55,
           "storageKeys": [
+            "radioflow.v2.scroll",
             "radioflow.v2.state"
           ]
         },
         "screenshots": [
           "artifacts/screenshots/desktop-home.png",
           "artifacts/screenshots/desktop-equalizer.png",
-          "artifacts/screenshots/desktop-chat.png"
+          "artifacts/screenshots/desktop-chat.png",
+          "artifacts/screenshots/desktop-audio-center.png"
         ]
       },
       "width": 1440
@@ -948,8 +999,8 @@
             "pass": true
           },
           {
-            "detail": "1",
-            "name": "single h1",
+            "detail": "0",
+            "name": "single h1 or page heading",
             "pass": true
           },
           {
@@ -964,17 +1015,22 @@
           },
           {
             "detail": "",
-            "name": "hero visible",
+            "name": "logo RadioFlow",
             "pass": true
           },
           {
             "detail": "",
-            "name": "visualizer canvas exists",
+            "name": "logo made by Sanot",
             "pass": true
           },
           {
-            "detail": "720x220",
-            "name": "canvas sized",
+            "detail": "",
+            "name": "toolbar visible",
+            "pass": true
+          },
+          {
+            "detail": "7",
+            "name": "toolbar has 7 tools",
             "pass": true
           },
           {
@@ -984,12 +1040,22 @@
           },
           {
             "detail": "",
-            "name": "fixed toolbar visible",
+            "name": "scroll buttons visible",
             "pass": true
           },
           {
             "detail": "",
             "name": "home root exists",
+            "pass": true
+          },
+          {
+            "detail": "All Stations",
+            "name": "page title All Stations",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "now playing hidden before play",
             "pass": true
           },
           {
@@ -1024,785 +1090,12 @@
           },
           {
             "detail": "",
-            "name": "no legacy font links",
+            "name": "no external font links",
             "pass": true
           },
           {
-            "detail": "",
-            "name": "debug state exposed",
-            "pass": true
-          },
-          {
-            "detail": "",
-            "name": "state persisted key",
-            "pass": true
-          },
-          {
-            "detail": "",
-            "name": "state version 2",
-            "pass": true
-          },
-          {
-            "detail": "rgb(4, 6, 11)",
-            "name": "dark background",
-            "pass": true
-          },
-          {
-            "detail": "",
-            "name": "player is fixed",
-            "pass": true
-          },
-          {
-            "detail": "",
-            "name": "header is sticky",
-            "pass": true
-          },
-          {
-            "detail": "",
-            "name": "hero buttons named",
-            "pass": true
-          },
-          {
-            "detail": "24",
-            "name": "tiles count >= 1",
-            "pass": true
-          },
-          {
-            "detail": "0 unnamed / 121",
-            "name": "visible controls named",
-            "pass": true
-          },
-          {
-            "detail": "0 small / 43",
-            "name": "primary targets sized",
-            "pass": true
-          },
-          {
-            "detail": "Christmas Hits Radio NL",
-            "name": "tile name: Christmas Hits Radio NL",
-            "pass": true
-          },
-          {
-            "detail": "",
-            "name": "tile play: Christmas Hits Radio NL",
-            "pass": true
-          },
-          {
-            "detail": "",
-            "name": "tile favorite: Christmas Hits Radio NL",
-            "pass": true
-          },
-          {
-            "detail": "3",
-            "name": "tile badges: Christmas Hits Radio NL",
-            "pass": true
-          },
-          {
-            "detail": "379x157",
-            "name": "tile box: Christmas Hits Radio NL",
-            "pass": true
-          },
-          {
-            "detail": "Classic Vinyl HD",
-            "name": "tile name: Classic Vinyl HD",
-            "pass": true
-          },
-          {
-            "detail": "",
-            "name": "tile play: Classic Vinyl HD",
-            "pass": true
-          },
-          {
-            "detail": "",
-            "name": "tile favorite: Classic Vinyl HD",
-            "pass": true
-          },
-          {
-            "detail": "3",
-            "name": "tile badges: Classic Vinyl HD",
-            "pass": true
-          },
-          {
-            "detail": "379x157",
-            "name": "tile box: Classic Vinyl HD",
-            "pass": true
-          },
-          {
-            "detail": "RTL",
-            "name": "tile name: RTL",
-            "pass": true
-          },
-          {
-            "detail": "",
-            "name": "tile play: RTL",
-            "pass": true
-          },
-          {
-            "detail": "",
-            "name": "tile favorite: RTL",
-            "pass": true
-          },
-          {
-            "detail": "3",
-            "name": "tile badges: RTL",
-            "pass": true
-          },
-          {
-            "detail": "379x157",
-            "name": "tile box: RTL",
-            "pass": true
-          },
-          {
-            "detail": "France Info",
-            "name": "tile name: France Info",
-            "pass": true
-          },
-          {
-            "detail": "",
-            "name": "tile play: France Info",
-            "pass": true
-          },
-          {
-            "detail": "",
-            "name": "tile favorite: France Info",
-            "pass": true
-          },
-          {
-            "detail": "3",
-            "name": "tile badges: France Info",
-            "pass": true
-          },
-          {
-            "detail": "379x157",
-            "name": "tile box: France Info",
-            "pass": true
-          },
-          {
-            "detail": "SMOOTH JAZZ",
-            "name": "tile name: SMOOTH JAZZ",
-            "pass": true
-          },
-          {
-            "detail": "",
-            "name": "tile play: SMOOTH JAZZ",
-            "pass": true
-          },
-          {
-            "detail": "",
-            "name": "tile favorite: SMOOTH JAZZ",
-            "pass": true
-          },
-          {
-            "detail": "3",
-            "name": "tile badges: SMOOTH JAZZ",
-            "pass": true
-          },
-          {
-            "detail": "379x157",
-            "name": "tile box: SMOOTH JAZZ",
-            "pass": true
-          },
-          {
-            "detail": "MANGORADIO",
-            "name": "tile name: MANGORADIO",
-            "pass": true
-          },
-          {
-            "detail": "",
-            "name": "tile play: MANGORADIO",
-            "pass": true
-          },
-          {
-            "detail": "",
-            "name": "tile favorite: MANGORADIO",
-            "pass": true
-          },
-          {
-            "detail": "3",
-            "name": "tile badges: MANGORADIO",
-            "pass": true
-          },
-          {
-            "detail": "379x157",
-            "name": "tile box: MANGORADIO",
-            "pass": true
-          },
-          {
-            "detail": "Radio Armisa",
-            "name": "tile name: Radio Armisa",
-            "pass": true
-          },
-          {
-            "detail": "",
-            "name": "tile play: Radio Armisa",
-            "pass": true
-          },
-          {
-            "detail": "",
-            "name": "tile favorite: Radio Armisa",
-            "pass": true
-          },
-          {
-            "detail": "3",
-            "name": "tile badges: Radio Armisa",
-            "pass": true
-          },
-          {
-            "detail": "379x157",
-            "name": "tile box: Radio Armisa",
-            "pass": true
-          },
-          {
-            "detail": "SWR3",
-            "name": "tile name: SWR3",
-            "pass": true
-          },
-          {
-            "detail": "",
-            "name": "tile play: SWR3",
-            "pass": true
-          },
-          {
-            "detail": "",
-            "name": "tile favorite: SWR3",
-            "pass": true
-          },
-          {
-            "detail": "3",
-            "name": "tile badges: SWR3",
-            "pass": true
-          },
-          {
-            "detail": "379x157",
-            "name": "tile box: SWR3",
-            "pass": true
-          },
-          {
-            "detail": "Hindi Gold Radio",
-            "name": "tile name: Hindi Gold Radio",
-            "pass": true
-          },
-          {
-            "detail": "",
-            "name": "tile play: Hindi Gold Radio",
-            "pass": true
-          },
-          {
-            "detail": "",
-            "name": "tile favorite: Hindi Gold Radio",
-            "pass": true
-          },
-          {
-            "detail": "3",
-            "name": "tile badges: Hindi Gold Radio",
-            "pass": true
-          },
-          {
-            "detail": "379x157",
-            "name": "tile box: Hindi Gold Radio",
-            "pass": true
-          },
-          {
-            "detail": "Radio Paradise Main Mix EU 320k AAC",
-            "name": "tile name: Radio Paradise Main Mix EU 320k AAC",
-            "pass": true
-          },
-          {
-            "detail": "",
-            "name": "tile play: Radio Paradise Main Mix EU 320k AAC",
-            "pass": true
-          },
-          {
-            "detail": "",
-            "name": "tile favorite: Radio Paradise Main Mix EU 320k AAC",
-            "pass": true
-          },
-          {
-            "detail": "3",
-            "name": "tile badges: Radio Paradise Main Mix EU 320k AAC",
-            "pass": true
-          },
-          {
-            "detail": "379x157",
-            "name": "tile box: Radio Paradise Main Mix EU 320k AAC",
-            "pass": true
-          },
-          {
-            "detail": "Europe",
-            "name": "tile name: Europe",
-            "pass": true
-          },
-          {
-            "detail": "",
-            "name": "tile play: Europe",
-            "pass": true
-          },
-          {
-            "detail": "",
-            "name": "tile favorite: Europe",
-            "pass": true
-          },
-          {
-            "detail": "3",
-            "name": "tile badges: Europe",
-            "pass": true
-          },
-          {
-            "detail": "379x157",
-            "name": "tile box: Europe",
-            "pass": true
-          },
-          {
-            "detail": "Power POP",
-            "name": "tile name: Power POP",
-            "pass": true
-          },
-          {
-            "detail": "",
-            "name": "tile play: Power POP",
-            "pass": true
-          },
-          {
-            "detail": "",
-            "name": "tile favorite: Power POP",
-            "pass": true
-          },
-          {
-            "detail": "3",
-            "name": "tile badges: Power POP",
-            "pass": true
-          },
-          {
-            "detail": "379x157",
-            "name": "tile box: Power POP",
-            "pass": true
-          },
-          {
-            "detail": "80s80s Radio",
-            "name": "tile name: 80s80s Radio",
-            "pass": true
-          },
-          {
-            "detail": "",
-            "name": "tile play: 80s80s Radio",
-            "pass": true
-          },
-          {
-            "detail": "",
-            "name": "tile favorite: 80s80s Radio",
-            "pass": true
-          },
-          {
-            "detail": "3",
-            "name": "tile badges: 80s80s Radio",
-            "pass": true
-          },
-          {
-            "detail": "379x157",
-            "name": "tile box: 80s80s Radio",
-            "pass": true
-          },
-          {
-            "detail": "Heart 80s",
-            "name": "tile name: Heart 80s",
-            "pass": true
-          },
-          {
-            "detail": "",
-            "name": "tile play: Heart 80s",
-            "pass": true
-          },
-          {
-            "detail": "",
-            "name": "tile favorite: Heart 80s",
-            "pass": true
-          },
-          {
-            "detail": "3",
-            "name": "tile badges: Heart 80s",
-            "pass": true
-          },
-          {
-            "detail": "379x157",
-            "name": "tile box: Heart 80s",
-            "pass": true
-          },
-          {
-            "detail": "KRAL FM",
-            "name": "tile name: KRAL FM",
-            "pass": true
-          },
-          {
-            "detail": "",
-            "name": "tile play: KRAL FM",
-            "pass": true
-          },
-          {
-            "detail": "",
-            "name": "tile favorite: KRAL FM",
-            "pass": true
-          },
-          {
-            "detail": "3",
-            "name": "tile badges: KRAL FM",
-            "pass": true
-          },
-          {
-            "detail": "379x157",
-            "name": "tile box: KRAL FM",
-            "pass": true
-          },
-          {
-            "detail": "BBC World Service",
-            "name": "tile name: BBC World Service",
-            "pass": true
-          },
-          {
-            "detail": "",
-            "name": "tile play: BBC World Service",
-            "pass": true
-          },
-          {
-            "detail": "",
-            "name": "tile favorite: BBC World Service",
-            "pass": true
-          },
-          {
-            "detail": "3",
-            "name": "tile badges: BBC World Service",
-            "pass": true
-          },
-          {
-            "detail": "379x157",
-            "name": "tile box: BBC World Service",
-            "pass": true
-          },
-          {
-            "detail": "Nostalgie HQ",
-            "name": "tile name: Nostalgie HQ",
-            "pass": true
-          },
-          {
-            "detail": "",
-            "name": "tile play: Nostalgie HQ",
-            "pass": true
-          },
-          {
-            "detail": "",
-            "name": "tile favorite: Nostalgie HQ",
-            "pass": true
-          },
-          {
-            "detail": "3",
-            "name": "tile badges: Nostalgie HQ",
-            "pass": true
-          },
-          {
-            "detail": "379x157",
-            "name": "tile box: Nostalgie HQ",
-            "pass": true
-          },
-          {
-            "detail": "Bollywood Gaane Purane",
-            "name": "tile name: Bollywood Gaane Purane",
-            "pass": true
-          },
-          {
-            "detail": "",
-            "name": "tile play: Bollywood Gaane Purane",
-            "pass": true
-          },
-          {
-            "detail": "",
-            "name": "tile favorite: Bollywood Gaane Purane",
-            "pass": true
-          },
-          {
-            "detail": "3",
-            "name": "tile badges: Bollywood Gaane Purane",
-            "pass": true
-          },
-          {
-            "detail": "379x157",
-            "name": "tile box: Bollywood Gaane Purane",
-            "pass": true
-          },
-          {
-            "detail": "Rai Radio",
-            "name": "tile name: Rai Radio",
-            "pass": true
-          },
-          {
-            "detail": "",
-            "name": "tile play: Rai Radio",
-            "pass": true
-          },
-          {
-            "detail": "",
-            "name": "tile favorite: Rai Radio",
-            "pass": true
-          },
-          {
-            "detail": "3",
-            "name": "tile badges: Rai Radio",
-            "pass": true
-          },
-          {
-            "detail": "379x157",
-            "name": "tile box: Rai Radio",
-            "pass": true
-          },
-          {
-            "detail": "RMC Info Talk Sport",
-            "name": "tile name: RMC Info Talk Sport",
-            "pass": true
-          },
-          {
-            "detail": "",
-            "name": "tile play: RMC Info Talk Sport",
-            "pass": true
-          },
-          {
-            "detail": "",
-            "name": "tile favorite: RMC Info Talk Sport",
-            "pass": true
-          },
-          {
-            "detail": "3",
-            "name": "tile badges: RMC Info Talk Sport",
-            "pass": true
-          },
-          {
-            "detail": "379x157",
-            "name": "tile box: RMC Info Talk Sport",
-            "pass": true
-          },
-          {
-            "detail": "Deutschlandfunk DLF MP3 128k",
-            "name": "tile name: Deutschlandfunk DLF MP3 128k",
-            "pass": true
-          },
-          {
-            "detail": "",
-            "name": "tile play: Deutschlandfunk DLF MP3 128k",
-            "pass": true
-          },
-          {
-            "detail": "",
-            "name": "tile favorite: Deutschlandfunk DLF MP3 128k",
-            "pass": true
-          },
-          {
-            "detail": "3",
-            "name": "tile badges: Deutschlandfunk DLF MP3 128k",
-            "pass": true
-          },
-          {
-            "detail": "379x157",
-            "name": "tile box: Deutschlandfunk DLF MP3 128k",
-            "pass": true
-          },
-          {
-            "detail": "Fox News Radio",
-            "name": "tile name: Fox News Radio",
-            "pass": true
-          },
-          {
-            "detail": "",
-            "name": "tile play: Fox News Radio",
-            "pass": true
-          },
-          {
-            "detail": "",
-            "name": "tile favorite: Fox News Radio",
-            "pass": true
-          },
-          {
-            "detail": "3",
-            "name": "tile badges: Fox News Radio",
-            "pass": true
-          },
-          {
-            "detail": "379x157",
-            "name": "tile box: Fox News Radio",
-            "pass": true
-          },
-          {
-            "detail": "DamarTurk FM",
-            "name": "tile name: DamarTurk FM",
-            "pass": true
-          },
-          {
-            "detail": "",
-            "name": "tile play: DamarTurk FM",
-            "pass": true
-          },
-          {
-            "detail": "",
-            "name": "tile favorite: DamarTurk FM",
-            "pass": true
-          },
-          {
-            "detail": "3",
-            "name": "tile badges: DamarTurk FM",
-            "pass": true
-          },
-          {
-            "detail": "379x157",
-            "name": "tile box: DamarTurk FM",
-            "pass": true
-          },
-          {
-            "detail": "MY RADIO DJ",
-            "name": "tile name: MY RADIO DJ",
-            "pass": true
-          },
-          {
-            "detail": "",
-            "name": "tile play: MY RADIO DJ",
-            "pass": true
-          },
-          {
-            "detail": "",
-            "name": "tile favorite: MY RADIO DJ",
-            "pass": true
-          },
-          {
-            "detail": "3",
-            "name": "tile badges: MY RADIO DJ",
-            "pass": true
-          },
-          {
-            "detail": "379x157",
-            "name": "tile box: MY RADIO DJ",
-            "pass": true
-          },
-          {
-            "detail": "18.24",
-            "name": "contrast .rf-hero-title",
-            "pass": true
-          },
-          {
-            "detail": "8.07",
-            "name": "contrast .rf-hero-sub",
-            "pass": true
-          },
-          {
-            "detail": "18.24",
-            "name": "contrast .rf-section-title",
-            "pass": true
-          },
-          {
-            "detail": "8.07",
-            "name": "contrast .rf-section-sub",
-            "pass": true
-          },
-          {
-            "detail": "18.24",
-            "name": "contrast .rf-tile-name",
-            "pass": true
-          },
-          {
-            "detail": "8.07",
-            "name": "contrast .rf-tile-sub",
-            "pass": true
-          },
-          {
-            "detail": "18.24",
-            "name": "contrast .rf-player-title",
-            "pass": true
-          },
-          {
-            "detail": "8.07",
-            "name": "contrast .rf-player-sub",
-            "pass": true
-          },
-          {
-            "detail": "8.07",
-            "name": "contrast .rf-tool",
-            "pass": true
-          },
-          {
-            "detail": "",
-            "name": "no runtime errors",
-            "pass": true
-          },
-          {
-            "detail": "",
-            "name": "tablet equalizer opens",
-            "pass": true
-          }
-        ],
-        "extra": {
-          "eqOpen": true
-        },
-        "metrics": {
-          "audio": {
-            "bins": 0,
-            "built": false,
-            "contextState": "none",
-            "fftSize": 0,
-            "ready": false
-          },
-          "bg": "rgb(4, 6, 11)",
-          "errors": [],
-          "innerWidth": 820,
-          "interactive": 121,
-          "scrollWidth": 820,
-          "state": {
-            "eqPreset": "flat",
-            "favorites": 0,
-            "recent": 0,
-            "route": "/",
-            "volume": 0.72
-          },
-          "tiles": 24
-        },
-        "screenshots": [
-          "artifacts/screenshots/tablet-home.png",
-          "artifacts/screenshots/tablet-sound.png"
-        ]
-      },
-      "width": 820
-    },
-    {
-      "device": "mobile",
-      "height": 844,
-      "result": {
-        "checks": [
-          {
-            "detail": "",
-            "name": "lang",
-            "pass": true
-          },
-          {
-            "detail": "",
-            "name": "title",
-            "pass": true
-          },
-          {
-            "detail": "",
-            "name": "main landmark",
-            "pass": true
-          },
-          {
-            "detail": "1",
-            "name": "single h1",
-            "pass": true
-          },
-          {
-            "detail": "",
-            "name": "skip link",
-            "pass": true
-          },
-          {
-            "detail": "",
-            "name": "header visible",
-            "pass": true
-          },
-          {
-            "detail": "",
-            "name": "hero visible",
+            "detail": "7/7",
+            "name": "station images loaded",
             "pass": true
           },
           {
@@ -1811,58 +1104,18 @@
             "pass": true
           },
           {
-            "detail": "332x190",
+            "detail": "200x120",
             "name": "canvas sized",
             "pass": true
           },
           {
             "detail": "",
-            "name": "player bar visible",
+            "name": "audio center hidden before open",
             "pass": true
           },
           {
             "detail": "",
-            "name": "fixed toolbar visible",
-            "pass": true
-          },
-          {
-            "detail": "",
-            "name": "home root exists",
-            "pass": true
-          },
-          {
-            "detail": "24",
-            "name": "station tiles present",
-            "pass": true
-          },
-          {
-            "detail": "0px",
-            "name": "no horizontal overflow",
-            "pass": true
-          },
-          {
-            "detail": "none",
-            "name": "global text selection disabled",
-            "pass": true
-          },
-          {
-            "detail": "text",
-            "name": "input selection enabled",
-            "pass": true
-          },
-          {
-            "detail": "",
-            "name": "no external stylesheets",
-            "pass": true
-          },
-          {
-            "detail": "",
-            "name": "no external scripts",
-            "pass": true
-          },
-          {
-            "detail": "",
-            "name": "no legacy font links",
+            "name": "mini visualizer hidden at top",
             "pass": true
           },
           {
@@ -1897,7 +1150,7 @@
           },
           {
             "detail": "",
-            "name": "hero buttons named",
+            "name": "logo is link home",
             "pass": true
           },
           {
@@ -1931,12 +1184,12 @@
             "pass": true
           },
           {
-            "detail": "3",
+            "detail": "2",
             "name": "tile badges: Christmas Hits Radio NL",
             "pass": true
           },
           {
-            "detail": "366x157",
+            "detail": "320x218",
             "name": "tile box: Christmas Hits Radio NL",
             "pass": true
           },
@@ -1956,12 +1209,12 @@
             "pass": true
           },
           {
-            "detail": "3",
+            "detail": "2",
             "name": "tile badges: Classic Vinyl HD",
             "pass": true
           },
           {
-            "detail": "366x157",
+            "detail": "320x218",
             "name": "tile box: Classic Vinyl HD",
             "pass": true
           },
@@ -1981,12 +1234,12 @@
             "pass": true
           },
           {
-            "detail": "3",
+            "detail": "2",
             "name": "tile badges: RTL",
             "pass": true
           },
           {
-            "detail": "366x157",
+            "detail": "320x218",
             "name": "tile box: RTL",
             "pass": true
           },
@@ -2006,12 +1259,12 @@
             "pass": true
           },
           {
-            "detail": "3",
+            "detail": "2",
             "name": "tile badges: France Info",
             "pass": true
           },
           {
-            "detail": "366x157",
+            "detail": "320x218",
             "name": "tile box: France Info",
             "pass": true
           },
@@ -2031,12 +1284,12 @@
             "pass": true
           },
           {
-            "detail": "3",
+            "detail": "2",
             "name": "tile badges: SMOOTH JAZZ",
             "pass": true
           },
           {
-            "detail": "366x157",
+            "detail": "320x218",
             "name": "tile box: SMOOTH JAZZ",
             "pass": true
           },
@@ -2056,12 +1309,12 @@
             "pass": true
           },
           {
-            "detail": "3",
+            "detail": "2",
             "name": "tile badges: MANGORADIO",
             "pass": true
           },
           {
-            "detail": "366x157",
+            "detail": "320x218",
             "name": "tile box: MANGORADIO",
             "pass": true
           },
@@ -2081,12 +1334,12 @@
             "pass": true
           },
           {
-            "detail": "3",
+            "detail": "2",
             "name": "tile badges: Radio Armisa",
             "pass": true
           },
           {
-            "detail": "366x157",
+            "detail": "320x218",
             "name": "tile box: Radio Armisa",
             "pass": true
           },
@@ -2106,12 +1359,12 @@
             "pass": true
           },
           {
-            "detail": "3",
+            "detail": "2",
             "name": "tile badges: SWR3",
             "pass": true
           },
           {
-            "detail": "366x157",
+            "detail": "320x218",
             "name": "tile box: SWR3",
             "pass": true
           },
@@ -2131,12 +1384,12 @@
             "pass": true
           },
           {
-            "detail": "3",
+            "detail": "2",
             "name": "tile badges: Hindi Gold Radio",
             "pass": true
           },
           {
-            "detail": "366x157",
+            "detail": "320x218",
             "name": "tile box: Hindi Gold Radio",
             "pass": true
           },
@@ -2156,12 +1409,12 @@
             "pass": true
           },
           {
-            "detail": "3",
+            "detail": "2",
             "name": "tile badges: Radio Paradise Main Mix EU 320k AAC",
             "pass": true
           },
           {
-            "detail": "366x157",
+            "detail": "320x218",
             "name": "tile box: Radio Paradise Main Mix EU 320k AAC",
             "pass": true
           },
@@ -2181,12 +1434,12 @@
             "pass": true
           },
           {
-            "detail": "3",
+            "detail": "2",
             "name": "tile badges: Europe",
             "pass": true
           },
           {
-            "detail": "366x157",
+            "detail": "320x218",
             "name": "tile box: Europe",
             "pass": true
           },
@@ -2206,12 +1459,12 @@
             "pass": true
           },
           {
-            "detail": "3",
+            "detail": "2",
             "name": "tile badges: Power POP",
             "pass": true
           },
           {
-            "detail": "366x157",
+            "detail": "320x218",
             "name": "tile box: Power POP",
             "pass": true
           },
@@ -2231,12 +1484,12 @@
             "pass": true
           },
           {
-            "detail": "3",
+            "detail": "2",
             "name": "tile badges: 80s80s Radio",
             "pass": true
           },
           {
-            "detail": "366x157",
+            "detail": "320x218",
             "name": "tile box: 80s80s Radio",
             "pass": true
           },
@@ -2256,12 +1509,12 @@
             "pass": true
           },
           {
-            "detail": "3",
+            "detail": "2",
             "name": "tile badges: Heart 80s",
             "pass": true
           },
           {
-            "detail": "366x157",
+            "detail": "320x218",
             "name": "tile box: Heart 80s",
             "pass": true
           },
@@ -2281,12 +1534,12 @@
             "pass": true
           },
           {
-            "detail": "3",
+            "detail": "2",
             "name": "tile badges: KRAL FM",
             "pass": true
           },
           {
-            "detail": "366x157",
+            "detail": "320x218",
             "name": "tile box: KRAL FM",
             "pass": true
           },
@@ -2306,38 +1559,13 @@
             "pass": true
           },
           {
-            "detail": "3",
+            "detail": "2",
             "name": "tile badges: BBC World Service",
             "pass": true
           },
           {
-            "detail": "366x157",
+            "detail": "320x218",
             "name": "tile box: BBC World Service",
-            "pass": true
-          },
-          {
-            "detail": "Nostalgie HQ",
-            "name": "tile name: Nostalgie HQ",
-            "pass": true
-          },
-          {
-            "detail": "",
-            "name": "tile play: Nostalgie HQ",
-            "pass": true
-          },
-          {
-            "detail": "",
-            "name": "tile favorite: Nostalgie HQ",
-            "pass": true
-          },
-          {
-            "detail": "3",
-            "name": "tile badges: Nostalgie HQ",
-            "pass": true
-          },
-          {
-            "detail": "366x157",
-            "name": "tile box: Nostalgie HQ",
             "pass": true
           },
           {
@@ -2356,38 +1584,38 @@
             "pass": true
           },
           {
-            "detail": "3",
+            "detail": "2",
             "name": "tile badges: Bollywood Gaane Purane",
             "pass": true
           },
           {
-            "detail": "366x157",
+            "detail": "320x218",
             "name": "tile box: Bollywood Gaane Purane",
             "pass": true
           },
           {
-            "detail": "Rai Radio",
-            "name": "tile name: Rai Radio",
+            "detail": "Nostalgie HQ",
+            "name": "tile name: Nostalgie HQ",
             "pass": true
           },
           {
             "detail": "",
-            "name": "tile play: Rai Radio",
+            "name": "tile play: Nostalgie HQ",
             "pass": true
           },
           {
             "detail": "",
-            "name": "tile favorite: Rai Radio",
+            "name": "tile favorite: Nostalgie HQ",
             "pass": true
           },
           {
-            "detail": "3",
-            "name": "tile badges: Rai Radio",
+            "detail": "2",
+            "name": "tile badges: Nostalgie HQ",
             "pass": true
           },
           {
-            "detail": "366x157",
-            "name": "tile box: Rai Radio",
+            "detail": "320x218",
+            "name": "tile box: Nostalgie HQ",
             "pass": true
           },
           {
@@ -2406,38 +1634,38 @@
             "pass": true
           },
           {
-            "detail": "3",
+            "detail": "2",
             "name": "tile badges: RMC Info Talk Sport",
             "pass": true
           },
           {
-            "detail": "366x157",
+            "detail": "320x218",
             "name": "tile box: RMC Info Talk Sport",
             "pass": true
           },
           {
-            "detail": "Deutschlandfunk DLF MP3 128k",
-            "name": "tile name: Deutschlandfunk DLF MP3 128k",
+            "detail": "Rai Radio",
+            "name": "tile name: Rai Radio",
             "pass": true
           },
           {
             "detail": "",
-            "name": "tile play: Deutschlandfunk DLF MP3 128k",
+            "name": "tile play: Rai Radio",
             "pass": true
           },
           {
             "detail": "",
-            "name": "tile favorite: Deutschlandfunk DLF MP3 128k",
+            "name": "tile favorite: Rai Radio",
             "pass": true
           },
           {
-            "detail": "3",
-            "name": "tile badges: Deutschlandfunk DLF MP3 128k",
+            "detail": "2",
+            "name": "tile badges: Rai Radio",
             "pass": true
           },
           {
-            "detail": "366x157",
-            "name": "tile box: Deutschlandfunk DLF MP3 128k",
+            "detail": "320x218",
+            "name": "tile box: Rai Radio",
             "pass": true
           },
           {
@@ -2456,13 +1684,38 @@
             "pass": true
           },
           {
-            "detail": "3",
+            "detail": "2",
             "name": "tile badges: Fox News Radio",
             "pass": true
           },
           {
-            "detail": "366x157",
+            "detail": "320x218",
             "name": "tile box: Fox News Radio",
+            "pass": true
+          },
+          {
+            "detail": "Deutschlandfunk DLF MP3 128k",
+            "name": "tile name: Deutschlandfunk DLF MP3 128k",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "tile play: Deutschlandfunk DLF MP3 128k",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "tile favorite: Deutschlandfunk DLF MP3 128k",
+            "pass": true
+          },
+          {
+            "detail": "2",
+            "name": "tile badges: Deutschlandfunk DLF MP3 128k",
+            "pass": true
+          },
+          {
+            "detail": "320x218",
+            "name": "tile box: Deutschlandfunk DLF MP3 128k",
             "pass": true
           },
           {
@@ -2481,12 +1734,12 @@
             "pass": true
           },
           {
-            "detail": "3",
+            "detail": "2",
             "name": "tile badges: DamarTurk FM",
             "pass": true
           },
           {
-            "detail": "366x157",
+            "detail": "320x218",
             "name": "tile box: DamarTurk FM",
             "pass": true
           },
@@ -2506,37 +1759,888 @@
             "pass": true
           },
           {
-            "detail": "3",
+            "detail": "2",
             "name": "tile badges: MY RADIO DJ",
             "pass": true
           },
           {
-            "detail": "366x157",
+            "detail": "320x218",
             "name": "tile box: MY RADIO DJ",
             "pass": true
           },
           {
-            "detail": "18.24",
-            "name": "contrast .rf-hero-title",
+            "detail": "18.58",
+            "name": "contrast .rf-tile-name",
             "pass": true
           },
           {
             "detail": "8.07",
-            "name": "contrast .rf-hero-sub",
+            "name": "contrast .rf-tile-sub",
             "pass": true
           },
           {
             "detail": "18.24",
-            "name": "contrast .rf-section-title",
+            "name": "contrast .rf-player-title",
             "pass": true
           },
           {
             "detail": "8.07",
-            "name": "contrast .rf-section-sub",
+            "name": "contrast .rf-player-sub",
             "pass": true
           },
           {
-            "detail": "18.24",
+            "detail": "8.07",
+            "name": "contrast .rf-tool",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "no runtime errors",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "tablet genres dialog opens",
+            "pass": true
+          },
+          {
+            "detail": "Pop",
+            "name": "tablet all genres loaded",
+            "pass": true
+          },
+          {
+            "detail": "Pop",
+            "name": "tablet genre name visible",
+            "pass": true
+          }
+        ],
+        "extra": {
+          "genreDialogOpen": true,
+          "genreFirst": "Pop",
+          "genreItems": 120
+        },
+        "metrics": {
+          "audio": {
+            "bins": 0,
+            "built": false,
+            "contextState": "none",
+            "fftSize": 0,
+            "ready": false
+          },
+          "bg": "rgb(4, 6, 11)",
+          "errors": [],
+          "images": 7,
+          "innerWidth": 820,
+          "interactive": 117,
+          "scrollWidth": 820,
+          "state": {
+            "eqPreset": "flat",
+            "favorites": 0,
+            "recent": 0,
+            "route": "/",
+            "volume": 0.72
+          },
+          "tiles": 24
+        },
+        "screenshots": [
+          "artifacts/screenshots/tablet-home.png",
+          "artifacts/screenshots/tablet-genres.png"
+        ]
+      },
+      "width": 820
+    },
+    {
+      "device": "mobile",
+      "height": 844,
+      "result": {
+        "checks": [
+          {
+            "detail": "",
+            "name": "lang",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "title",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "main landmark",
+            "pass": true
+          },
+          {
+            "detail": "0",
+            "name": "single h1 or page heading",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "skip link",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "header visible",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "logo RadioFlow",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "logo made by Sanot",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "toolbar visible",
+            "pass": true
+          },
+          {
+            "detail": "7",
+            "name": "toolbar has 7 tools",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "player bar visible",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "scroll buttons visible",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "home root exists",
+            "pass": true
+          },
+          {
+            "detail": "All Stations",
+            "name": "page title All Stations",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "now playing hidden before play",
+            "pass": true
+          },
+          {
+            "detail": "24",
+            "name": "station tiles present",
+            "pass": true
+          },
+          {
+            "detail": "0px",
+            "name": "no horizontal overflow",
+            "pass": true
+          },
+          {
+            "detail": "none",
+            "name": "global text selection disabled",
+            "pass": true
+          },
+          {
+            "detail": "text",
+            "name": "input selection enabled",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "no external stylesheets",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "no external scripts",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "no external font links",
+            "pass": true
+          },
+          {
+            "detail": "2/2",
+            "name": "station images loaded",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "visualizer canvas exists",
+            "pass": true
+          },
+          {
+            "detail": "200x120",
+            "name": "canvas sized",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "audio center hidden before open",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "mini visualizer hidden at top",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "debug state exposed",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "state persisted key",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "state version 2",
+            "pass": true
+          },
+          {
+            "detail": "rgb(4, 6, 11)",
+            "name": "dark background",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "player is fixed",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "header is sticky",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "logo is link home",
+            "pass": true
+          },
+          {
+            "detail": "24",
+            "name": "tiles count >= 1",
+            "pass": true
+          },
+          {
+            "detail": "0 unnamed / 117",
+            "name": "visible controls named",
+            "pass": true
+          },
+          {
+            "detail": "0 small / 40",
+            "name": "primary targets sized",
+            "pass": true
+          },
+          {
+            "detail": "Christmas Hits Radio NL",
+            "name": "tile name: Christmas Hits Radio NL",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "tile play: Christmas Hits Radio NL",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "tile favorite: Christmas Hits Radio NL",
+            "pass": true
+          },
+          {
+            "detail": "2",
+            "name": "tile badges: Christmas Hits Radio NL",
+            "pass": true
+          },
+          {
+            "detail": "360x196",
+            "name": "tile box: Christmas Hits Radio NL",
+            "pass": true
+          },
+          {
+            "detail": "Classic Vinyl HD",
+            "name": "tile name: Classic Vinyl HD",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "tile play: Classic Vinyl HD",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "tile favorite: Classic Vinyl HD",
+            "pass": true
+          },
+          {
+            "detail": "2",
+            "name": "tile badges: Classic Vinyl HD",
+            "pass": true
+          },
+          {
+            "detail": "360x196",
+            "name": "tile box: Classic Vinyl HD",
+            "pass": true
+          },
+          {
+            "detail": "RTL",
+            "name": "tile name: RTL",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "tile play: RTL",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "tile favorite: RTL",
+            "pass": true
+          },
+          {
+            "detail": "2",
+            "name": "tile badges: RTL",
+            "pass": true
+          },
+          {
+            "detail": "360x196",
+            "name": "tile box: RTL",
+            "pass": true
+          },
+          {
+            "detail": "France Info",
+            "name": "tile name: France Info",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "tile play: France Info",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "tile favorite: France Info",
+            "pass": true
+          },
+          {
+            "detail": "2",
+            "name": "tile badges: France Info",
+            "pass": true
+          },
+          {
+            "detail": "360x196",
+            "name": "tile box: France Info",
+            "pass": true
+          },
+          {
+            "detail": "SMOOTH JAZZ",
+            "name": "tile name: SMOOTH JAZZ",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "tile play: SMOOTH JAZZ",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "tile favorite: SMOOTH JAZZ",
+            "pass": true
+          },
+          {
+            "detail": "2",
+            "name": "tile badges: SMOOTH JAZZ",
+            "pass": true
+          },
+          {
+            "detail": "360x196",
+            "name": "tile box: SMOOTH JAZZ",
+            "pass": true
+          },
+          {
+            "detail": "MANGORADIO",
+            "name": "tile name: MANGORADIO",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "tile play: MANGORADIO",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "tile favorite: MANGORADIO",
+            "pass": true
+          },
+          {
+            "detail": "2",
+            "name": "tile badges: MANGORADIO",
+            "pass": true
+          },
+          {
+            "detail": "360x196",
+            "name": "tile box: MANGORADIO",
+            "pass": true
+          },
+          {
+            "detail": "Radio Armisa",
+            "name": "tile name: Radio Armisa",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "tile play: Radio Armisa",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "tile favorite: Radio Armisa",
+            "pass": true
+          },
+          {
+            "detail": "2",
+            "name": "tile badges: Radio Armisa",
+            "pass": true
+          },
+          {
+            "detail": "360x196",
+            "name": "tile box: Radio Armisa",
+            "pass": true
+          },
+          {
+            "detail": "SWR3",
+            "name": "tile name: SWR3",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "tile play: SWR3",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "tile favorite: SWR3",
+            "pass": true
+          },
+          {
+            "detail": "2",
+            "name": "tile badges: SWR3",
+            "pass": true
+          },
+          {
+            "detail": "360x196",
+            "name": "tile box: SWR3",
+            "pass": true
+          },
+          {
+            "detail": "Hindi Gold Radio",
+            "name": "tile name: Hindi Gold Radio",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "tile play: Hindi Gold Radio",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "tile favorite: Hindi Gold Radio",
+            "pass": true
+          },
+          {
+            "detail": "2",
+            "name": "tile badges: Hindi Gold Radio",
+            "pass": true
+          },
+          {
+            "detail": "360x196",
+            "name": "tile box: Hindi Gold Radio",
+            "pass": true
+          },
+          {
+            "detail": "Radio Paradise Main Mix EU 320k AAC",
+            "name": "tile name: Radio Paradise Main Mix EU 320k AAC",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "tile play: Radio Paradise Main Mix EU 320k AAC",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "tile favorite: Radio Paradise Main Mix EU 320k AAC",
+            "pass": true
+          },
+          {
+            "detail": "2",
+            "name": "tile badges: Radio Paradise Main Mix EU 320k AAC",
+            "pass": true
+          },
+          {
+            "detail": "360x203",
+            "name": "tile box: Radio Paradise Main Mix EU 320k AAC",
+            "pass": true
+          },
+          {
+            "detail": "Europe",
+            "name": "tile name: Europe",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "tile play: Europe",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "tile favorite: Europe",
+            "pass": true
+          },
+          {
+            "detail": "2",
+            "name": "tile badges: Europe",
+            "pass": true
+          },
+          {
+            "detail": "360x196",
+            "name": "tile box: Europe",
+            "pass": true
+          },
+          {
+            "detail": "Power POP",
+            "name": "tile name: Power POP",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "tile play: Power POP",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "tile favorite: Power POP",
+            "pass": true
+          },
+          {
+            "detail": "2",
+            "name": "tile badges: Power POP",
+            "pass": true
+          },
+          {
+            "detail": "360x196",
+            "name": "tile box: Power POP",
+            "pass": true
+          },
+          {
+            "detail": "80s80s Radio",
+            "name": "tile name: 80s80s Radio",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "tile play: 80s80s Radio",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "tile favorite: 80s80s Radio",
+            "pass": true
+          },
+          {
+            "detail": "2",
+            "name": "tile badges: 80s80s Radio",
+            "pass": true
+          },
+          {
+            "detail": "360x196",
+            "name": "tile box: 80s80s Radio",
+            "pass": true
+          },
+          {
+            "detail": "Heart 80s",
+            "name": "tile name: Heart 80s",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "tile play: Heart 80s",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "tile favorite: Heart 80s",
+            "pass": true
+          },
+          {
+            "detail": "2",
+            "name": "tile badges: Heart 80s",
+            "pass": true
+          },
+          {
+            "detail": "360x196",
+            "name": "tile box: Heart 80s",
+            "pass": true
+          },
+          {
+            "detail": "KRAL FM",
+            "name": "tile name: KRAL FM",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "tile play: KRAL FM",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "tile favorite: KRAL FM",
+            "pass": true
+          },
+          {
+            "detail": "2",
+            "name": "tile badges: KRAL FM",
+            "pass": true
+          },
+          {
+            "detail": "360x196",
+            "name": "tile box: KRAL FM",
+            "pass": true
+          },
+          {
+            "detail": "BBC World Service",
+            "name": "tile name: BBC World Service",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "tile play: BBC World Service",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "tile favorite: BBC World Service",
+            "pass": true
+          },
+          {
+            "detail": "2",
+            "name": "tile badges: BBC World Service",
+            "pass": true
+          },
+          {
+            "detail": "360x196",
+            "name": "tile box: BBC World Service",
+            "pass": true
+          },
+          {
+            "detail": "Bollywood Gaane Purane",
+            "name": "tile name: Bollywood Gaane Purane",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "tile play: Bollywood Gaane Purane",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "tile favorite: Bollywood Gaane Purane",
+            "pass": true
+          },
+          {
+            "detail": "2",
+            "name": "tile badges: Bollywood Gaane Purane",
+            "pass": true
+          },
+          {
+            "detail": "360x196",
+            "name": "tile box: Bollywood Gaane Purane",
+            "pass": true
+          },
+          {
+            "detail": "Nostalgie HQ",
+            "name": "tile name: Nostalgie HQ",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "tile play: Nostalgie HQ",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "tile favorite: Nostalgie HQ",
+            "pass": true
+          },
+          {
+            "detail": "2",
+            "name": "tile badges: Nostalgie HQ",
+            "pass": true
+          },
+          {
+            "detail": "360x196",
+            "name": "tile box: Nostalgie HQ",
+            "pass": true
+          },
+          {
+            "detail": "RMC Info Talk Sport",
+            "name": "tile name: RMC Info Talk Sport",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "tile play: RMC Info Talk Sport",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "tile favorite: RMC Info Talk Sport",
+            "pass": true
+          },
+          {
+            "detail": "2",
+            "name": "tile badges: RMC Info Talk Sport",
+            "pass": true
+          },
+          {
+            "detail": "360x196",
+            "name": "tile box: RMC Info Talk Sport",
+            "pass": true
+          },
+          {
+            "detail": "Rai Radio",
+            "name": "tile name: Rai Radio",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "tile play: Rai Radio",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "tile favorite: Rai Radio",
+            "pass": true
+          },
+          {
+            "detail": "2",
+            "name": "tile badges: Rai Radio",
+            "pass": true
+          },
+          {
+            "detail": "360x196",
+            "name": "tile box: Rai Radio",
+            "pass": true
+          },
+          {
+            "detail": "Fox News Radio",
+            "name": "tile name: Fox News Radio",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "tile play: Fox News Radio",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "tile favorite: Fox News Radio",
+            "pass": true
+          },
+          {
+            "detail": "2",
+            "name": "tile badges: Fox News Radio",
+            "pass": true
+          },
+          {
+            "detail": "360x196",
+            "name": "tile box: Fox News Radio",
+            "pass": true
+          },
+          {
+            "detail": "Deutschlandfunk DLF MP3 128k",
+            "name": "tile name: Deutschlandfunk DLF MP3 128k",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "tile play: Deutschlandfunk DLF MP3 128k",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "tile favorite: Deutschlandfunk DLF MP3 128k",
+            "pass": true
+          },
+          {
+            "detail": "2",
+            "name": "tile badges: Deutschlandfunk DLF MP3 128k",
+            "pass": true
+          },
+          {
+            "detail": "360x196",
+            "name": "tile box: Deutschlandfunk DLF MP3 128k",
+            "pass": true
+          },
+          {
+            "detail": "DamarTurk FM",
+            "name": "tile name: DamarTurk FM",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "tile play: DamarTurk FM",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "tile favorite: DamarTurk FM",
+            "pass": true
+          },
+          {
+            "detail": "2",
+            "name": "tile badges: DamarTurk FM",
+            "pass": true
+          },
+          {
+            "detail": "360x196",
+            "name": "tile box: DamarTurk FM",
+            "pass": true
+          },
+          {
+            "detail": "MY RADIO DJ",
+            "name": "tile name: MY RADIO DJ",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "tile play: MY RADIO DJ",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "tile favorite: MY RADIO DJ",
+            "pass": true
+          },
+          {
+            "detail": "2",
+            "name": "tile badges: MY RADIO DJ",
+            "pass": true
+          },
+          {
+            "detail": "360x196",
+            "name": "tile box: MY RADIO DJ",
+            "pass": true
+          },
+          {
+            "detail": "18.58",
             "name": "contrast .rf-tile-name",
             "pass": true
           },
@@ -2572,12 +2676,18 @@
           },
           {
             "detail": "",
-            "name": "mobile equalizer opens",
+            "name": "mobile audio center opens",
+            "pass": true
+          },
+          {
+            "detail": "RadioFlow Test Tone",
+            "name": "mobile station title in audio center",
             "pass": true
           }
         ],
         "extra": {
-          "eqOpen": true,
+          "acTitle": "RadioFlow Test Tone",
+          "audioCenterOpen": true,
           "menuOpen": true
         },
         "metrics": {
@@ -2590,6 +2700,7 @@
           },
           "bg": "rgb(4, 6, 11)",
           "errors": [],
+          "images": 2,
           "innerWidth": 390,
           "interactive": 117,
           "scrollWidth": 390,
@@ -2604,10 +2715,875 @@
         },
         "screenshots": [
           "artifacts/screenshots/mobile-home.png",
-          "artifacts/screenshots/mobile-menu-sound.png"
+          "artifacts/screenshots/mobile-audio-center.png"
         ]
       },
       "width": 390
+    },
+    {
+      "device": "car",
+      "height": 600,
+      "result": {
+        "checks": [
+          {
+            "detail": "",
+            "name": "lang",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "title",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "main landmark",
+            "pass": true
+          },
+          {
+            "detail": "0",
+            "name": "single h1 or page heading",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "skip link",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "header visible",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "logo RadioFlow",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "logo made by Sanot",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "toolbar visible",
+            "pass": true
+          },
+          {
+            "detail": "7",
+            "name": "toolbar has 7 tools",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "player bar visible",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "scroll buttons visible",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "home root exists",
+            "pass": true
+          },
+          {
+            "detail": "All Stations",
+            "name": "page title All Stations",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "now playing hidden before play",
+            "pass": true
+          },
+          {
+            "detail": "24",
+            "name": "station tiles present",
+            "pass": true
+          },
+          {
+            "detail": "0px",
+            "name": "no horizontal overflow",
+            "pass": true
+          },
+          {
+            "detail": "none",
+            "name": "global text selection disabled",
+            "pass": true
+          },
+          {
+            "detail": "text",
+            "name": "input selection enabled",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "no external stylesheets",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "no external scripts",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "no external font links",
+            "pass": true
+          },
+          {
+            "detail": "5/5",
+            "name": "station images loaded",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "visualizer canvas exists",
+            "pass": true
+          },
+          {
+            "detail": "200x120",
+            "name": "canvas sized",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "audio center hidden before open",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "mini visualizer hidden at top",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "debug state exposed",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "state persisted key",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "state version 2",
+            "pass": true
+          },
+          {
+            "detail": "rgb(4, 6, 11)",
+            "name": "dark background",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "player is fixed",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "header is sticky",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "logo is link home",
+            "pass": true
+          },
+          {
+            "detail": "24",
+            "name": "tiles count >= 1",
+            "pass": true
+          },
+          {
+            "detail": "0 unnamed / 119",
+            "name": "visible controls named",
+            "pass": true
+          },
+          {
+            "detail": "0 small / 43",
+            "name": "primary targets sized",
+            "pass": true
+          },
+          {
+            "detail": "Christmas Hits Radio NL",
+            "name": "tile name: Christmas Hits Radio NL",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "tile play: Christmas Hits Radio NL",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "tile favorite: Christmas Hits Radio NL",
+            "pass": true
+          },
+          {
+            "detail": "2",
+            "name": "tile badges: Christmas Hits Radio NL",
+            "pass": true
+          },
+          {
+            "detail": "300x188",
+            "name": "tile box: Christmas Hits Radio NL",
+            "pass": true
+          },
+          {
+            "detail": "Classic Vinyl HD",
+            "name": "tile name: Classic Vinyl HD",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "tile play: Classic Vinyl HD",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "tile favorite: Classic Vinyl HD",
+            "pass": true
+          },
+          {
+            "detail": "2",
+            "name": "tile badges: Classic Vinyl HD",
+            "pass": true
+          },
+          {
+            "detail": "300x188",
+            "name": "tile box: Classic Vinyl HD",
+            "pass": true
+          },
+          {
+            "detail": "RTL",
+            "name": "tile name: RTL",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "tile play: RTL",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "tile favorite: RTL",
+            "pass": true
+          },
+          {
+            "detail": "2",
+            "name": "tile badges: RTL",
+            "pass": true
+          },
+          {
+            "detail": "300x188",
+            "name": "tile box: RTL",
+            "pass": true
+          },
+          {
+            "detail": "France Info",
+            "name": "tile name: France Info",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "tile play: France Info",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "tile favorite: France Info",
+            "pass": true
+          },
+          {
+            "detail": "2",
+            "name": "tile badges: France Info",
+            "pass": true
+          },
+          {
+            "detail": "300x188",
+            "name": "tile box: France Info",
+            "pass": true
+          },
+          {
+            "detail": "SMOOTH JAZZ",
+            "name": "tile name: SMOOTH JAZZ",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "tile play: SMOOTH JAZZ",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "tile favorite: SMOOTH JAZZ",
+            "pass": true
+          },
+          {
+            "detail": "2",
+            "name": "tile badges: SMOOTH JAZZ",
+            "pass": true
+          },
+          {
+            "detail": "300x188",
+            "name": "tile box: SMOOTH JAZZ",
+            "pass": true
+          },
+          {
+            "detail": "MANGORADIO",
+            "name": "tile name: MANGORADIO",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "tile play: MANGORADIO",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "tile favorite: MANGORADIO",
+            "pass": true
+          },
+          {
+            "detail": "2",
+            "name": "tile badges: MANGORADIO",
+            "pass": true
+          },
+          {
+            "detail": "300x188",
+            "name": "tile box: MANGORADIO",
+            "pass": true
+          },
+          {
+            "detail": "Radio Armisa",
+            "name": "tile name: Radio Armisa",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "tile play: Radio Armisa",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "tile favorite: Radio Armisa",
+            "pass": true
+          },
+          {
+            "detail": "2",
+            "name": "tile badges: Radio Armisa",
+            "pass": true
+          },
+          {
+            "detail": "300x188",
+            "name": "tile box: Radio Armisa",
+            "pass": true
+          },
+          {
+            "detail": "SWR3",
+            "name": "tile name: SWR3",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "tile play: SWR3",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "tile favorite: SWR3",
+            "pass": true
+          },
+          {
+            "detail": "2",
+            "name": "tile badges: SWR3",
+            "pass": true
+          },
+          {
+            "detail": "300x188",
+            "name": "tile box: SWR3",
+            "pass": true
+          },
+          {
+            "detail": "Hindi Gold Radio",
+            "name": "tile name: Hindi Gold Radio",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "tile play: Hindi Gold Radio",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "tile favorite: Hindi Gold Radio",
+            "pass": true
+          },
+          {
+            "detail": "2",
+            "name": "tile badges: Hindi Gold Radio",
+            "pass": true
+          },
+          {
+            "detail": "300x188",
+            "name": "tile box: Hindi Gold Radio",
+            "pass": true
+          },
+          {
+            "detail": "Radio Paradise Main Mix EU 320k AAC",
+            "name": "tile name: Radio Paradise Main Mix EU 320k AAC",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "tile play: Radio Paradise Main Mix EU 320k AAC",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "tile favorite: Radio Paradise Main Mix EU 320k AAC",
+            "pass": true
+          },
+          {
+            "detail": "2",
+            "name": "tile badges: Radio Paradise Main Mix EU 320k AAC",
+            "pass": true
+          },
+          {
+            "detail": "300x197",
+            "name": "tile box: Radio Paradise Main Mix EU 320k AAC",
+            "pass": true
+          },
+          {
+            "detail": "Europe",
+            "name": "tile name: Europe",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "tile play: Europe",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "tile favorite: Europe",
+            "pass": true
+          },
+          {
+            "detail": "2",
+            "name": "tile badges: Europe",
+            "pass": true
+          },
+          {
+            "detail": "300x197",
+            "name": "tile box: Europe",
+            "pass": true
+          },
+          {
+            "detail": "Power POP",
+            "name": "tile name: Power POP",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "tile play: Power POP",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "tile favorite: Power POP",
+            "pass": true
+          },
+          {
+            "detail": "2",
+            "name": "tile badges: Power POP",
+            "pass": true
+          },
+          {
+            "detail": "300x197",
+            "name": "tile box: Power POP",
+            "pass": true
+          },
+          {
+            "detail": "80s80s Radio",
+            "name": "tile name: 80s80s Radio",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "tile play: 80s80s Radio",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "tile favorite: 80s80s Radio",
+            "pass": true
+          },
+          {
+            "detail": "2",
+            "name": "tile badges: 80s80s Radio",
+            "pass": true
+          },
+          {
+            "detail": "300x199",
+            "name": "tile box: 80s80s Radio",
+            "pass": true
+          },
+          {
+            "detail": "Heart 80s",
+            "name": "tile name: Heart 80s",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "tile play: Heart 80s",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "tile favorite: Heart 80s",
+            "pass": true
+          },
+          {
+            "detail": "2",
+            "name": "tile badges: Heart 80s",
+            "pass": true
+          },
+          {
+            "detail": "300x199",
+            "name": "tile box: Heart 80s",
+            "pass": true
+          },
+          {
+            "detail": "KRAL FM",
+            "name": "tile name: KRAL FM",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "tile play: KRAL FM",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "tile favorite: KRAL FM",
+            "pass": true
+          },
+          {
+            "detail": "2",
+            "name": "tile badges: KRAL FM",
+            "pass": true
+          },
+          {
+            "detail": "300x199",
+            "name": "tile box: KRAL FM",
+            "pass": true
+          },
+          {
+            "detail": "BBC World Service",
+            "name": "tile name: BBC World Service",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "tile play: BBC World Service",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "tile favorite: BBC World Service",
+            "pass": true
+          },
+          {
+            "detail": "2",
+            "name": "tile badges: BBC World Service",
+            "pass": true
+          },
+          {
+            "detail": "300x199",
+            "name": "tile box: BBC World Service",
+            "pass": true
+          },
+          {
+            "detail": "Bollywood Gaane Purane",
+            "name": "tile name: Bollywood Gaane Purane",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "tile play: Bollywood Gaane Purane",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "tile favorite: Bollywood Gaane Purane",
+            "pass": true
+          },
+          {
+            "detail": "2",
+            "name": "tile badges: Bollywood Gaane Purane",
+            "pass": true
+          },
+          {
+            "detail": "300x199",
+            "name": "tile box: Bollywood Gaane Purane",
+            "pass": true
+          },
+          {
+            "detail": "Nostalgie HQ",
+            "name": "tile name: Nostalgie HQ",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "tile play: Nostalgie HQ",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "tile favorite: Nostalgie HQ",
+            "pass": true
+          },
+          {
+            "detail": "2",
+            "name": "tile badges: Nostalgie HQ",
+            "pass": true
+          },
+          {
+            "detail": "300x199",
+            "name": "tile box: Nostalgie HQ",
+            "pass": true
+          },
+          {
+            "detail": "RMC Info Talk Sport",
+            "name": "tile name: RMC Info Talk Sport",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "tile play: RMC Info Talk Sport",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "tile favorite: RMC Info Talk Sport",
+            "pass": true
+          },
+          {
+            "detail": "2",
+            "name": "tile badges: RMC Info Talk Sport",
+            "pass": true
+          },
+          {
+            "detail": "300x188",
+            "name": "tile box: RMC Info Talk Sport",
+            "pass": true
+          },
+          {
+            "detail": "Rai Radio",
+            "name": "tile name: Rai Radio",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "tile play: Rai Radio",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "tile favorite: Rai Radio",
+            "pass": true
+          },
+          {
+            "detail": "2",
+            "name": "tile badges: Rai Radio",
+            "pass": true
+          },
+          {
+            "detail": "300x188",
+            "name": "tile box: Rai Radio",
+            "pass": true
+          },
+          {
+            "detail": "Fox News Radio",
+            "name": "tile name: Fox News Radio",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "tile play: Fox News Radio",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "tile favorite: Fox News Radio",
+            "pass": true
+          },
+          {
+            "detail": "2",
+            "name": "tile badges: Fox News Radio",
+            "pass": true
+          },
+          {
+            "detail": "300x188",
+            "name": "tile box: Fox News Radio",
+            "pass": true
+          },
+          {
+            "detail": "Deutschlandfunk DLF MP3 128k",
+            "name": "tile name: Deutschlandfunk DLF MP3 128k",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "tile play: Deutschlandfunk DLF MP3 128k",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "tile favorite: Deutschlandfunk DLF MP3 128k",
+            "pass": true
+          },
+          {
+            "detail": "2",
+            "name": "tile badges: Deutschlandfunk DLF MP3 128k",
+            "pass": true
+          },
+          {
+            "detail": "300x197",
+            "name": "tile box: Deutschlandfunk DLF MP3 128k",
+            "pass": true
+          },
+          {
+            "detail": "DamarTurk FM",
+            "name": "tile name: DamarTurk FM",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "tile play: DamarTurk FM",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "tile favorite: DamarTurk FM",
+            "pass": true
+          },
+          {
+            "detail": "2",
+            "name": "tile badges: DamarTurk FM",
+            "pass": true
+          },
+          {
+            "detail": "300x197",
+            "name": "tile box: DamarTurk FM",
+            "pass": true
+          },
+          {
+            "detail": "MY RADIO DJ",
+            "name": "tile name: MY RADIO DJ",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "tile play: MY RADIO DJ",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "tile favorite: MY RADIO DJ",
+            "pass": true
+          },
+          {
+            "detail": "2",
+            "name": "tile badges: MY RADIO DJ",
+            "pass": true
+          },
+          {
+            "detail": "300x197",
+            "name": "tile box: MY RADIO DJ",
+            "pass": true
+          },
+          {
+            "detail": "18.58",
+            "name": "contrast .rf-tile-name",
+            "pass": true
+          },
+          {
+            "detail": "8.07",
+            "name": "contrast .rf-tile-sub",
+            "pass": true
+          },
+          {
+            "detail": "18.24",
+            "name": "contrast .rf-player-title",
+            "pass": true
+          },
+          {
+            "detail": "8.07",
+            "name": "contrast .rf-player-sub",
+            "pass": true
+          },
+          {
+            "detail": "8.07",
+            "name": "contrast .rf-tool",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "no runtime errors",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "car audio center opens",
+            "pass": true
+          },
+          {
+            "detail": "RadioFlow Test Tone",
+            "name": "car station title in audio center",
+            "pass": true
+          }
+        ],
+        "extra": {
+          "acTitle": "RadioFlow Test Tone",
+          "audioCenterOpen": true
+        },
+        "metrics": {
+          "audio": {
+            "bins": 0,
+            "built": false,
+            "contextState": "none",
+            "fftSize": 0,
+            "ready": false
+          },
+          "bg": "rgb(4, 6, 11)",
+          "errors": [],
+          "images": 5,
+          "innerWidth": 1024,
+          "interactive": 119,
+          "scrollWidth": 1024,
+          "state": {
+            "eqPreset": "flat",
+            "favorites": 0,
+            "recent": 0,
+            "route": "/",
+            "volume": 0.72
+          },
+          "tiles": 24
+        },
+        "screenshots": [
+          "artifacts/screenshots/car-home.png",
+          "artifacts/screenshots/car-audio-center.png"
+        ]
+      },
+      "width": 1024
     }
   ],
   "failed": 0,

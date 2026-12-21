@@ -8,12 +8,12 @@ export function renderMessage(msg, onStation) {
     const list = document.createElement('div'); list.className = 'rf-msg-stations';
     for (const station of msg.stations.slice(0, 6)) {
       const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'rf-mini-station';
-      const left = document.createElement('span'); const strong = document.createElement('strong'); strong.textContent = cleanStationName(station.name); const meta = document.createElement('span'); meta.textContent = `${safeText(station.genre || 'Radio', 24)} · ${shortenCountryName(station.country)}`; left.append(strong, meta);
+      const left = document.createElement('span'); const strong = document.createElement('strong'); strong.textContent = cleanStationName(station.name);
+      const meta = document.createElement('span'); meta.textContent = `${safeText(station.genre || 'Radio', 24)} · ${shortenCountryName(station.country)}`; left.append(strong, meta);
       const play = document.createElement('span'); play.textContent = '▶'; play.setAttribute('aria-hidden', 'true');
       btn.append(left, play); btn.addEventListener('click', () => onStation && onStation(station, msg.stations)); list.appendChild(btn);
     }
     el.appendChild(list);
   }
-  if (msg.role === 'assistant' && msg.source) { const meta = document.createElement('div'); meta.className = 'rf-msg-meta'; meta.textContent = msg.source === 'kilo' ? 'Kilo free model · verified tools' : 'Local tool router · offline fallback'; el.appendChild(meta); }
   return el;
 }

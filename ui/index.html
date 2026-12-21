@@ -6,12 +6,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#04060b">
-  <meta name="description" content="RadioFlow — event-driven internet radio with real equalizer, exciter and color music.">
-  <title>RadioFlow — dark cube radio</title>
+  <meta name="description" content="RadioFlow — internet radio with a real equalizer, sound enhancer, visualizer and AI radio assistant.">
+  <title>RadioFlow — Internet Radio</title>
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="manifest" href="/manifest.webmanifest">
   <link rel="stylesheet" href="/ui/styles/cube-tokens.css">
   <link rel="stylesheet" href="/ui/styles/cube-base.css">
+  <link rel="stylesheet" href="/ui/styles/cube-header.css">
   <link rel="stylesheet" href="/ui/styles/cube-layout.css">
   <link rel="stylesheet" href="/ui/styles/cube-tiles.css">
   <link rel="stylesheet" href="/ui/styles/cube-controls.css">
@@ -19,6 +20,8 @@
   <link rel="stylesheet" href="/ui/styles/cube-dialogs.css">
   <link rel="stylesheet" href="/ui/styles/cube-chat.css">
   <link rel="stylesheet" href="/ui/styles/cube-audio.css">
+  <link rel="stylesheet" href="/ui/styles/cube-audio-center.css">
+  <link rel="stylesheet" href="/ui/styles/cube-car.css">
   <link rel="stylesheet" href="/ui/styles/cube-responsive.css">
 </head>
 <body>
@@ -28,32 +31,33 @@
     <header id="rf-header" class="rf-header"></header>
     <div id="rf-fixed-controls" class="rf-fixed" role="toolbar" aria-label="Quick controls"></div>
     <main id="main" class="rf-main">
-      <section id="rf-hero" class="rf-hero" aria-label="RadioFlow overview">
-        <div class="rf-hero-copy">
-          <p class="rf-kicker">EVENT-DRIVEN · ZERO TIMERS · 100% BROWSER PERSISTENT</p>
-          <h1 class="rf-hero-title">Radio, rebuilt<br><span>in living cubes.</span></h1>
-          <p class="rf-hero-sub">Real 10-band equalizer, harmonic exciter, loudness maximizer and color music — all running on the real stream, even on a weak phone.</p>
-          <div class="rf-hero-actions">
-            <button class="rf-btn rf-btn-accent" data-rf-action="eq-open" type="button">Open Equalizer</button>
-            <button class="rf-btn" data-rf-action="search-open" type="button">Search stations</button>
+      <section id="rf-now-playing" class="rf-now-playing" aria-label="Now playing" hidden>
+        <div class="rf-now-card">
+          <div id="rf-now-bg" class="rf-now-bg" aria-hidden="true"></div>
+          <div class="rf-now-content">
+            <div class="rf-now-main">
+              <div class="rf-now-left">
+                <div class="rf-now-art-wrap"><div id="rf-now-art" class="rf-art" aria-hidden="true"></div><span class="rf-now-dot" aria-hidden="true"></span></div>
+                <div class="rf-now-meta">
+                  <div class="rf-now-label">NOW PLAYING</div>
+                  <div id="rf-now-title" class="rf-now-title">Choose a station</div>
+                  <div id="rf-now-badges" class="rf-now-badges"></div>
+                </div>
+              </div>
+              <div id="rf-now-actions" class="rf-now-actions"></div>
+            </div>
+            <div id="rf-now-record" class="rf-now-record"></div>
+            <div id="rf-visualizer" class="rf-visualizer" aria-label="Audio visualizer"></div>
+            <div id="rf-eq-panel" class="rf-eq-panel" hidden></div>
+            <div class="rf-now-footer"><span class="rf-live-dot" aria-hidden="true"></span><span id="rf-now-status">Ready</span></div>
           </div>
-          <div class="rf-hero-chips" aria-label="Feature highlights">
-            <span class="rf-chip">10-band EQ</span>
-            <span class="rf-chip">Exciter + Maximizer</span>
-            <span class="rf-chip">Real FFT color music</span>
-            <span class="rf-chip">Smart Kilo AI chat</span>
-          </div>
-        </div>
-        <div class="rf-hero-stage">
-          <div id="rf-visualizer" class="rf-visualizer" aria-label="Live spectrum visualizer"></div>
-          <div class="rf-stage-caption"><span class="rf-live-dot"></span> LIVE SPECTRUM · <span id="rf-stage-mode">CUBES</span></div>
         </div>
       </section>
-      <section id="rf-now-playing" class="rf-now-playing" aria-label="Now playing"></section>
       <section id="rf-home-root" class="rf-home-root"></section>
     </main>
     <footer id="rf-player-ui" class="rf-player-ui" aria-label="Radio player"></footer>
-    <div id="rf-eq-panel" class="rf-eq-panel"></div>
+    <div id="rf-audio-center" class="rf-audio-center-root"></div>
+    <div id="rf-scroll-buttons"></div>
     <div id="rf-dialogs" class="rf-dialogs"></div>
     <div id="rf-chat-root"></div>
     <div id="rf-guide-root"></div>

@@ -1,9 +1,9 @@
 /* 🧊 CUBE: format | 📅 2026-12-21 | 🎯 pure station formatting, deterministic gradients, safe text */
 export function cleanStationName(raw = '') {
   const words = String(raw).split(/\s+/).filter((w) => w && !/^\d+(\.\d+)?$/.test(w) && !/^\(?\d+(\.\d+)?(kbps|mhz|hz)?\)?$/i.test(w));
-  const cleaned = words.join(' ').replace(/[^a-zA-Z0-9&\s']/g, ' ').replace(/\s+/g, ' ').trim();
+  const cleaned = words.join(' ').replace(/[^\p{L}\p{N}&\s']/gu, ' ').replace(/\s+/g, ' ').trim();
   if (!cleaned) return 'Radio';
-  return cleaned.replace(/\b\w/g, (c) => c.toUpperCase());
+  return cleaned.replace(/(^|[\s\-])(\p{L})/gu, (m, a, b) => a + b.toUpperCase());
 }
 
 export function shortenCountryName(name = '') {
@@ -27,3 +27,5 @@ export function gradientFor(name = '') {
 
 export function initialOf(name = '') { return cleanStationName(name).slice(0, 1).toUpperCase() || 'R'; }
 export function safeText(value, max = 200) { return String(value ?? '').replace(/[\u0000-\u001f]/g, ' ').trim().slice(0, max); }
+
+export function capitalizeWords(text = '') { return String(text).replace(/(^|[\s\-/,&])(\p{L})/gu, (m, a, b) => a + b.toUpperCase()); }

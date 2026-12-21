@@ -1,7 +1,7 @@
-//! 🧊 CUBE: ai-kilo-parse | 📅 2026-12-21 | 🎯 Kilo prompt + strict JSON reply parser; pure text boundaries.
+//! 🧊 CUBE: ai-gateway-parse | 📅 2026-12-21 | 🎯 AI gateway prompt + strict JSON reply parser; pure text boundaries.
 //! 🔲 FACES: input → candidates/content | output → prompt / parsed reply+action | errors → None
 //! 🧬 KIND: Gate helper | REPLACE: other model adapter may reuse or replace parser
-//! 🧩 NEIGHBORS: cube-ai-kilo, chat types | ⚡ PATH: sync, only on user chat event
+//! 🧩 NEIGHBORS: cube-ai-gateway, chat types | ⚡ PATH: sync, only on user chat event
 use crate::cubes::law::cube_chat_types::{ChatAction, ChatRequest};
 use crate::cubes::law::cube_station::Station;
 

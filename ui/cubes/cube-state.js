@@ -15,6 +15,8 @@ const DEFAULTS = () => ({
   favorites: [],
   search: '',
   filters: { genre: '', country: '', mode: 'default' },
+  taxonomy: { genres: [], countries: [] },
+  audioCenter: { open: false },
   stationsCache: { key: '', items: [], offset: 0 },
   chat: { open: false, minimized: false, messages: [], draft: '', topic: '' },
   settings: { notifications: true, guideSeen: false, showFps: false, visualizerMode: 'cubes', palette: 'aurora', quality: 'auto', reducedFx: false, menuOpen: false },

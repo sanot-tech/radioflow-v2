@@ -9,6 +9,7 @@ import { initPlayer } from './cubes/cube-player.js';
 import { initRecorder } from './cubes/cube-recorder.js';
 import { initEqPanel } from './cubes/cube-eq-panel.js';
 import { initVisualizer } from './cubes/cube-visualizer.js';
+import { initVisualizerDock } from './cubes/cube-visualizer-dock.js';
 import { initNowPlaying } from './cubes/cube-now-playing.js';
 import { initHeader } from './cubes/cube-header.js';
 import { initFixedControls } from './cubes/cube-fixed-controls.js';
@@ -19,6 +20,8 @@ import { initGuide } from './cubes/cube-guide.js';
 import { initHome } from './cubes/cube-home.js';
 import { initChat } from './cubes/cube-chat.js';
 import { initRouter } from './cubes/cube-router.js';
+import { initAudioCenter } from './cubes/cube-audio-center.js';
+import { initScrollButtons } from './cubes/cube-scroll-buttons.js';
 
 function boot() {
   initNotifications();
@@ -28,6 +31,7 @@ function boot() {
   initRecorder();
   initEqPanel();
   initVisualizer();
+  initVisualizerDock();
   initNowPlaying();
   initHeader();
   initFixedControls();
@@ -37,6 +41,8 @@ function boot() {
   initGuide();
   initHome();
   initChat();
+  initAudioCenter();
+  initScrollButtons();
   on('click', (event) => {
     const target = event.target.closest('[data-rf-action="search-open"]');
     if (target) { event.preventDefault(); emit('rf:open-search'); }

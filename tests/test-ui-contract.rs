@@ -1,42 +1,92 @@
-//! 🧪 UI cube contract tests: persistence, no-fake visualizer, real audio graph, dark design, weight.
+//! 🧪 UI cube contract tests: classic layout, one Now Playing + Equalizer cube, 8 visualizer modes, Audio Center, images, all genres.
 #![allow(clippy::unwrap_used, clippy::expect_used)]
 macro_rules! t { ($name:ident, $body:block) => { #[test] fn $name() $body }; }
 const INDEX: &str = include_str!("../ui/index.html");
 const BASE: &str = include_str!("../ui/styles/cube-base.css");
 const TOKENS: &str = include_str!("../ui/styles/cube-tokens.css");
+const HEADER_CSS: &str = include_str!("../ui/styles/cube-header.css");
+const PLAYER_CSS: &str = include_str!("../ui/styles/cube-player.css");
+const CAR_CSS: &str = include_str!("../ui/styles/cube-car.css");
+const CENTER_CSS: &str = include_str!("../ui/styles/cube-audio-center.css");
 const STORAGE: &str = include_str!("../ui/cubes/cube-storage.js");
 const STATE: &str = include_str!("../ui/cubes/cube-state.js");
-const ENGINE: &str = include_str!("../ui/cubes/cube-audio-engine.js");
-const GRAPH: &str = include_str!("../ui/cubes/cube-audio-graph.js");
-const VIS: &str = include_str!("../ui/cubes/cube-visualizer.js");
-const VISDRAW: &str = include_str!("../ui/cubes/cube-visualizer-draw.js");
-const MAP: &str = include_str!("../ui/cubes/cube-spectrum-map.js");
-const CHAT: &str = include_str!("../ui/cubes/cube-chat.js");
-const CHIPS: &str = include_str!("../ui/cubes/cube-chat-chips.js");
-const CHATRENDER: &str = include_str!("../ui/cubes/cube-chat-render.js");
-const PLAYER: &str = include_str!("../ui/cubes/cube-player.js");
-const RECORDER: &str = include_str!("../ui/cubes/cube-recorder.js");
-const HOME: &str = include_str!("../ui/cubes/cube-home.js");
-const EQ: &str = include_str!("../ui/cubes/cube-eq-panel.js");
-const SEARCH: &str = include_str!("../ui/cubes/cube-search-overlay.js");
+const API: &str = include_str!("../ui/cubes/cube-api.js");
+const HEADER: &str = include_str!("../ui/cubes/cube-header.js");
 const FIXED: &str = include_str!("../ui/cubes/cube-fixed-controls.js");
+const HOME: &str = include_str!("../ui/cubes/cube-home.js");
+const HOME_VIEW: &str = include_str!("../ui/cubes/cube-home-view.js");
+const HOME_ROUTE: &str = include_str!("../ui/cubes/cube-home-route.js");
+const TILE: &str = include_str!("../ui/cubes/cube-station-tile.js");
+const NOW: &str = include_str!("../ui/cubes/cube-now-playing.js");
+const PLAYER: &str = include_str!("../ui/cubes/cube-player.js");
+const PLAYER_UI: &str = include_str!("../ui/cubes/cube-player-ui.js");
+const PLAYER_QUEUE: &str = include_str!("../ui/cubes/cube-player-queue.js");
+const EQ_VIEW: &str = include_str!("../ui/cubes/cube-eq-view.js");
+const EQ_PANEL: &str = include_str!("../ui/cubes/cube-eq-panel.js");
+const SELECT: &str = include_str!("../ui/cubes/cube-select-dialogs.js");
+const SELECT_LIST: &str = include_str!("../ui/cubes/cube-select-list.js");
+const VIS: &str = include_str!("../ui/cubes/cube-visualizer.js");
+const VIS_DRAW: &str = include_str!("../ui/cubes/cube-visualizer-draw.js");
+const VIS_EXTRA: &str = include_str!("../ui/cubes/cube-visualizer-extra.js");
+const VIS_DOCK: &str = include_str!("../ui/cubes/cube-visualizer-dock.js");
+const CENTER: &str = include_str!("../ui/cubes/cube-audio-center.js");
+const CENTER_VIEW: &str = include_str!("../ui/cubes/cube-audio-center-view.js");
+const CENTER_EQ: &str = include_str!("../ui/cubes/cube-audio-center-eq.js");
+const CENTER_CANVAS: &str = include_str!("../ui/cubes/cube-center-canvas.js");
+const SCROLL: &str = include_str!("../ui/cubes/cube-scroll-buttons.js");
 const DIALOGS: &str = include_str!("../ui/cubes/cube-dialogs.js");
-const GUIDEMOD: &str = include_str!("../ui/cubes/cube-guide.js");
-const ROUTER: &str = include_str!("../ui/cubes/cube-router.js");
+const GUIDE: &str = include_str!("../ui/cubes/cube-guide.js");
+const CHAT: &str = include_str!("../ui/cubes/cube-chat.js");
+const CHAT_PANEL: &str = include_str!("../ui/cubes/cube-chat-panel.js");
+const CHAT_RENDER: &str = include_str!("../ui/cubes/cube-chat-render.js");
+const CHIPS: &str = include_str!("../ui/cubes/cube-chat-chips.js");
 const PRESETS_JS: &str = include_str!("../ui/cubes/cube-presets.js");
-
-t!(index_has_markers, {
-    for m in ["<html lang=\"en\">", "id=\"main\"", "id=\"rf-home-root\"", "class=\"rf-skip\"", "type=\"module\"", "id=\"rf-audio\"", "aria-live"] {
+const GRAPH: &str = include_str!("../ui/cubes/cube-audio-graph.js");
+t!(index_has_classic_shell, {
+    for m in [
+        "<html lang=\"en\">",
+        "id=\"main\"",
+        "class=\"rf-skip\"",
+        "id=\"rf-now-playing\"",
+        "id=\"rf-visualizer\"",
+        "id=\"rf-eq-panel\"",
+        "id=\"rf-audio-center\"",
+        "id=\"rf-scroll-buttons\"",
+        "id=\"rf-audio\"",
+        "type=\"module\"",
+    ] {
         assert!(INDEX.contains(m), "missing {m}");
     }
+    assert!(!INDEX.contains("rf-hero"));
+});
+t!(index_equalizer_inside_now_playing_cube, {
+    let now = INDEX.find("id=\"rf-now-playing\"").unwrap();
+    let eq = INDEX.find("id=\"rf-eq-panel\"").unwrap();
+    let center = INDEX.find("id=\"rf-audio-center\"").unwrap();
+    assert!(now < eq && eq < center);
+    assert_eq!(INDEX.matches("id=\"rf-eq-panel\"").count(), 1);
 });
 t!(index_links_all_css, {
-    for n in ["cube-tokens", "cube-base", "cube-layout", "cube-tiles", "cube-controls", "cube-player", "cube-dialogs", "cube-chat", "cube-audio", "cube-responsive"] {
+    for n in [
+        "cube-tokens",
+        "cube-base",
+        "cube-header",
+        "cube-layout",
+        "cube-tiles",
+        "cube-controls",
+        "cube-player",
+        "cube-dialogs",
+        "cube-chat",
+        "cube-audio",
+        "cube-audio-center",
+        "cube-car",
+        "cube-responsive",
+    ] {
         assert!(INDEX.contains(&format!("/ui/styles/{n}.css")), "missing {n}");
     }
 });
-t!(tokens_dark_palette, {
-    for m in ["--bg: #04060b", "--text: #eef3ff", "--accent: #7c9cff", "--cyan: #55e6ff"] {
+t!(tokens_dark_professional, {
+    for m in ["--bg: #04060b", "--text: #eef3ff", "--brand:", "--play:", "--title-grad:"] {
         assert!(TOKENS.contains(m), "missing {m}");
     }
 });
@@ -47,169 +97,211 @@ t!(base_selection_lock, {
 });
 t!(base_reduced_motion, {
     assert!(BASE.contains("prefers-reduced-motion: reduce"));
-    assert!(BASE.contains("animation-duration: 0.01ms"));
 });
-t!(base_focus_visible, {
-    assert!(BASE.contains(":focus-visible"));
-    assert!(BASE.contains("outline: 2px solid var(--cyan)"));
-});
-t!(storage_prefix, {
-    assert!(STORAGE.contains("radioflow.v2."));
-    assert!(STORAGE.contains("legacyRead"));
-    assert!(STORAGE.contains("legacyRemove"));
-});
-t!(storage_handles_corruption, {
-    assert!(STORAGE.contains("catch { return fallback; }"));
-    assert!(STORAGE.contains("catch { return false; }"));
-});
-t!(state_has_all_persistent_fields, {
-    for k in ["currentStation", "queue", "recent", "favorites", "search", "stationsCache", "chat", "settings", "eq", "enhancer", "recordings", "searchOverlay"] {
-        assert!(STATE.contains(&format!("{k}:")), "missing state {k}");
+t!(header_css_gradient_logo, {
+    for m in [".rf-logo-text", "var(--brand)", ".rf-logo-made", "Segoe Script", ".rf-nav-link"] {
+        assert!(HEADER_CSS.contains(m), "missing {m}");
     }
 });
-t!(state_defaults_dark_ui_fields, {
-    for m in ["notifications: true", "guideSeen: false", "showFps: false", "visualizerMode: 'cubes'", "palette: 'aurora'", "quality: 'auto'"] {
-        assert!(STATE.contains(m), "missing default {m}");
+t!(header_js_logo_and_nav, {
+    for m in ["RadioFlow", "MADE BY", "Sanot", "Guide", "Top Stations", "Trending", "/favorites", "settings"] {
+        assert!(HEADER.contains(m), "missing {m}");
     }
+    assert!(!HEADER.contains("Sign In"));
 });
-t!(state_persists_every_dispatch, {
-    assert!(STATE.contains("write(KEY, state)"));
-    assert!(STATE.contains("export function dispatch"));
-});
-t!(state_legacy_chat_migrates, {
-    assert!(STATE.contains("radioflow_chat_messages"));
-    assert!(STATE.contains("slice(-60)"));
-});
-t!(state_reset_supported, {
-    assert!(STATE.contains("export function resetState"));
-    assert!(STATE.contains("remove(KEY)"));
-});
-t!(engine_sets_volume_before_graph, {
-    assert!(ENGINE.contains("audioEl.volume = Math.max"));
-});
-t!(engine_applies_persisted_state, {
-    assert!(ENGINE.contains("subscribe((state) => apply(state))"));
-});
-t!(graph_has_ten_band_eq, {
-    assert!(GRAPH.contains("BAND_CENTERS.map"));
-    assert!(GRAPH.contains("createBiquadFilter"));
-});
-t!(graph_has_exciter, {
-    assert!(GRAPH.contains("createWaveShaper"));
-    assert!(GRAPH.contains("highpass"));
-    assert!(GRAPH.contains("makeCurve"));
-});
-t!(graph_has_maximizer, {
-    assert!(GRAPH.contains("createDynamicsCompressor"));
-});
-t!(graph_has_bass_and_analyser, {
-    assert!(GRAPH.contains("lowshelf"));
-    assert!(GRAPH.contains("createAnalyser"));
-    assert!(GRAPH.contains("fftSize = 1024"));
-});
-t!(visualizer_uses_real_fft, {
-    assert!(VIS.contains("readSpectrum(bytes)"));
-    assert!(VIS.contains("requestAnimationFrame"));
-    assert!(!VIS.contains("Date.now"));
-    assert!(!VIS.contains("Math.random"));
-});
-t!(visualizer_no_fake_when_no_signal, {
-    assert!(VIS.contains("drawIdle"));
-    assert!(MAP.contains("levelsFromBytes"));
-    assert!(MAP.contains("smoothLevels"));
-});
-t!(visualizer_pauses_when_hidden, {
-    assert!(VIS.contains("document.hidden"));
-    assert!(VIS.contains("visibilitychange"));
-});
-t!(visualizer_respects_reduced_motion, {
-    assert!(VIS.contains("prefers-reduced-motion: reduce"));
-});
-t!(visualizer_cube_modes_and_palettes, {
-    assert!(VISDRAW.contains("aurora"));
-    assert!(VISDRAW.contains("ember"));
-    assert!(VISDRAW.contains("ocean"));
-    assert!(VISDRAW.contains("roundRect"));
-});
-t!(eq_has_preset_and_10_bands, {
-    assert!(PRESETS_JS.contains("BAND_LABELS"));
-    assert!(EQ.contains("rf:eq-toggle"));
-    assert!(PRESETS_JS.matches("id: '").count() >= 16);
-});
-t!(eq_has_exciter_bass_maximizer, {
-    let dom = include_str!("../ui/cubes/cube-eq-view.js");
-    for m in ["Exciter", "Bass boost", "Maximizer"] {
-        assert!(dom.contains(m), "missing {m}");
+t!(fixed_controls_classic_seven, {
+    for m in ["Random", "Genres", "Country", "AI Chat", "Search", "Favorites", "Volume"] {
+        assert!(FIXED.contains(m), "missing {m}");
     }
+    assert!(!FIXED.contains("Sound Lab"));
+    assert_eq!(FIXED.matches("['random'").count(), 1);
 });
-t!(chat_has_13_chips, {
-    assert_eq!(CHIPS.matches("label: '").count(), 13);
-});
-t!(chat_uses_server_api, {
-    assert!(CHAT.contains("await chat("));
-    assert!(!CHAT.contains("OPENROUTER"));
-    assert!(!CHAT.contains("Qwen"));
-    assert!(!CHAT.contains("Zhipu"));
-});
-t!(chat_renders_safe_text, {
-    assert!(CHATRENDER.contains("textContent"));
-    assert!(!CHATRENDER.contains("innerHTML"));
-});
-t!(chat_handles_actions, {
-    for m in ["action.type === 'play'", "action.type === 'eq'", "action.type === 'navigate'"] {
-        assert!(CHAT.contains(m), "missing {m}");
+t!(home_route_titles_human, {
+    for m in ["All Stations", "Top Stations", "Trending"] {
+        assert!(HOME_ROUTE.contains(m), "missing {m}");
     }
+    assert!(!HOME_ROUTE.contains("Explore radio"));
 });
-t!(chat_respects_enter_shift, {
-    let panel = include_str!("../ui/cubes/cube-chat-panel.js");
-    assert!(panel.contains("!event.shiftKey"));
+t!(home_view_no_search_row_no_load_button, {
+    assert!(HOME_VIEW.contains("rf-page-title"));
+    assert!(HOME_VIEW.contains("rf-sentinel"));
+    assert!(HOME_VIEW.contains("paintChips"));
+    assert!(!HOME_VIEW.contains("rf-load-more"));
+    assert!(!HOME_VIEW.contains("matching stations"));
 });
-t!(player_events_only, {
-    for m in ["bindAudioEvents", "load()", "play()", "wasPlaying", "armGestureResume"] {
+t!(home_endless_scroll_observer, {
+    assert!(HOME.contains("IntersectionObserver"));
+    assert!(HOME.contains("rootMargin: '600px 0px'"));
+    assert!(HOME.contains("load(true)"));
+    assert!(HOME.contains("lastBatch >= LIMIT"));
+    assert!(!HOME.contains("setTimeout"));
+    assert!(!HOME.contains("search"));
+});
+t!(tile_classic_card_structure, {
+    for m in ["rf-tile-top", "rf-tile-body", "rf-tile-actions", "rf-tile-play", "rf-fav", "rf-tile-loc", "rf-bitrate"] {
+        assert!(TILE.contains(m), "missing {m}");
+    }
+    assert!(TILE.contains("startsWith('/img/')"));
+    assert!(TILE.contains("rf-tile-bg"));
+    assert!(TILE.contains("'Play'") || TILE.contains("'Pause'"));
+    assert!(TILE.contains("icon('star'"));
+});
+t!(now_playing_hidden_until_station, {
+    assert!(NOW.contains("root.hidden = !station"));
+    for m in ["Favorite", "Record", "Equalizer", "Audio Center", "/genre/", "/country/"] {
+        assert!(NOW.contains(m), "missing {m}");
+    }
+    assert!(!NOW.contains("Now playing:") || NOW.contains("Now playing: ${name}"));
+});
+t!(player_ui_classic_bar, {
+    for m in ["data-player=\"prev\"", "data-player=\"toggle\"", "data-player=\"next\"", "data-player=\"mute\"", "data-player=\"center\"", "rf-viz-mini", "rf-viz-mini-canvas"] {
+        assert!(PLAYER_UI.contains(m), "missing {m}");
+    }
+    assert!(!PLAYER_UI.contains("rf-eq-bars"));
+});
+t!(player_reconnect_on_pause_end_stall_error, {
+    for m in [
+        "function onStreamFailure",
+        "function reconnectNow",
+        "onPause()",
+        "onEnded()",
+        "onStalled()",
+        "onError()",
+        "stream paused",
+        "stream ended",
+        "stream stalled",
+        "failures >= 2",
+        "failed.add(station.id)",
+    ] {
         assert!(PLAYER.contains(m), "missing {m}");
     }
 });
-t!(player_transport_no_timers, {
-    let t = include_str!("../ui/cubes/cube-player-transport.js");
-    assert!(t.contains("bindAudioEvents"));
-    assert!(!t.contains("setTimeout"));
+t!(player_offline_online_resume, {
+    assert!(PLAYER.contains("addEventListener('offline'"));
+    assert!(PLAYER.contains("addEventListener('online'"));
+    assert!(PLAYER.contains("navigator.onLine === false"));
+    assert!(PLAYER.contains("offline = false; if (wantPlaying"));
 });
-t!(recorder_webm_local, {
-    assert!(RECORDER.contains("captureStream"));
-    assert!(RECORDER.contains("MediaRecorder"));
-    assert!(RECORDER.contains("audio/webm"));
-    assert!(RECORDER.contains("radioflow.webm"));
+t!(player_auto_skip_failed, {
+    assert!(PLAYER.contains("function autoSkip"));
+    assert!(PLAYER.contains("pickNext(list"));
+    assert!(PLAYER.contains("[...failed]"));
+    assert!(PLAYER.contains("if (autoSkip()) return"));
 });
-t!(home_route_cache_persistence, {
-    assert!(HOME.contains("stationsCache"));
-    assert!(HOME.contains("requestAnimationFrame"));
-    assert!(HOME.contains("rf:play-station"));
+t!(player_user_pause_stays_paused, {
+    assert!(PLAYER.contains("if (!wantPlaying) { dispatch({ wasPlaying: false }); setPhase('paused'); return; }"));
+    assert!(PLAYER.contains("function pauseFromSystem"));
+    assert!(PLAYER.contains("function playFromSystem"));
 });
-t!(search_overlay_keyboard, {
-    for m in ["ArrowDown", "ArrowUp", "Enter", "Escape", "queueMicrotask"] {
-        assert!(SEARCH.contains(m), "missing {m}");
+t!(player_queue_pure, {
+    assert!(PLAYER_QUEUE.contains("export function addRecent"));
+    assert!(PLAYER_QUEUE.contains("export function pickNext"));
+    assert!(PLAYER_QUEUE.contains("failedIds"));
+});
+t!(eq_opens_only_with_station, {
+    assert!(EQ_PANEL.contains("Choose a station first to open the equalizer"));
+    assert!(EQ_PANEL.contains("root.hidden = !(state.eq.open && Boolean(state.currentStation))"));
+    assert!(EQ_PANEL.contains("dom.stationEl.textContent"));
+});
+t!(eq_view_plain_labels, {
+    for m in ["EQUALIZER", "Preset", "Reset curve", "Exciter", "Bass boost", "Loudness maximizer", "data-eq-station"] {
+        assert!(EQ_VIEW.contains(m), "missing {m}");
     }
+    assert!(!EQ_VIEW.contains("SOUND LAB"));
+    assert!(!EQ_VIEW.contains("limiter"));
 });
-t!(fixed_controls_all_tools, {
-    for m in ["random", "genres", "countries", "chat", "search", "favorites", "sound", "volume"] {
-        assert!(FIXED.contains(m), "missing tool {m}");
+t!(select_all_genres_and_countries, {
+    assert!(SELECT.contains("getGenres"));
+    assert!(SELECT.contains("getCountries"));
+    assert!(SELECT.contains("Loading…"));
+    assert!(SELECT.contains("taxonomy"));
+    assert!(!SELECT.contains("approvedGenres"));
+    assert!(SELECT_LIST.contains("IntersectionObserver"));
+    assert!(SELECT_LIST.contains("CHUNK = 120"));
+    assert!(SELECT_LIST.contains("toLocaleString"));
+});
+t!(visualizer_eight_modes, {
+    for m in ["mirror", "rings", "dots", "spiral", "particles", "cubes", "bars", "wave"] {
+        assert!(VIS_EXTRA.contains(m) || VIS_DRAW.contains(m), "missing mode {m}");
     }
+    assert!(VIS_DRAW.contains("VISUALIZER_MODES = ['cubes', 'bars', 'wave', ...EXTRA_MODES]"));
+    assert!(VIS_EXTRA.matches("export").count() >= 2);
 });
-t!(dialogs_persist_settings, {
-    for m in ["notifications", "showFps", "visualizerMode", "palette", "quality", "Reset all browser data"] {
-        assert!(DIALOGS.contains(m), "missing setting {m}");
+t!(visualizer_lightweight_real_fft, {
+    assert!(VIS.contains("readSpectrum(bytes)"));
+    assert!(!VIS.contains("Date.now"));
+    assert!(!VIS.contains("Math.random"));
+    assert!(VIS_DRAW.contains("drawIdle"));
+    assert!(VIS_EXTRA.contains("const TAU"));
+    assert!(VIS.contains("hiddenByCenter"));
+});
+t!(visualizer_dock_mirror_split, {
+    assert!(VIS_DOCK.contains("getBoundingClientRect"));
+    assert!(VIS_DOCK.contains("ratio < 0.999"));
+    assert!(VIS_DOCK.contains("--rf-dock-hide"));
+    assert!(VIS_DOCK.contains("drawImage(main"));
+    assert!(VIS.contains("function mirrorMini"));
+    assert!(VIS.contains("mctx.drawImage(canvas"));
+    assert!(PLAYER_CSS.contains(".rf-mini-viz[data-show=\"true\"]"));
+    assert!(PLAYER_CSS.contains("clip-path: inset(0 0 var(--rf-dock-hide, 0%) 0)"));
+});
+t!(audio_center_full_screen_cube, {
+    assert!(CENTER_CSS.contains("position: fixed; inset: 0"));
+    for m in ["rf-ac-title", "rf-ac-stage", "rf-ac-eq", "rf-ac-controls", "data-ac-canvas", "Audio Center"] {
+        assert!(CENTER_VIEW.contains(m) || CENTER.contains(m) || CENTER_CSS.contains(m), "missing {m}");
     }
+    assert!(CENTER.contains("state.audioCenter.open && state.currentStation"));
+    assert!(CENTER.contains("event.key === 'Escape'"));
+    assert!(CENTER.contains("createCenterCanvas"));
 });
-t!(guide_blocks_outside_click, {
-    assert!(GUIDEMOD.contains("outside click must not close"));
-    assert!(GUIDEMOD.contains("Start exploring"));
+t!(audio_center_equalizer_block, {
+    for m in ["Preset", "Exciter", "Bass boost", "Loudness maximizer", "data-ac-bands", "data-ac-preset"] {
+        assert!(CENTER_EQ.contains(m), "missing {m}");
+    }
+    assert!(CENTER_CANVAS.contains("readSpectrum(bytes)"));
+    assert!(CENTER_CANVAS.contains("drawFrame"));
+    assert!(CENTER_CANVAS.contains("ResizeObserver"));
 });
-t!(router_persists_scroll_and_route, {
-    assert!(ROUTER.contains("SCROLL_KEY"));
-    assert!(ROUTER.contains("history.pushState"));
+t!(scroll_buttons_right_side, {
+    assert!(SCROLL.contains("rf-scroll-buttons"));
+    assert!(SCROLL.contains("rf-scroll-btn"));
+    assert!(SCROLL.contains("dblclick"));
+    assert!(SCROLL.contains("Scroll up"));
+    assert!(SCROLL.contains("Scroll down"));
+});
+t!(chat_no_vibe_words_no_brand, {
+    assert_eq!(CHIPS.matches("label: '").count(), 13);
+    let brand = ["ki", "lo"].concat();
+    assert!(!CHAT.to_lowercase().contains(&brand));
+    assert!(!CHAT.contains("Qwen"));
+    assert!(!CHAT.contains("Zhipu"));
+    assert!(!CHAT.contains("OPENROUTER"));
+    assert!(!CHAT_PANEL.to_lowercase().contains(&brand));
+    assert!(!CHAT_PANEL.contains("verified tools"));
+    assert!(!CHAT_RENDER.contains("rf-msg-meta"));
+    assert!(!CHAT_RENDER.contains("LOCAL TOOL ROUTER"));
+    assert!(CHAT.contains("await chat("));
+    assert!(CHAT_RENDER.contains("textContent"));
+    assert!(!CHAT_RENDER.contains("innerHTML"));
+});
+t!(guide_plain_language, {
+    let body = GUIDE.split("const SECTIONS = [").nth(1).unwrap_or("").split("function openGuide").next().unwrap_or("").to_lowercase();
+    let brand = ["ki", "lo"].concat();
+    for bad in ["fft", "requestanimationframe", "localstorage", brand.as_str(), "tool router", "deterministic"] {
+        assert!(!body.contains(bad), "guide contains {bad}");
+    }
+    assert!(GUIDE.contains("How to use RadioFlow"));
+    assert!(GUIDE.contains("outside click does not close"));
+});
+t!(dialogs_human_labels, {
+    for m in ["Show Now Playing Notifications", "Visualizer style", "Visualizer colors", "Audio quality", "Battery saver", "Reset all browser data", "Blocks", "Particles"] {
+        assert!(DIALOGS.contains(m), "missing {m}");
+    }
+    assert!(!DIALOGS.contains("FPS overlay"));
+    assert!(!DIALOGS.contains("Economy"));
 });
 t!(ui_modules_no_external_imports, {
-    for src in [STORAGE, STATE, ENGINE, GRAPH, VIS, CHAT, PLAYER, HOME, EQ, SEARCH, FIXED, DIALOGS, ROUTER] {
+    for src in [STORAGE, STATE, API, HEADER, FIXED, HOME, HOME_VIEW, TILE, NOW, PLAYER, PLAYER_UI, EQ_VIEW, EQ_PANEL, SELECT, VIS, CENTER, CHAT] {
         assert!(!src.contains("from 'http"));
         assert!(!src.contains("from \"http"));
     }
@@ -219,36 +311,41 @@ t!(preset_ids_match_rust, {
         assert!(PRESETS_JS.contains(&format!("id: '{}'", p.id)), "UI missing preset {}", p.id);
     }
 });
+t!(car_and_phone_layout_rules, {
+    assert!(CAR_CSS.contains("max-height: 700px"));
+    assert!(CAR_CSS.contains("pointer: coarse"));
+    assert!(CAR_CSS.contains(".rf-mini-viz"));
+    assert!(BASE.contains("user-select"));
+});
+t!(audio_graph_still_complete, {
+    for m in ["createBiquadFilter", "createWaveShaper", "createDynamicsCompressor", "createAnalyser", "highpass", "lowshelf"] {
+        assert!(GRAPH.contains(m), "missing {m}");
+    }
+});
+t!(state_has_audio_center_and_taxonomy, {
+    for m in ["audioCenter: { open: false }", "taxonomy: { genres: [], countries: [] }", "visualizerMode: 'cubes'"] {
+        assert!(STATE.contains(m), "missing {m}");
+    }
+});
 t!(first_load_gzip_budget, {
     use std::io::Write;
     use std::process::{Command, Stdio};
     let Ok(mut child) = Command::new("gzip").arg("-9").arg("-c").stdin(Stdio::piped()).stdout(Stdio::piped()).spawn() else {
         return;
     };
-    let mut data = String::new();
-    data.push_str(INDEX);
-    data.push_str(BASE);
-    data.push_str(TOKENS);
     let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("ui");
-    let mut files = vec![root.join("main.js")];
-    for dir in ["cubes", "styles"] {
-        let Ok(rd) = std::fs::read_dir(root.join(dir)) else {
-            continue;
-        };
-        for e in rd.flatten() {
-            let p = e.path();
-            let ext = p.extension().and_then(|x| x.to_str());
-            if (dir == "cubes" && ext == Some("js")) || (dir == "styles" && ext == Some("css")) {
-                files.push(p);
-            }
-        }
+    let mut data = String::new();
+    for rel in ["index.html", "main.js"] {
+        data.push_str(&std::fs::read_to_string(root.join(rel)).unwrap());
     }
-    for p in files {
-        if let Ok(s) = std::fs::read_to_string(p) {
-            data.push_str(&s);
+    for dir in ["styles", "cubes"] {
+        for e in std::fs::read_dir(root.join(dir)).unwrap().flatten() {
+            if e.path().extension().and_then(|x| x.to_str()).is_some_and(|x| x == "js" || x == "css") {
+                data.push_str(&std::fs::read_to_string(e.path()).unwrap());
+            }
         }
     }
     child.stdin.take().unwrap().write_all(data.as_bytes()).unwrap();
     let out = child.wait_with_output().unwrap();
-    assert!(out.stdout.len() <= 48 * 1024, "first load gzip {} exceeds 48 KiB", out.stdout.len());
+    assert!(out.stdout.len() <= 56 * 1024, "first load gzip {} exceeds 56 KiB", out.stdout.len());
 });

@@ -1,66 +1,92 @@
 (async (mode) => {
   const raf = () => new Promise((r) => requestAnimationFrame(r));
-  const waitFor = async (pred, frames = 400) => { for (let i = 0; i < frames; i += 1) { if (pred()) return true; await raf(); } return Boolean(pred()); };
+  const waitFor = async (pred, frames = 500) => { for (let i = 0; i < frames; i += 1) { if (pred()) return true; await raf(); } return Boolean(pred()); };
   const $ = (s) => document.querySelector(s);
   const out = {};
+  const audio = () => document.getElementById('rf-audio');
+  const status = () => ($('#rf-now-status')?.textContent || '').trim();
+  const tone = { id: 'rf-test-tone', name: 'RadioFlow Test Tone', genre: 'Test', country: 'Local', bitrate: 128, image: '', tags: 'test tone', preset: 'flat', votes: 1, clicks: 1, stream: '/test/tone.wav' };
+  const startTone = () => document.dispatchEvent(new CustomEvent('rf:play-station', { detail: { station: tone, queue: [tone] } }));
+  const playing = (frames = 320) => waitFor(() => status() === 'Playing' && audio() && !audio().paused, frames);
   if (mode === 'desktop') {
-    const station = { id: 'rf-test-tone', name: 'RadioFlow Test Tone', genre: 'Test', country: 'Local', bitrate: 128, image: '', tags: 'test tone', preset: 'flat', votes: 1, clicks: 1, stream: '/test/tone.wav' };
-    document.dispatchEvent(new CustomEvent('rf:play-station', { detail: { station, queue: [station] } }));
-    await waitFor(() => $('.rf-status-pill')?.dataset.phase === 'playing');
-    await raf(); await raf(); await raf();
-    if (mode === 'desktop') {
-      const audioEl = document.getElementById('rf-audio');
-      const events = [];
-      ['playing', 'ended', 'error', 'waiting', 'pause', 'loadstart', 'canplay'].forEach((name) => audioEl.addEventListener(name, () => events.push(name + '@' + audioEl.currentTime.toFixed(2) + ':' + ($('.rf-status-pill')?.dataset.phase || ''))));
-      const gotEnd = await new Promise((resolve) => {
-        let done = false;
-        const onEnd = () => { if (!done) { done = true; resolve(true); } };
-        audioEl.addEventListener('ended', onEnd);
-        (async () => { for (let i = 0; i < 170 && !done; i += 1) await raf(); if (!done) { audioEl.removeEventListener('ended', onEnd); resolve(false); } })();
-      });
-      const gotReplay = gotEnd ? await new Promise((resolve) => {
-        let done = false;
-        const onPlay = () => { if (!done) { done = true; resolve($('.rf-status-pill')?.dataset.phase === 'playing'); } };
-        audioEl.addEventListener('playing', onPlay);
-        (async () => { for (let i = 0; i < 120 && !done; i += 1) await raf(); if (!done) { audioEl.removeEventListener('playing', onPlay); resolve(false); } })();
-      }) : false;
-      out.toneReconnected = Boolean(gotReplay);
-      out.debug = { gotEnd, events, ended: audioEl.ended, paused: audioEl.paused, readyState: audioEl.readyState, phase: $('.rf-status-pill')?.dataset.phase };
-    }
-    const wave = $('#rf-visualizer canvas');
-    out.playingPhase = $('.rf-status-pill')?.dataset.phase;
+    startTone(); await playing(); await raf();
+    const a = audio();
+    out.pauseRecovered = await new Promise((resolve) => {
+      let done = false; const onPlay = () => { if (!done) { done = true; resolve(true); } };
+      a.addEventListener('playing', onPlay); a.pause();
+      (async () => { for (let i = 0; i < 100 && !done; i += 1) await raf(); if (!done) { a.removeEventListener('playing', onPlay); resolve(false); } })();
+    });
+    await playing(160);
+    const canvas = $('#rf-visualizer canvas'); const seen = new Set([window.__radioflow.getState().settings.visualizerMode]);
+    if (canvas) { for (let i = 0; i < 8; i += 1) { canvas.click(); await raf(); seen.add(window.__radioflow.getState().settings.visualizerMode); } }
+    out.modeCycleOk = seen.size >= 8;
+    const b = audio();
+    const gotEnd = await new Promise((resolve) => {
+      let done = false; const onEnd = () => { if (!done) { done = true; resolve(true); } };
+      b.addEventListener('ended', onEnd);
+      (async () => { for (let i = 0; i < 240 && !done; i += 1) await raf(); if (!done) { b.removeEventListener('ended', onEnd); resolve(false); } })();
+    });
+    const gotReplay = gotEnd ? await new Promise((resolve) => {
+      let done = false; const onPlay = () => { if (!done) { done = true; resolve(true); } };
+      b.addEventListener('playing', onPlay);
+      (async () => { for (let i = 0; i < 160 && !done; i += 1) await raf(); if (!done) { b.removeEventListener('playing', onPlay); resolve(false); } })();
+    }) : false;
+    out.toneReconnected = Boolean(gotReplay);
+    await playing(120); await raf(); await raf();
+    out.playingPhase = status();
     out.audio = window.__radioflow.audioDebug();
-    out.canvasBefore = wave ? wave.toDataURL().length : 0;
-    const eqBtn = $('[data-player="eq"]');
-    if (!document.querySelector('.rf-drawer') || document.querySelector('.rf-drawer').hidden) { if (eqBtn) eqBtn.click(); await raf(); await raf(); }
-    out.eqOpen = Boolean($('.rf-drawer') && !$('.rf-drawer').hidden);
+    out.nowPlayingVisible = Boolean($('#rf-now-playing') && !$('#rf-now-playing').hidden);
+    const mainCanvas = $('#rf-visualizer canvas'); out.visualizerSized = Boolean(mainCanvas && mainCanvas.width > 100 && mainCanvas.height > 50);
+    const eqBtn = $('#rf-now-actions button[aria-label="Open equalizer for this station"]');
+    if (eqBtn && $('#rf-eq-panel')?.hidden !== false) { eqBtn.click(); await raf(); await raf(); }
+    out.eqOpen = Boolean($('#rf-eq-panel') && !$('#rf-eq-panel').hidden);
+    out.eqStation = ($('[data-eq-station]')?.textContent || '').trim();
     const vol = $('[data-volume]'); if (vol) { vol.value = '55'; vol.dispatchEvent(new Event('input', { bubbles: true })); }
-    await raf();
-    out.volume = window.__radioflow.getState().volume;
-    const chatBtn = $('.rf-tool[data-fixed-action="chat"]'); if (chatBtn) chatBtn.click();
-    await raf(); await raf();
+    await raf(); out.volume = window.__radioflow.getState().volume;
+    const chatBtn = $('.rf-tool[data-fixed-action="chat"]'); if (chatBtn) chatBtn.click(); await raf(); await raf();
     out.chatOpen = Boolean($('.rf-chat-panel') && !$('.rf-chat-panel').hidden);
-    const chatInput = $('[data-chat-input]'); const form = $('[data-chat-form]');
-    if (chatInput && form) { chatInput.value = 'play jazz'; chatInput.dispatchEvent(new Event('input', { bubbles: true })); form.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true })); }
-    await waitFor(() => document.querySelectorAll('.rf-msg[data-role="assistant"] .rf-msg-meta').length > 0, 600);
+    const input = $('[data-chat-input]'); const form = $('[data-chat-form]');
+    if (input && form) { input.value = 'play jazz'; input.dispatchEvent(new Event('input', { bubbles: true })); form.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true })); }
+    await waitFor(() => Array.from(document.querySelectorAll('.rf-msg[data-role="assistant"]')).some((el) => !el.querySelector('.rf-typing') && el.textContent.trim().length > 10), 700);
     out.chatMessages = window.__radioflow.getState().chat.messages.length;
     const replies = Array.from(document.querySelectorAll('.rf-msg[data-role="assistant"]'));
     out.lastAssistant = replies.length ? replies[replies.length - 1].textContent.slice(0, 160) : '';
     out.stationAfterChat = window.__radioflow.getState().currentStation ? window.__radioflow.getState().currentStation.id : null;
+    const tilesBefore = document.querySelectorAll('#rf-grid .rf-tile').length;
+    window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' });
     await raf(); await raf();
+    await waitFor(() => document.querySelectorAll('#rf-grid .rf-tile').length > tilesBefore, 800);
+    out.infiniteScrollLoaded = document.querySelectorAll('#rf-grid .rf-tile').length > tilesBefore;
+    await raf(); await raf();
+    out.miniDockVisible = document.getElementById('rf-viz-mini')?.dataset.show === 'true';
+    out.miniDockClip = document.getElementById('rf-viz-mini-canvas')?.style.getPropertyValue('--rf-dock-hide') || '';
+    const topViz = document.getElementById('rf-visualizer'); const vr = topViz.getBoundingClientRect();
+    window.scrollTo({ top: window.scrollY + vr.top + vr.height * 0.5, behavior: 'instant' });
+    await raf(); await raf();
+    const hidePct = parseFloat(document.getElementById('rf-viz-mini-canvas')?.style.getPropertyValue('--rf-dock-hide') || '-1');
+    out.mirrorSplitOk = Boolean(document.getElementById('rf-viz-mini')?.dataset.show === 'true' && hidePct > 20 && hidePct < 80);
+    out.mirrorSplitPct = hidePct;
+    window.scrollTo({ top: 0, behavior: 'instant' }); await raf(); await raf();
+    out.miniHiddenAtTop = document.getElementById('rf-viz-mini')?.dataset.show !== 'true';
+  } else if (mode === 'tablet') {
+    const genres = $('.rf-tool[data-fixed-action="genres"]'); if (genres) genres.click();
+    await waitFor(() => document.querySelectorAll('.rf-modal-list .rf-modal-item').length > 0, 800);
+    out.genreDialogOpen = Boolean($('.rf-modal[data-modal="genres"]'));
+    out.genreItems = document.querySelectorAll('.rf-modal-list .rf-modal-item').length;
+    out.genreFirst = ($('.rf-modal-list .rf-modal-item span')?.textContent || '').trim();
   } else if (mode === 'mobile') {
-    const menu = $('.rf-menu-btn'); if (menu) menu.click();
-    await raf(); await raf();
-    out.menuOpen = $('#rf-header')?.dataset.menuOpen === 'true';
-    if (menu) menu.click();
-    await raf();
-    const sound = $('.rf-tool[data-fixed-action="sound"]'); if (sound) sound.click();
-    await raf(); await raf();
-    out.eqOpen = Boolean($('.rf-drawer') && !$('.rf-drawer').hidden);
-  } else {
-    const sound = $('.rf-tool[data-fixed-action="sound"]'); if (sound) sound.click();
-    await raf(); await raf();
-    out.eqOpen = Boolean($('.rf-drawer') && !$('.rf-drawer').hidden);
-  }
+    const menu = $('.rf-menu-btn'); if (menu) menu.click(); await raf(); await raf();
+    out.menuOpen = $('#rf-header')?.dataset.menuOpen === 'true' && Boolean($('.rf-nav') && getComputedStyle($('.rf-nav')).display !== 'none');
+    if (menu) menu.click(); await raf();
+    startTone(); await playing(); await raf();
+    const center = $('[data-player="center"]'); if (center) center.click(); await raf(); await raf(); await raf();
+    out.audioCenterOpen = Boolean($('.rf-audio-center') && !$('.rf-audio-center').hidden);
+    out.acTitle = ($('[data-ac-title]')?.textContent || '').trim();
+  } else if (mode === 'car') {
+    startTone(); await playing(); await raf();
+    const center = $('[data-player="center"]'); if (center) center.click(); await raf(); await raf(); await raf();
+    out.audioCenterOpen = Boolean($('.rf-audio-center') && !$('.rf-audio-center').hidden);
+    out.acTitle = ($('[data-ac-title]')?.textContent || '').trim();
+  } else { out.mounted = Boolean($('[data-chat-input]')); }
   return out;
 })

@@ -20,28 +20,46 @@ pub fn add_check(result: &mut serde_json::Value, name: &str, pass: bool, detail:
         list.push(serde_json::json!({ "name": name, "pass": pass, "detail": detail }));
     }
 }
+fn text<'a>(value: &'a serde_json::Value, key: &str) -> &'a str {
+    value.get(key).and_then(serde_json::Value::as_str).unwrap_or("")
+}
 pub fn add_device_checks(result: &mut serde_json::Value, name: &str, extra: &serde_json::Value) {
-    let eq = extra.get("eqOpen").and_then(serde_json::Value::as_bool) == Some(true);
-    if name == "mobile" {
+    if name == "tablet" {
+        add_check(result, "tablet genres dialog opens", extra.get("genreDialogOpen").and_then(serde_json::Value::as_bool) == Some(true), "");
+        add_check(result, "tablet all genres loaded", extra.get("genreItems").and_then(serde_json::Value::as_u64).unwrap_or(0) > 0, text(extra, "genreFirst"));
+        add_check(result, "tablet genre name visible", !text(extra, "genreFirst").is_empty(), text(extra, "genreFirst"));
+    } else if name == "mobile" {
         add_check(result, "mobile menu opens", extra.get("menuOpen").and_then(serde_json::Value::as_bool) == Some(true), "");
-        add_check(result, "mobile equalizer opens", eq, "");
-    } else if name == "tablet" {
-        add_check(result, "tablet equalizer opens", eq, "");
+        add_check(result, "mobile audio center opens", extra.get("audioCenterOpen").and_then(serde_json::Value::as_bool) == Some(true), "");
+        add_check(result, "mobile station title in audio center", !text(extra, "acTitle").is_empty(), text(extra, "acTitle"));
+    } else if name == "car" {
+        add_check(result, "car audio center opens", extra.get("audioCenterOpen").and_then(serde_json::Value::as_bool) == Some(true), "");
+        add_check(result, "car station title in audio center", !text(extra, "acTitle").is_empty(), text(extra, "acTitle"));
     }
 }
-pub fn add_desktop_checks(result: &mut serde_json::Value, extra: &serde_json::Value, restored: &serde_json::Value) {
-    let detail = |value: &serde_json::Value, pointer: &str| value.pointer(pointer).map_or_else(String::new, |v| v.as_str().map_or_else(|| v.to_string(), str::to_owned));
-    add_check(result, "desktop audio graph built", extra.pointer("/audio/built").and_then(serde_json::Value::as_bool) == Some(true), detail(extra, "/audio/bins"));
-    add_check(result, "desktop real audio playing", extra.get("playingPhase").and_then(serde_json::Value::as_str) == Some("playing"), detail(extra, "/playingPhase"));
-    add_check(result, "desktop equalizer opens", extra.get("eqOpen").and_then(serde_json::Value::as_bool) == Some(true), "");
-    let chat_ok = extra.get("chatMessages").and_then(serde_json::Value::as_u64).unwrap_or(0) >= 2 && !extra.get("lastAssistant").and_then(serde_json::Value::as_str).unwrap_or("").is_empty();
-    add_check(result, "desktop self-heals on stream end", extra.get("toneReconnected").and_then(serde_json::Value::as_bool) == Some(true), "");
-    add_check(result, "desktop chat replies", chat_ok, detail(extra, "/lastAssistant"));
+pub fn add_desktop_checks(result: &mut serde_json::Value, extra: &serde_json::Value, center: &serde_json::Value, restored: &serde_json::Value) {
+    let bool_of = |v: &serde_json::Value, k: &str| v.get(k).and_then(serde_json::Value::as_bool) == Some(true);
+    add_check(result, "desktop audio graph built", extra.pointer("/audio/built").and_then(serde_json::Value::as_bool) == Some(true), "");
+    add_check(result, "desktop station playing", text(extra, "playingPhase") == "Playing", text(extra, "playingPhase"));
+    add_check(result, "desktop recovers unexpected pause", bool_of(extra, "pauseRecovered"), "");
+    add_check(result, "desktop recovers stream end", bool_of(extra, "toneReconnected"), "");
+    add_check(result, "desktop eight visualizer modes", bool_of(extra, "modeCycleOk"), "");
+    add_check(result, "desktop now playing visible", bool_of(extra, "nowPlayingVisible"), "");
+    add_check(result, "desktop visualizer sized", bool_of(extra, "visualizerSized"), "");
+    add_check(result, "desktop equalizer opens with station", bool_of(extra, "eqOpen") && !text(extra, "eqStation").is_empty(), text(extra, "eqStation"));
+    add_check(result, "desktop equalizer shows station name", text(extra, "eqStation").contains("Test Tone"), text(extra, "eqStation"));
+    add_check(
+        result,
+        "desktop chat replies",
+        extra.get("chatMessages").and_then(serde_json::Value::as_u64).unwrap_or(0) >= 2 && !text(extra, "lastAssistant").is_empty(),
+        text(extra, "lastAssistant"),
+    );
+    add_check(result, "desktop audio center opens", bool_of(center, "open") && !text(center, "title").is_empty(), text(center, "title"));
     let volume = restored.get("restoredVolume").and_then(serde_json::Value::as_f64).is_some_and(|v| (v - 0.55).abs() < 0.02);
-    add_check(result, "desktop volume persisted", volume, detail(restored, "/restoredVolume"));
-    add_check(result, "desktop eq open persisted", restored.get("restoredEqOpen").and_then(serde_json::Value::as_bool) == Some(true), "");
-    add_check(result, "desktop chat history persisted", restored.get("restoredChat").and_then(serde_json::Value::as_u64).unwrap_or(0) >= 2, detail(restored, "/restoredChat"));
-    add_check(result, "desktop station restored", restored.get("restoredStation").and_then(serde_json::Value::as_str).is_some_and(|s| !s.is_empty()), detail(restored, "/restoredStation"));
+    add_check(result, "desktop volume persisted", volume, restored.get("restoredVolume").cloned().unwrap_or_default().to_string());
+    add_check(result, "desktop audio center persisted", bool_of(restored, "restoredAudioCenter"), "");
+    add_check(result, "desktop chat history persisted", restored.get("restoredChat").and_then(serde_json::Value::as_u64).unwrap_or(0) >= 2, "");
+    add_check(result, "desktop station restored", !text(restored, "restoredStation").is_empty(), text(restored, "restoredStation"));
     let keys = restored.get("storageKeys").and_then(serde_json::Value::as_array).is_some_and(|a| a.iter().any(|v| v.as_str() == Some("radioflow.v2.state")));
     add_check(result, "desktop storage keys present", keys, "");
 }

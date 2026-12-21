@@ -1,0 +1,45 @@
+/* 🧊 CUBE: car-style | 📅 2026-12-21 | 🎯 short landscape screens, car head units and touch targets */
+@media (max-height: 700px) and (min-width: 700px) {
+  :root { --header-h: 58px; --player-h: 66px; }
+  .rf-header { padding: 6px 18px; min-height: var(--header-h); }
+  .rf-logo-text { font-size: 24px; }
+  .rf-logo-made strong { font-size: 14px; }
+  .rf-fixed { top: var(--header-h); margin-top: 6px; padding: 5px 6px; gap: 5px; width: min(700px, calc(100% - 24px)); }
+  .rf-tool { min-height: 44px; font-size: 10px; gap: 1px; }
+  .rf-tool svg { width: 16px; height: 16px; }
+  .rf-main { padding: 0 16px 18px; gap: 8px; }
+  .rf-page-head { padding: 2px 0 0; }
+  .rf-section-title { font-size: 30px; }
+  .rf-section-title::after { margin-top: 6px; height: 3px; }
+  .rf-grid { gap: 10px; grid-template-columns: repeat(3, minmax(0, 300px)); }
+  .rf-tile { min-height: 188px; max-width: 300px; padding: 11px; gap: 8px; }
+  .rf-now-card { padding: 9px 12px; }
+  .rf-now-content { gap: 6px; }
+  .rf-now-main { display: flex; }
+  .rf-now-art-wrap { flex-basis: 42px; width: 42px; height: 42px; }
+  .rf-now-left .rf-art { width: 42px; height: 42px; flex-basis: 42px; border-radius: 11px; font-size: 15px; }
+  .rf-now-title { font-size: 19px; }
+  .rf-visualizer { height: 88px; width: min(46vw, 430px); }
+  .rf-now-footer { display: none; }
+  .rf-player-ui { padding: 6px 18px calc(6px + env(safe-area-inset-bottom, 0px)); gap: 8px; }
+  .rf-player-now .rf-art { width: 40px; height: 40px; flex-basis: 40px; }
+  .rf-mini-viz { width: 96px; height: 28px; }
+  .rf-pbtn { min-width: 36px; min-height: 36px; }
+  .rf-pbtn-main { min-width: 42px; min-height: 42px; }
+  .rf-volume-row .rf-range { width: 90px; }
+  .rf-eq-band input { height: 78px; }
+  .rf-audio-center { padding: 10px 16px; gap: 8px; }
+  .rf-ac-kicker { display: none; }
+  .rf-ac-title { font-size: 32px; }
+  .rf-ac-stage { min-height: 150px; border-radius: 16px; }
+  .rf-ac-controls .rf-pbtn { min-width: 38px; min-height: 38px; }
+  .rf-ac-controls .rf-pbtn-main { min-width: 46px; min-height: 46px; }
+  .rf-ac-eq { padding: 6px 10px; border-radius: 14px; }
+  .rf-ac-eq .rf-eq-band input { height: 46px; }
+  .rf-ac-eq .rf-eq-band label { font-size: 9px; }
+  .rf-ac-toggle { min-height: 30px; padding: 3px 8px; font-size: 10px; }
+  .rf-chat-panel { top: 8px; bottom: calc(var(--player-h) + 8px); height: auto; max-height: none; }
+}
+@media (pointer: coarse) {
+  .rf-btn, .rf-tool, .rf-pbtn, .rf-icon-btn, .rf-modal-item, .rf-search-item { min-height: 44px; }
+}

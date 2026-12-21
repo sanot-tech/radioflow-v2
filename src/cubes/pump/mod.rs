@@ -7,11 +7,17 @@ pub mod cube_chat_api;
 pub mod cube_health;
 #[path = "cube-http.rs"]
 pub mod cube_http;
+#[path = "cube-image-proxy.rs"]
+pub mod cube_image_proxy;
 #[path = "cube-relay-stream.rs"]
 pub mod cube_relay_stream;
+#[path = "cube-static-manifest.rs"]
+pub mod cube_static_manifest;
 #[path = "cube-static-ui.rs"]
 pub mod cube_static_ui;
 #[path = "cube-stations-api.rs"]
 pub mod cube_stations_api;
+#[path = "cube-taxonomy-api.rs"]
+pub mod cube_taxonomy_api;
 #[path = "cube-tone.rs"]
 pub mod cube_tone;

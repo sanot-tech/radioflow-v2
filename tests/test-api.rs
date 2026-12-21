@@ -88,3 +88,17 @@ async fn tone_serves_wav_header_and_length() {
     assert_eq!(&body[8..12], b"WAVE");
     assert!(body.len() > 44 + 44_100 * 2);
 }
+#[tokio::test]
+async fn genres_endpoint_returns_list() {
+    let (status, _, body) = request("GET", "/api/genres", None).await;
+    assert_eq!(status, StatusCode::OK);
+    let value: serde_json::Value = serde_json::from_slice(&body).expect("json");
+    assert!(value["genres"].is_array());
+}
+#[tokio::test]
+async fn countries_endpoint_returns_list() {
+    let (status, _, body) = request("GET", "/api/countries", None).await;
+    assert_eq!(status, StatusCode::OK);
+    let value: serde_json::Value = serde_json::from_slice(&body).expect("json");
+    assert!(value["countries"].is_array());
+}

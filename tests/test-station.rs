@@ -157,3 +157,8 @@ t!(station_type_clone_eq, {
 t!(clean_keeps_digits_word, {
     assert_eq!(clean_station_name("Studio 54"), "Studio 54");
 });
+t!(genre_mixed_case_lowercased, {
+    let mut v = raw();
+    v["tags"] = json!("Drum'n'Bass, electronic");
+    assert_eq!(parse_station(&v).unwrap().genre, "drum'n'bass");
+});

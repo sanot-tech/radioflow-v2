@@ -3,7 +3,7 @@
 //! 🎯 PURPOSE: wire types for the smart chat boundary and validated UI actions.
 //! 🔲 FACES: input → JSON | output → typed request/response | errors → serde
 //! 🧬 KIND: Law | REPLACE: any assistant adapter returns ChatResponse
-//! 🧩 NEIGHBORS: chat port, Kilo gate, chat UI | ⚡ PATH: serialization on event only
+//! 🧩 NEIGHBORS: chat port, AI gateway gate, chat UI | ⚡ PATH: serialization on event only
 use crate::cubes::law::cube_station::Station;
 use serde::{Deserialize, Serialize};
 

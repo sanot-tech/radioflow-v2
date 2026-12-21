@@ -1,223 +1,130 @@
-# 📻 RadioFlow v2
+# RadioFlow v2
 
-**Dark, event-driven internet radio rebuilt in cubes.**  
-Rust relay + vanilla-JS UI + real 10-band equalizer, harmonic exciter, loudness
-maximizer, real FFT color music, smart server-side Kilo AI chat, and
-MMORPG-style browser persistence — with zero timers and zero client-side keys.
+A focused internet radio player: classic station grid, live search and filters, persistent favorites, a unified **Now Playing + Equalizer** block, a full-screen **Audio Center**, and complete browser-side persistence.
 
-[![Rust](https://img.shields.io/badge/Rust-1.99-000?logo=rust)](https://www.rust-lang.org/)
-[![Vanilla JS](https://img.shields.io/badge/UI-vanilla%20ES%20modules-f7df1e)](ui/)
-[![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
-[![Checks](https://img.shields.io/badge/verified-415%20Rust%20%2B%20489%20CDP%20checks-brightgreen)](aura.md)
+[Live production](http://vps.invalid:8787) · [Architecture](#architecture) · [Verification](#verification) · [Audit notes](docs/audit/NUANCES.md)
 
-## ✨ What is inside
+---
 
-- **Live radio catalogue** from radio-browser.info with mirror fallback, in-process
-  cache and an offline fixture fallback. All searches, genres, countries, top vote
-  and trending views from the original site are preserved.
-- **Single long-lived Rust binary**: serves the embedded vanilla UI, catalogue API,
-  signed stream relay, health endpoint and chat API. No Node runtime in production.
-- **Real-time sound lab** in the browser using native Web Audio nodes:
-  - 10-band EQ (31 Hz … 16 kHz), 16 curated presets + custom curve, preamp.
-  - Harmonic **exciter**: high-pass → soft `WaveShaper` → wet/dry mix.
-  - **Maximizer/limiter**: `DynamicsCompressor` with bypassable transparent mode.
-  - **Bass boost** low-shelf; every setting persists in the browser.
-- **Real color music**: `AnalyserNode` FFT 1024, log-spaced 40-band cube grid,
-  bars and wave modes, three palettes, peak markers, adaptive rAF loop only while
-  playing and visible. Never synthetic animation.
-- **Smart AI chat**: server-side OpenAI-compatible Kilo Gateway adapter with free
-  model fallback; deterministic local tool router when no key is configured.
-  Validated actions: play station, switch EQ preset, navigate, show station cards.
-- **MMORPG persistence**: every state mutation is saved synchronously to
-  `localStorage` under `radioflow.v2.*` — station, queue, recent (8), favorites,
-  search, filters, cached station list, chat history/draft, EQ, enhancer, visualizer,
-  recordings metadata, settings, current panel state, route and per-route scroll.
-  Reload restores everything; playback resumes on the first user gesture.
-- **YouTube enhancer adapter**: tiny Manifest V3 extension in `extension/youtube/`
-  reuses the same lightweight native Web Audio exciter/maximizer idea on YouTube,
-  with event-driven toggle, storage persistence and no timers/polling.
-- **Native CDP audit** from Rust (`chromiumoxide`) — no Playwright/Selenium:
-  screenshots and 489 checks on desktop 1440×900, tablet 820×1180, mobile 390×844,
-  plus real audio playback, EQ open, chat reply and reload persistence checks.
+## Overview
 
-## 🌍 Live Vercel production
+RadioFlow v2 is a clean rewrite of the original React application. It serves a small vanilla-JS interface from a single Rust binary, keeps the familiar RadioFlow menu and station layout, and adds real audio processing with native Web Audio nodes.
 
-**Production URL:** https://radioflow-v2.vercel.app
+- **Stations** — all genres and countries come from the Radio Browser API, are cached in the browser, and load progressively in searchable cube lists. Station artwork is served through a signed same-origin HTTPS image proxy.
+- **Playback** — signed same-origin stream relay, immediate event-driven recovery on unexpected pause, stream end, stall or error, offline/online resume, and automatic skip to the next playable station. No timers or polling.
+- **Now Playing + Equalizer** — one cube containing station identity, real FFT color music, 10-band equalizer, presets, Exciter, Bass boost and Loudness maximizer. The equalizer opens only while a station is active and is saved on every change.
+- **Color music** — eight lightweight visual styles: Blocks, Bars, Wave, Mirror, Rings, Dots, Spiral, Particles; three palettes; peak markers; adaptive frame loop that pauses off-screen and while Audio Center is open.
+- **Audio Center** — full-viewport mode with the station title, large visualizer, transport controls, favorite, recording and the complete equalizer in one layout.
+- **Mirror dock** — when the top visualizer scrolls out of view, a mirrored copy docks into the bottom player bar. At half visibility the top block shows the visible half and the player bar reveals the hidden half from the top, producing a split transition during scroll.
+- **Persistence** — station, queue, recent, favorites, filters, cached stations/taxonomy, chat history and draft, equalizer, enhancer, visualizer, recordings metadata, settings, Audio Center state, route and scroll positions persist in `localStorage` under `radioflow.v2.*`.
+- **AI assistant** — optional server-side OpenAI-compatible gateway, configured only through server environment variables; when it is not configured or unavailable, a deterministic local router handles station search, playback, navigation and sound presets.
+- **YouTube adapter** — a small Manifest V3 extension in `extension/youtube/` applies the same exciter/maximizer concept to YouTube audio with local persistence and no background work when off.
 
-The repo deploys as a Vercel Container Function from `Dockerfile.vercel`
-(`framework: container`): the Rust relay reads `PORT`, binds `0.0.0.0`, and
-serves the embedded vanilla UI, catalogue/chat APIs and chunked audio relay from
-one container. The same native CDP audit was run against production:
+## Screenshots
 
-- **489 / 489 checks passed, 0 failed** on desktop/tablet/mobile
-  (`artifacts/vercel-screenshots/report.json` + screenshots in that folder).
-- Real audio graph built and playing in headless Chrome, EQ opened, smart chat
-  replied via local tool router, reload restored station/volume/EQ/chat.
-- Stream relay probe: `HTTP 200`, `content-type: audio/mpeg`,
-  `Transfer-Encoding: chunked`; 122,880 bytes read in 3.69 s (first 12 s probe).
-  The old Vercel serverless proxy died at 302.96 s; long-duration soak result is
-  recorded below when the 330 s probe completes.
+Native CDP captures from the local relay, also available in [`artifacts/screenshots/`](artifacts/screenshots/).
 
-## 📸 Screenshots (generated by native CDP)
+| Desktop — All Stations | Desktop — Now Playing & Equalizer | Desktop — Audio Center |
+| --- | --- | --- |
+| ![Desktop home](artifacts/screenshots/desktop-home.png) | ![Desktop equalizer](artifacts/screenshots/desktop-equalizer.png) | ![Desktop audio center](artifacts/screenshots/desktop-audio-center.png) |
+| **Tablet — All Stations** | **Tablet — All Genres** | **Desktop — Assistant** |
+| ![Tablet home](artifacts/screenshots/tablet-home.png) | ![Tablet genres](artifacts/screenshots/tablet-genres.png) | ![Desktop chat](artifacts/screenshots/desktop-chat.png) |
+| **Mobile — All Stations** | **Mobile — Audio Center** | **Car — All Stations** |
+| ![Mobile home](artifacts/screenshots/mobile-home.png) | ![Mobile audio center](artifacts/screenshots/mobile-audio-center.png) | ![Car home](artifacts/screenshots/car-home.png) |
 
-| Desktop home | Desktop sound lab | Desktop chat |
-|---|---|---|
-| ![desktop home](artifacts/screenshots/desktop-home.png) | ![desktop equalizer](artifacts/screenshots/desktop-equalizer.png) | ![desktop chat](artifacts/screenshots/desktop-chat.png) |
+## Architecture
 
-| Tablet home | Mobile home | Mobile sound lab |
-|---|---|---|
-| ![tablet home](artifacts/screenshots/tablet-home.png) | ![mobile home](artifacts/screenshots/mobile-home.png) | ![mobile sound lab](artifacts/screenshots/mobile-menu-sound.png) |
+RadioFlow is organized as four cube kinds. Each cube is one small file with a passport (`🧊 CUBE / 📅 DATE / 🎯 PURPOSE`), a single responsibility and an explicit port.
 
-Full raw checks and measurements: `artifacts/screenshots/report.json`.
-
-## 🚀 Quick start
-
-```bash
-# 1. Run the relay + embedded UI (default 127.0.0.1:8787)
-RF_HOST=127.0.0.1 RF_PORT=8787 cargo run --release --bin radioflow-relay
-
-# 2. Open the app
-# http://127.0.0.1:8787
-```
-
-Optional server-side environment (see `.env.example`):
-
-| Variable | Default | Meaning |
-|---|---|---|
-| `RF_HOST` | `127.0.0.1` | bind IP |
-| `RF_PORT` | `8787` | bind port |
-| `RF_MAX_STREAMS` | `200` | max concurrent relay streams |
-| `RF_TOKEN_SECRET` | dev fallback | HMAC secret for signed stream tokens |
-| `RF_AI_BASE_URL` | `https://ai-gateway.kilo.ai/api/v1` | OpenAI-compatible Kilo gateway |
-| `RF_AI_MODEL` | `kilo/reflection/beam-free` | free model id (fallback list selectable) |
-| `RF_AI_API_KEY` | empty | server-only key; when empty, deterministic local chat router answers |
-
-**No keys are ever sent to or embedded in the browser.** For a public deployment,
-set a strong `RF_TOKEN_SECRET` and keep `.env` out of git.
-
-## 🧊 Cube architecture
+| Kind | Responsibility | Location |
+| --- | --- | --- |
+| Law | Pure rules: station/query models, SSRF guard, HMAC, presets, taxonomy, chat intent and validation, audio format | `src/cubes/law/` |
+| Gate | Outside-world boundaries: Radio Browser adapter and parsers, signed tokens, public station view, AI gateway adapter | `src/cubes/gate/` |
+| Pump | Transport and delivery: HTTP router, station/chat/taxonomy APIs, stream relay, image proxy, embedded UI, test tone, CDP runner | `src/cubes/pump/`, `src/cdp/` |
+| Face | Browser UI and audio cubes: shell, state, persistence, layout, station cards, Now Playing + Equalizer, Audio Center, visualizer, player, assistant, dialogs | `ui/cubes/`, `ui/styles/` |
 
 ```
 radioflow-v2/
-├── Cargo.toml                     workspace binary + library
 ├── src/
-│   ├── cubes/law/                 pure rules: station, query, SSRF, presets, chat intent/types
-│   ├── cubes/gate/                boundaries: radio-browser, HMAC token, station view, Kilo AI
-│   ├── cubes/pump/                transport: http router, stations/chat API, relay stream, static UI, tone, health
-│   ├── ports/                     Catalogue / Assistant contracts (replaceable neighbours)
-│   ├── root/                      AppState composition
-│   ├── cdp/                       native CDP runner helpers + JS checks
-│   ├── lib.rs / main.rs           library surface + process entry
-│   └── bin/rf-cdp.rs              device screenshot/audit runner
+│   ├── cubes/law/       pure rules
+│   ├── cubes/gate/      boundaries and adapters
+│   ├── cubes/pump/      APIs, relay, image proxy, static UI
+│   ├── ports/           Catalogue / Assistant contracts
+│   ├── root/            AppState composition
+│   ├── cdp/             native CDP device runner and check scripts
+│   └── bin/rf-cdp.rs    screenshot and audit CLI
 ├── ui/
-│   ├── index.html                 shell, skip-link, landmarks
-│   ├── styles/                    dark cube tokens + responsive CSS cubes
-│   ├── cubes/                     one UI cube per file (state, storage, player, EQ, visualizer, chat, dialogs...)
-│   └── main.js                    composition root
-├── extension/youtube/             lightweight MV3 YouTube enhancer adapter
-├── tests/                         laws, API, static, guards, UI contract, CDP report, extension
-├── artifacts/screenshots/         committed device screenshots + report.json
-├── docs/audit/                    old-code line-by-line audit, nuances, feature parity
-├── CONTEXT.md · registry.md · aura.md · devlog.md · plan.md
-└── LICENSE (MIT)
+│   ├── index.html       application shell
+│   ├── styles/          dark cube tokens and responsive layouts (desktop, tablet, phone, car)
+│   ├── cubes/           UI cubes (one cube = one file)
+│   └── main.js          composition root
+├── extension/youtube/   lightweight MV3 YouTube enhancer
+├── tests/               laws, API, static, guards, UI contract, taxonomy, CDP report, extension, tone
+├── artifacts/screenshots/ committed CDP screenshots and report.json
+└── docs/audit/          old-project audit, nuances, feature parity
 ```
 
-**Four kinds of cubes:** Law (pure rules, no IO), Gate (translate outside world),
-Pump (transport/audit), Face (UI/audio adapter). One cube = one small file with a
-passport (`🧊 CUBE / 📅 DATE / 🎯 PURPOSE`), and neighbours only talk through ports
-or DOM events. The file-guard test enforces passports, ≤100 lines, no timers,
-no panics/unsafe in production sources.
+Key routes: `GET /`, `GET /api/stations`, `GET /api/genres`, `GET /api/countries`, `POST /api/chat`, `GET /s/{signed-token}`, `GET /img/{signed-token}`, `GET /api/health`, `GET /test/tone.wav`.
 
-### Audio chain
+More detail: [`CONTEXT.md`](CONTEXT.md), [`registry.md`](registry.md), [`aura.md`](aura.md), [`devlog.md`](devlog.md).
 
-```
-<audio crossorigin="anonymous">
-  → MediaElementSource → preamp
-  → 10 × BiquadFilterNode (31 Hz … 16 kHz, lowshelf/peaking/highshelf)
-  → exciter branch: highpass 3.2 kHz → soft WaveShaper → wet gain
-  → dry + wet mix → DynamicsCompressor (maximizer)
-  → bass lowshelf (110 Hz) → master gain
-  → AnalyserNode (FFT 1024) → destination
+## Quick start
+
+```bash
+RF_HOST=127.0.0.1 RF_PORT=8787 cargo run --release --bin radioflow-relay
+# open http://127.0.0.1:8787
 ```
 
-DSP runs on the native audio thread. JavaScript only updates `AudioParam`s on
-state events; the visualizer reads FFT into preallocated buffers via `rAF` only
-while playing and the tab is visible. The relay serves same-origin signed streams
-(`/s/<token>`) so Web Audio can analyse real data; if the analyser is unavailable
-the visualizer honestly shows the idle grid instead of fake noise.
+Server environment (see `.env.example`):
 
-### AI chat
+| Variable | Default | Purpose |
+| --- | --- | --- |
+| `RF_HOST` | `127.0.0.1` (or `0.0.0.0` when `PORT` is injected) | Bind address |
+| `RF_PORT` | `8787` (or `PORT`) | Bind port |
+| `RF_MAX_STREAMS` | `200` | Concurrent relay stream limit |
+| `RF_TOKEN_SECRET` | development fallback | HMAC key for stream and image tokens |
+| `RF_AI_BASE_URL` | empty | Optional OpenAI-compatible chat completions base URL |
+| `RF_AI_MODEL` | empty | Optional model identifier |
+| `RF_AI_API_KEY` | empty | Server-only API key; never sent to the browser |
 
-`POST /api/chat` accepts validated messages/context. The server calls the
-OpenAI-compatible Kilo gateway (free models configured in OpenCode) with candidate
-stations retrieved through the Catalogue port. Model actions are validated against
-server-owned facts: play only a real candidate id, EQ only known preset ids,
-navigate only internal allowlisted paths. If the key is absent or the model fails,
-a deterministic local intent router answers and returns the same validated actions
-plus station cards. Chat history and draft persist in the browser.
+## Deployment
 
-### Security model
+- **Production VPS** — `http://vps.invalid:8787` runs the release binary as the isolated `radioflow-v2.service` systemd unit (user `radioflow`, 256 MB memory cap, 50% CPU quota, 64 stream slots, port 8787) alongside the server's existing services without touching them. All UI assets are embedded in the binary.
+- **Vercel Container Functions** — the repository also includes `Dockerfile.vercel`; the project uses the `container` framework setting and binds `0.0.0.0:$PORT` automatically for preview deployments.
+- **Streaming duration** — Vercel Hobby functions have a 300-second invocation limit. The client handles a clean stream end by reconnecting immediately (and skips to the next station if a station stays unavailable), so playback continues automatically. For zero-gap unlimited streaming, run the same Rust binary on a persistent host or a runtime without a per-invocation limit.
+- **YouTube extension** — load `extension/youtube` unpacked in Chrome; see [`extension/youtube/README.md`](extension/youtube/README.md).
 
-- Relay URLs are **HMAC-SHA256 signed** by the server; no open proxy.
-- SSRF guard validates scheme/credentials/hostname/literal IPs and resolves DNS,
-  blocking loopback/private/link-local/documentation/metadata ranges; redirects are
-  disabled on the relay client; only audio content-types are streamed.
-- TLS verification stays enabled (rustls); no `rejectUnauthorized: false`.
-- Stream slots use `Semaphore::try_acquire_owned` (0 ms admission/refusal), body
-  streaming holds the permit and releases it on drop/disconnect.
-- No client-side provider keys; no external fonts/scripts; CSP-friendly static
-  UI; text selection disabled globally except inputs/textareas (preserved nuance).
-- Zero timers/sleep/timeout/polling in production code — guarded by tests.
-
-## ✅ Verify everything
+## Verification
 
 ```bash
 cargo fmt --all -- --check
 cargo clippy --offline --all-targets --all-features -- -D warnings
 cargo test --offline --all-targets
 cargo build --offline --features cdp --bin rf-cdp
-# live relay + native CDP screenshots/audit:
-(RF_PORT=8787 ./target/debug/radioflow-relay & echo $! > artifacts/relay.pid)
+
+RF_PORT=8787 cargo run --release --bin radioflow-relay
 ./target/debug/rf-cdp --url http://127.0.0.1:8787 --out artifacts/screenshots
 ```
 
-Latest verified results (2026-12-21):
-- **415 Rust tests passed** across 17 test binaries (laws, API/static, guards,
-  UI contract, CDP report, extension, tone DSP).
-- **489 CDP checks passed, 0 failed** across desktop/tablet/mobile; real audio
-  graph built (`fftSize=1024`, 512 bins), real stream playing, EQ opened, chat
-  replied, reload restored station, volume, EQ and chat.
-- **300+ file guards** enforced: passports/dates/purpose, LOC ≤100, no timers,
-  no panics/unsafe in production sources, embedded UI files exist.
-- **First load weight:** ~37.9 KB gzip total embedded UI (old live React app:
-  ~186.4 KB gzip JS+CSS → ~4.9× lighter), budget test ≤48 KB.
+Verified on 2026-12-21:
 
-## 🌐 Deployment notes
+| Check | Result |
+| --- | --- |
+| Rust test suite | **447 passed** across 18 test binaries |
+| Native CDP audit | **676 checks passed, 0 failed** on desktop 1440×900, tablet 820×1180, mobile 390×844, car 1024×600 |
+| File and architecture guards | **300+ invariants**: passports, dates, purpose, ≤100 lines, no timers, no panics/unsafe in production sources, embedded UI presence |
+| Playback recovery | Unexpected pause recovery, stream-end reconnect, offline/online resume, failed-station auto-skip, 8-mode visualizer cycle, infinite scroll, mirror dock split at 49.7% scroll, Audio Center open and reload persistence |
+| Frontend weight | **46,513 B gzip** complete UI (old live React bundle: ~186,400 B gzip, ~4.0× heavier) |
+| Security checks | signed relay/image tokens, SSRF and redirect validation, audio/image content-type allowlists, size limits, server-only AI key |
 
-- **Production:** run the Rust binary behind HTTPS reverse proxy, or on a
-  container/platform that supports long-lived HTTP streaming. Internal proxy to
-  relay can use a Unix domain socket; no self-HTTP calls.
-- **Vercel:** the repo ships a root `Dockerfile` for Vercel Container Functions
-  (Fluid compute with HTTP response streaming): the relay binds `0.0.0.0:$PORT`
-  automatically when `PORT` is injected. Deploy with `vercel deploy --prod` or
-  connect the GitHub repo. The old serverless stream died at a measured 302.96 s;
-  streaming duration on the container runtime is verified during deployment. For a
-  static-only preview, use `window.RF_RELAY_URL` to point at a public relay.
-- **YouTube extension:** load `extension/youtube` unpacked in Chrome (see
-  `extension/youtube/README.md`). No permissions beyond `storage`; network-free.
+The live VPS deployment was verified with the same CDP runner (676/676 checks, 0 failed); results are stored in `artifacts/vps-screenshots/`. The Vercel container preview uses the same build.
 
-## 🧾 Old project audit (short)
+## Audit and design notes
 
-The old `sanot-tech/RadioFlow` was audited line-by-line; see
-`docs/audit/OLD_CODE_AUDIT.md`, `docs/audit/NUANCES.md`, `docs/audit/FEATURE_PARITY.md`.
-Key blockers fixed here: client-exposed provider keys, open SSRF proxy with TLS
-verification disabled, Vercel 302.96 s cut-off, 186 KB gzip React bundle, fake CSS
-equalizer/synthetic visualizer, timer-driven player, and missing persistence.
-Nuances preserved include global text-selection lock with input exceptions,
-Ctrl+Shift+F FPS overlay, keyboard search overlay, guide modal outside-click block,
-notification auto-dismiss via CSS animation events, recent max 8, and route/player
-continuity.
+- [`docs/audit/OLD_CODE_AUDIT.md`](docs/audit/OLD_CODE_AUDIT.md) — findings from the original React project, including its player connection behavior.
+- [`docs/audit/NUANCES.md`](docs/audit/NUANCES.md) — preserved UX details and decisions: selection lock, FPS overlay, keyboard search, guide behavior, recent history, notification dismiss, classic layout, logo, scroll buttons, endless scroll, unified equalizer cube, Audio Center, mirror visualizer dock, all-genre lists, image proxy and genre normalization.
+- [`CONTRIBUTING.md`](CONTRIBUTING.md) and [`SECURITY.md`](SECURITY.md) — contribution rules and security policy.
 
-## 📄 License
+## License
 
 MIT © 2026 Sanot. See [LICENSE](LICENSE).

@@ -21,3 +21,5 @@ pub mod cube_ssrf;
 pub mod cube_station;
 #[path = "cube-station-fixture.rs"]
 pub mod cube_station_fixture;
+#[path = "cube-taxonomy.rs"]
+pub mod cube_taxonomy;

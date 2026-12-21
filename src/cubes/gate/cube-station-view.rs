@@ -29,13 +29,14 @@ pub fn project(station: &Station, signer: &TokenSigner) -> PublicStation {
         Some(local) => local.to_owned(),
         None => format!("/s/{}", signer.sign(&station.url)),
     };
+    let image = if station.image.is_empty() { String::new() } else { format!("/img/{}", signer.sign(&station.image)) };
     PublicStation {
         id: station.id.clone(),
         name: station.name.clone(),
         genre: station.genre.clone(),
         country: station.country.clone(),
         bitrate: station.bitrate,
-        image: station.image.clone(),
+        image,
         tags: station.tags.clone(),
         preset: station.preset.clone(),
         votes: station.votes,

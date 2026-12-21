@@ -52,3 +52,26 @@ Every old behavior found during the line-by-line pass gets a row. Status values:
 - N034 New: visualizer mode/palette/quality persisted; click canvas cycles modes.
 - N035 New: AI chat quick chips, draft, history, source and safe station cards persisted.
 - N036 New: YouTube enhancer extension (MV3) with local toggle persistence.
+
+## v0.3.0 request audit additions (2026-12-21)
+
+| ID | Request / old reference | Decision | New cube | Test |
+|---|---|---|---|---|
+| N037 | Use the live Vercel project's structure and menu | keep classic header/toolbar/title/grid layout | `cube-header.js`, `cube-fixed-controls.js`, `cube-home-view.js` | CDP structure checks |
+| N038 | Gradient RadioFlow logo, "MADE BY Sanot", copyright pill | restored stylized identity | `cube-header.js`, `cube-header.css` | CDP logo checks |
+| N039 | Equalizer block and station are one UI cube | inline equalizer inside Now Playing, station name inside panel, opens only with station | `index.html`, `cube-now-playing.js`, `cube-eq-panel.js` | CDP eqOpen/eqStation |
+| N040 | Remove hero and promotional/developer copy | hero and promo removed; plain labels in UI | UI cubes | UI contract |
+| N041 | Infinite scroll without pressing Load More | `IntersectionObserver` sentinel loading more batches | `cube-home.js`, `cube-home-view.js` | CDP infiniteScrollLoaded |
+| N042 | Right-side up/down buttons from mockup | cube buttons, click page, double-click ends | `cube-scroll-buttons.js` | CDP buttons |
+| N043 | 5 extra animation presets | Mirror, Rings, Dots, Spiral, Particles (8 total) | `cube-visualizer-extra.js`, `cube-visualizer-draw.js` | CDP 8-mode cycle |
+| N044 | Audio Center full-screen mode | station, visualizer, transport, favorite, record, integrated EQ | `cube-audio-center*.js`, `cube-center-canvas.js` | CDP desktop/mobile/car, reload |
+| N045 | Works on phones and car head units | 1/2/3/4 column grids, 7-column compact bar, short-height car layout, touch targets | `cube-responsive.css`, `cube-car.css` | CDP mobile + car |
+| N046 | Station cards with background image, stylized buttons | artwork background + dark shade, top genre/star, hover overlay, compact country/bitrate, Play pill | `cube-station-tile.js`, `cube-tiles.css` | CDP cards + images |
+| N047 | Main player with background image, compact badges, Record & Download lower | artwork backdrop, gradient title, compact chips, action row, centered Record & Download | `index.html`, `cube-now-playing.js`, `cube-player.css` | CDP + screenshots |
+| N048 | Mirror equalizer trick when top scrolls away | dock in player bar, split clip based on visible ratio (49.7% measured), hidden at top | `cube-visualizer-dock.js`, `cube-visualizer.js` | CDP dock/split/hidden checks |
+| N049 | All genres from Radio Browser | `/api/genres` returns all tags, browser cache, chunked search | taxonomy law/gate/pump, `cube-select-list.js`, `cube-select-dialogs.js` | tablet CDP + API tests |
+| N050 | Genre sometimes shows same radios | tag lowercase normalization; empty valid result returns empty instead of fallback; genre parsed lowercase | `cube-query.rs`, `cube-radio-browser*.rs` | API manual + unit tests |
+| N051 | Station images not visible | signed same-origin HTTPS image proxy with SSRF/redirect/size/content checks | `cube-image-proxy.rs`, `cube-station-view.rs` | CDP images loaded |
+| N052 | Radio stops with pause and no reconnect | old project audited; immediate event-driven reconnect on unexpected pause/end/stall/error + auto-skip + offline/online resume | `cube-player.js`, `cube-player-queue.js` | CDP pauseRecovered/toneReconnected |
+| N053 | Deploy to available server so local does not lag | production `radioflow-v2.service` on VPS port 8787, isolated user/limits; remote CDP 676/676 | deployment config | `artifacts/vps-screenshots/report.json` |
+| N054 | Keep GitHub active and open project professionally | English professional compact README, screenshots refreshed, public repo, verified commit email | docs | manual/GitHub |

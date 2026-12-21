@@ -29,7 +29,7 @@ function paintResults() {
     }
     return;
   }
-  if (!results.length) { hint.textContent = 'No stations found. Try a different search term.'; return; }
+  if (!results.length) { hint.textContent = 'No stations found. Try a different search.'; return; }
   hint.textContent = results.length >= 10 ? 'Showing top 10 results' : `${results.length} results`;
   results.forEach((station, i) => {
     const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'rf-search-item'; btn.dataset.active = String(i === active);
@@ -72,7 +72,7 @@ function renderOpen() {
   root.innerHTML = '';
   const overlay = document.createElement('div'); overlay.className = 'rf-overlay'; overlay.setAttribute('role', 'dialog'); overlay.setAttribute('aria-modal', 'true'); overlay.setAttribute('aria-label', 'Search stations');
   card = document.createElement('div'); card.className = 'rf-overlay-card';
-  input = document.createElement('input'); input.className = 'rf-input'; input.type = 'search'; input.placeholder = 'Search stations…'; input.setAttribute('aria-label', 'Search stations'); input.value = getState().searchOverlay.query || '';
+  input = document.createElement('input'); input.className = 'rf-input'; input.type = 'search'; input.placeholder = 'Search for radio stations...'; input.setAttribute('aria-label', 'Search stations'); input.value = getState().searchOverlay.query || '';
   hint = document.createElement('p'); hint.className = 'rf-section-sub'; hint.style.marginTop = '8px';
   list = document.createElement('div'); list.className = 'rf-search-results';
   card.append(input, hint, list); overlay.appendChild(card);

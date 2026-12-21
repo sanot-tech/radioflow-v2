@@ -30,7 +30,7 @@ impl Query {
     pub fn normalized(mut self) -> Self {
         self.q = self.q.map(|s| s.trim().chars().take(80).collect::<String>()).filter(|s| !s.is_empty());
         self.country = self.country.map(|s| s.trim().chars().take(60).collect::<String>()).filter(|s| !s.is_empty());
-        self.tag = self.tag.map(|s| s.trim().chars().take(60).collect::<String>()).filter(|s| !s.is_empty());
+        self.tag = self.tag.map(|s| s.trim().chars().take(60).collect::<String>().to_lowercase()).filter(|s| !s.is_empty());
         self.limit = self.limit.clamp(1, 100);
         self.offset = self.offset.min(10_000);
         let allowed = ["clickcount", "votes", "clicktrend", "random", "name", "bitrate"];

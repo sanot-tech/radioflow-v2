@@ -1,22 +1,44 @@
 # Changelog
 
+## [0.3.0] — 2026-12-21
+### Added
+- Classic RadioFlow layout: gradient logo with made-by mark, header nav, seven-tool
+  bar, centered page title, endless scroll, right-side scroll buttons.
+- Stylized station cards with artwork backgrounds, compact badges, hover overlay,
+  Play pill, active state and favorite control.
+- Stylized Now Playing cube with artwork backdrop, gradient title, compact
+  genre/country/bitrate badges, centered Record & Download row.
+- Full-screen Audio Center with station title, large visualizer, transport and
+  integrated equalizer.
+- Five additional lightweight visualizer styles: Mirror, Rings, Dots, Spiral,
+  Particles (eight total).
+- Mirror visualizer dock in player bar with split scroll transition.
+- Complete Radio Browser genres and countries endpoints, cached browser lists with
+  progressive search.
+- Signed same-origin HTTPS image proxy for station artwork.
+- Resilient event-driven playback: reconnect on unexpected pause/end/stall/error,
+  offline hold and online resume, auto-skip failed stations, preserved user pause.
+- Car head-unit responsive layout; tablet/phone refinements; 4-device CDP audit.
+- Searchable genre/country dialogs, updated guide, cleaner settings labels.
+
+### Fixed
+- Genre search now normalizes tags to lowercase, so labels such as Drum'n'Bass
+  return matching stations.
+- Empty catalogue results show "No stations found" instead of repeating fallback
+  stations.
+- Radio stream stops without reconnect no longer leave playback paused.
+
+### Removed
+- All client provider names/keys, marketing copy, hero promo block, developer
+  jargon labels, hardcoded genre list, and prior open proxy behavior.
+
 ## [0.2.0] — 2026-12-21
 ### Added
 - Rust cube relay (`radioflow-relay`) with signed stream tokens, SSRF guard,
-  slot admission, gzip static UI, catalogue API, chat API, health, test tone.
-- Vanilla-JS dark cube UI: header, fixed toolbar, hero, station grid, search,
-  genre/country dialogs, favorites, recent strip, player bar, volume, guide,
-  settings, search overlay, toasts, FPS overlay (Ctrl+Shift+F), 404 route.
-- Full browser persistence under `radioflow.v2.*` with legacy chat migration and
-  reload/gesture playback restore.
-- Real Web Audio 10-band EQ, 16 presets + custom, exciter, maximizer, bass boost.
-- Real FFT color-music visualizer: cube grid, bars, wave, 3 palettes, peaks.
-- Smart server-side Kilo AI chat with validated actions and local fallback router.
+  slot admission, gzip static UI, catalogue/chat APIs, health, test tone.
+- Vanilla-JS dark UI, real Web Audio 10-band EQ, presets, exciter, maximizer,
+  bass boost, real FFT color-music visualizer, browser persistence.
+- Optional server-side AI gateway + local fallback router.
 - YouTube enhancer extension adapter (`extension/youtube/`).
-- Native CDP audit runner (`rf-cdp`) with 489 checks and device screenshots.
-- 415 Rust tests, 300+ file guards, contract tests and audit docs.
-
-### Removed (from old React project)
-- React/Radix/Tailwind and ~60 dependencies, client-side provider keys,
-  AI station descriptions, Shazam recognition, Supabase auth/entitlements,
-  Capacitor wrappers, news scraping, open proxy, timers.
+- Native CDP audit runner (`rf-cdp`), screenshots, audit docs, Vercel Container
+  deployment.

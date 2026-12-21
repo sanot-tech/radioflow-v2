@@ -103,3 +103,6 @@ t!(limit_boundary_100, {
 t!(order_name_reverse_hint, {
     assert_eq!(Query { order: "name".into(), ..Query::default() }.normalized().order, "name");
 });
+t!(tag_uppercase_lowercased, {
+    assert_eq!(Query { tag: Some("Drum'n'Bass".into()), ..Query::default() }.normalized().tag.as_deref(), Some("drum'n'bass"));
+});

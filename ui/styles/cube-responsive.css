@@ -1,42 +1,77 @@
-/* 🧊 CUBE: responsive | 📅 2026-12-21 | 🎯 desktop → tablet → phone, touch targets, economy */
-@media (max-width: 1060px) {
-  .rf-hero { grid-template-columns: 1fr; }
-  .rf-visualizer { height: 220px; }
-  .rf-nav { display: none; }
-  .rf-header[data-menu-open="true"] .rf-nav { display: flex; position: absolute; left: 0; right: 0; top: var(--header-h); padding: 10px 14px 14px; background: rgba(5, 8, 14, 0.98); border-bottom: 1px solid var(--line); justify-content: flex-start; }
-  .rf-menu-btn { display: inline-grid; place-items: center; }
+/* 🧊 CUBE: responsive | 📅 2026-12-21 | 🎯 tablet, phone and car head-unit layouts in cube style */
+@media (max-width: 1250px) { .rf-grid { grid-template-columns: repeat(3, minmax(0, 320px)); } }
+@media (max-width: 900px) {
+  .rf-nav { display: none; flex-basis: 100%; order: 3; flex-wrap: wrap; justify-content: flex-start; padding: 8px 0 4px; border-top: 1px solid var(--line); margin-top: 8px; }
+  .rf-header { flex-wrap: wrap; }
+  .rf-header[data-menu-open="true"] .rf-nav { display: flex; }
+  .rf-menu-btn { display: inline-grid; }
+  .rf-header[data-menu-open="true"] .rf-header-right { order: 2; }
+  .rf-grid { grid-template-columns: repeat(2, minmax(0, 320px)); }
 }
 @media (max-width: 760px) {
-  :root { --header-h: 60px; --player-h: 92px; }
-  .rf-header { padding: 8px 12px; }
-  .rf-main { padding: 12px 12px 24px; gap: 12px; }
-  .rf-hero { border-radius: 18px; padding: 16px; }
-  .rf-hero-title { font-size: 34px; }
-  .rf-visualizer { height: 190px; }
-  .rf-fixed { padding: 8px 10px; gap: 6px; top: var(--header-h); }
-  .rf-tool { padding: 7px 9px; font-size: 12px; gap: 5px; min-height: 38px; }
-  .rf-grid { grid-template-columns: 1fr; gap: 10px; }
-  .rf-player-ui { grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto auto; gap: 6px 10px; padding: 8px 12px calc(8px + env(safe-area-inset-bottom, 0px)); }
-  .rf-player-side { grid-column: 1 / -1; flex-direction: row; align-items: center; justify-content: space-between; gap: 10px; }
-  .rf-player-side .rf-volume-row { display: none; }
-  .rf-player-controls { gap: 4px; }
-  .rf-player-controls [data-player="record"], .rf-player-controls [data-player="eq"] { display: none; }
-  .rf-pbtn { min-width: 42px; min-height: 42px; }
-  .rf-pbtn-main { min-width: 48px; min-height: 48px; }
-  .rf-player-now .rf-art { width: 40px; height: 40px; flex-basis: 40px; }
-  .rf-now-card { padding: 11px; }
-  .rf-drawer { right: 8px; left: 8px; width: auto; bottom: calc(var(--player-h) + 8px); max-height: calc(100vh - var(--player-h) - 24px); }
-  .rf-chat-panel { right: 8px; left: 8px; width: auto; bottom: calc(var(--player-h) + 8px); height: min(70vh, 560px); }
-  .rf-robot { right: 12px; bottom: calc(var(--player-h) + 12px); }
-  .rf-modal { padding: 10px; }
-  .rf-modal-card { padding: 14px; border-radius: 16px; }
+  :root { --header-h: 62px; --player-h: 100px; }
+  .rf-header { padding: 8px 12px; gap: 8px; }
+  .rf-logo { gap: 7px; }
+  .rf-logo-text { font-size: 24px; }
+  .rf-logo-made strong { font-size: 14px; }
+  .rf-logo-made small { font-size: 7px; }
+  .rf-main { padding: 0 10px 22px; gap: 10px; }
+  .rf-fixed { top: var(--header-h); width: calc(100% - 16px); gap: 4px; padding: 6px; margin-top: 8px; border-radius: 14px; }
+  .rf-tool { min-height: 50px; font-size: 9px; gap: 2px; padding: 4px 2px; border-radius: 10px; }
+  .rf-tool svg { width: 18px; height: 18px; }
+  .rf-page-head { padding: 4px 0 0; }
+  .rf-section-title { font-size: 29px; }
+  .rf-grid { grid-template-columns: minmax(0, 360px); gap: 12px; }
+  .rf-tile { max-width: 360px; min-height: 196px; padding: 12px; }
+  .rf-now-card { padding: 10px; border-radius: 16px; gap: 8px; }
+  .rf-now-left { flex-basis: 100%; gap: 10px; }
+  .rf-now-art-wrap { flex-basis: 48px; width: 48px; height: 48px; }
+  .rf-now-left .rf-art { width: 48px; height: 48px; flex-basis: 48px; border-radius: 12px; font-size: 16px; }
+  .rf-now-title { font-size: 21px; max-width: 70vw; }
+  .rf-now-actions { justify-content: flex-start; gap: 6px; }
+  .rf-now-actions .rf-btn { min-height: 38px; padding: 6px 10px; font-size: 11px; }
+  .rf-visualizer { height: 118px; border-radius: 12px; }
+  .rf-now-footer { display: none; }
+  .rf-player-ui { grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto auto; gap: 4px 8px; padding: 7px 10px calc(7px + env(safe-area-inset-bottom, 0px)); }
+  .rf-player-now { grid-column: 1; grid-row: 1; gap: 8px; }
+  .rf-player-now .rf-art { width: 38px; height: 38px; flex-basis: 38px; border-radius: 10px; }
+  .rf-player-title { font-size: 13px; }
+  .rf-player-sub { font-size: 10px; }
+  .rf-player-controls { grid-column: 2; grid-row: 1; gap: 4px; }
+  .rf-player-side { grid-column: 1 / -1; grid-row: 2; justify-content: space-between; gap: 6px; }
+  .rf-mini-viz { width: 92px; height: 30px; }
+  .rf-pbtn { min-width: 38px; min-height: 38px; }
+  .rf-pbtn-main { min-width: 42px; min-height: 42px; }
+  .rf-pbtn svg { width: 17px; height: 17px; }
+  .rf-eq-bars { height: 15px; }
+  .rf-volume-row .rf-range { width: 96px; }
   .rf-eq-bands { gap: 2px; }
-  .rf-eq-band input { height: 92px; }
+  .rf-eq-band input { height: 88px; }
   .rf-eq-band label { font-size: 8px; }
+  .rf-modal { padding: 8px; }
+  .rf-modal-card { padding: 13px; border-radius: 16px; max-height: 92dvh; }
+  .rf-modal-list { grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: 6px; max-height: 58dvh; }
+  .rf-modal-item { font-size: 12px; padding: 8px 9px; }
+  .rf-overlay { padding: 8vh 8px 10px; }
+  .rf-chat-panel { right: 8px; left: 8px; width: auto; bottom: calc(var(--player-h) + 8px); height: min(72dvh, 560px); }
+  .rf-robot { right: 12px; bottom: calc(var(--player-h) + 12px); }
+  .rf-toast-root { top: calc(var(--header-h) + 64px); right: 8px; width: calc(100vw - 16px); }
+  .rf-scroll-buttons { right: 6px; gap: 6px; }
+  .rf-scroll-btn { width: 32px; height: 46px; border-radius: 11px; }
+  .rf-audio-center { padding: 10px; gap: 8px; }
+  .rf-ac-title { font-size: 28px; max-width: 78vw; }
+  .rf-ac-sub { font-size: 11px; }
+  .rf-ac-close { min-height: 38px; padding: 6px 10px; font-size: 12px; }
+  .rf-ac-stage { min-height: 160px; border-radius: 16px; }
+  .rf-ac-eq { grid-template-columns: 1fr; gap: 8px; padding: 8px; }
+  .rf-ac-eq .rf-eq-band input { height: 58px; }
+  .rf-ac-eq-toggles { max-width: none; justify-content: center; }
+  .rf-ac-controls .rf-pbtn { min-width: 42px; min-height: 42px; }
+  .rf-ac-controls .rf-pbtn-main { min-width: 50px; min-height: 50px; }
 }
-@media (max-width: 390px) {
-  .rf-hero-title { font-size: 30px; }
-  .rf-hero-actions .rf-btn { flex: 1 1 auto; padding: 8px 10px; font-size: 13px; }
-  .rf-logo { font-size: 18px; }
-  .rf-logo-mark { width: 30px; height: 30px; }
+@media (max-width: 420px) {
+
+  .rf-tile { max-width: 100%; }
+  .rf-logo-text { font-size: 22px; }
+  .rf-ac-title { font-size: 25px; }
 }

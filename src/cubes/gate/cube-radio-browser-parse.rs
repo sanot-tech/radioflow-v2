@@ -31,7 +31,7 @@ pub fn parse_station(v: &Value) -> Option<Station> {
         return None;
     }
     let tags = text(v, "tags", 240);
-    let genre = tags.split(',').map(str::trim).find(|s| !s.is_empty()).unwrap_or("Unknown").to_owned();
+    let genre = tags.split(',').map(str::trim).find(|s| !s.is_empty()).map(str::to_lowercase).unwrap_or_else(|| "Unknown".to_owned());
     let country = {
         let c = text(v, "country", 80);
         if c.is_empty() { "Unknown".to_owned() } else { c }

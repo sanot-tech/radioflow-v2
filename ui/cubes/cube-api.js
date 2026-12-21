@@ -36,3 +36,5 @@ export function chat(payload, signal) {
 }
 
 export function health() { return request('/api/health'); }
+export function getGenres(signal) { return request('/api/genres', { signal }); }
+export function getCountries(signal) { return request('/api/countries', { signal }); }

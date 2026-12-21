@@ -3,7 +3,7 @@
 //! 🎯 PURPOSE: deterministic understanding of play/eq/nav/search commands for fallback and tools.
 //! 🔲 FACES: input → user text | output → structured intent | errors → none
 //! 🧬 KIND: Law | REPLACE: richer parser keeps the same output
-//! 🧩 NEIGHBORS: Kilo assistant, chat UI | ⚡ PATH: sync, tiny string operations
+//! 🧩 NEIGHBORS: AI gateway assistant, chat UI | ⚡ PATH: sync, tiny string operations
 use crate::cubes::law::cube_chat_words::{EQ_WORDS, NAV_WORDS, PLAY_WORDS};
 use crate::cubes::law::cube_presets::preset_by_id;
 

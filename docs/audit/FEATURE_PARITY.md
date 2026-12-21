@@ -1,32 +1,31 @@
-# ✅ Feature Parity Matrix (live site → v2)
+# ✅ Feature Parity Matrix (live reference → v2)
 
-| Feature | Old source | New cube | Check |
+All rows are implemented and covered by 447 Rust tests and 676 native CDP checks
+(4 devices, 0 failed). Production VPS report: `artifacts/vps-screenshots/report.json`.
+
+| Feature | Reference source | v2 cube(s) | Verified by |
 |---|---|---|---|
-| Header menu: logo, Genres, Countries, Top Vote, Trending, Favorites, Settings | `RadioHeader.tsx` | `cube-header.js` | CDP |
-| Station grid + skeletons + infinite scroll | `StationListSection.tsx`, `InfiniteScrollTrigger.tsx` | `cube-home.js` | CDP |
-| Search input + filter by query | `RadioFlow.tsx` | `cube-home.js` | CDP |
-| Search overlay (Esc/arrows/Enter) | `SearchOverlay.tsx` | `cube-search-overlay.js` | CDP |
-| Genre dialog with search | `GenreSelectionDialog.tsx` | `cube-dialogs.js` | CDP |
-| Country dialog with search | `CountrySelectionDialog.tsx` | `cube-dialogs.js` | CDP |
-| Favorites page + stars | `FavoritesPage.tsx`, `FavoritesSection.tsx` | `cube-favorites.js` | CDP |
-| Recent stations strip (max 8) | `RecentStationsStrip.tsx` | `cube-recent.js` | CDP |
-| Player bar + play/pause/next/prev/volume | `RadioPlayerBar.tsx` | `cube-player-ui.js` | CDP |
-| Record & Download WebM | `NowPlayingCard.tsx` | `cube-recorder.js` | CDP |
-| Project guide modal | `ProjectGuide.tsx` | `cube-guide.js` | CDP |
-| Now Playing toast + setting | `NowPlayingNotification.tsx`, `SettingsDialog.tsx` | `cube-notifications.js` | CDP |
-| FPS overlay Ctrl+Shift+F | `App.tsx`, `useFpsMonitor.ts` | `cube-fps.js` | CDP |
-| Floating AI robot + chat panel + 13 topic chips | `FloatingRobot.tsx`, `LLMChatPanel.tsx` | `cube-chat.js` | CDP |
-| Country/genre/top/trending/404 routes | pages | `cube-router.js`, `cube-home.js` | CDP |
-| New: real 10-band EQ + presets | — | `cube-eq-panel.js`, `cube-audio-engine.js` | CDP + audio |
-| New: exciter/enhancer realtime | — | `cube-exciter.js` in audio engine | unit + CDP |
-| New: real color-music visualizer cube grid | — | `cube-visualizer.js` | CDP + audio |
-| New: smart server-side AI chat (Kilo free models) | — | `cube-chat.js`, `cube-ai-kilo.rs` | mock + CDP |
-| New: full browser persistence (`radioflow.v2.*`) | partial | `cube-storage.js`, `cube-state.js` | CDP reload tests |
-
-## Verification status (2026-12-21)
-
-All rows above implemented and covered by 415 Rust tests + 489 native CDP checks
-(0 failed). Screenshots on desktop/tablet/mobile committed in `artifacts/screenshots/`.
-Persistence proven across reload: current station, volume, EQ panel, chat history,
-drafts and settings; `localStorage` keys `radioflow.v2.state` (+ `radioflow.v2.scroll`).
-YouTube enhancer adapter delivered under `extension/youtube/` with 17 contract tests.
+| Classic header: gradient RadioFlow logo, made-by Sanot, Guide, © pill, Top Stations, Trending, star, settings | `RadioHeader.tsx` | `cube-header.js`, `cube-header.css` | CDP logo/nav checks |
+| Seven-tool bar: Random, Genres, Country, AI Chat, Search, Favorites, Volume | `FixedControls.tsx` | `cube-fixed-controls.js` | CDP 7-tool check |
+| Centered gradient page title + underline | `StationListSection.tsx` | `cube-home-view.js` | CDP title/contrast checks |
+| Stylized station cards with artwork background, top genre, top-right star, hover overlay, compact country/bitrate, Play pill | `StationCard.tsx` | `cube-station-tile.js`, `cube-tiles.css` | CDP tiles + images |
+| Endless scroll without Load More button | `InfiniteScrollTrigger.tsx` | `cube-home.js` observer + sentinel | CDP `infiniteScrollLoaded` |
+| Right-side up/down scroll cube buttons (double-click top/bottom) | `ScrollToButtons.tsx` | `cube-scroll-buttons.js`, layout CSS | CDP scroll buttons |
+| Genres dialog with search and all Radio Browser genres | old `GenreSelectionDialog` / Radio Browser tags | taxonomy API, `cube-select-dialogs.js`, `cube-select-list.js` | tablet CDP dialog + API tests |
+| Country dialog with search and all countries | `CountrySelectionDialog.tsx` / Radio Browser countries | taxonomy API, `cube-select-dialogs.js` | API tests + CDP |
+| Station artwork visible | old images / `StationImagePlaceholder` | signed `img` proxy + gradient fallback | CDP `images loaded` on all devices |
+| Now Playing cube with artwork backdrop, gradient title, compact genre/country/bitrate badges, Record & Download lower row | `NowPlayingCard.tsx` | `cube-now-playing.js`, `cube-player.css`, `index.html` | desktop/mobile CDP + screenshots |
+| Equalizer integrated in the Now Playing cube, only with active station, station name inside | requested extension | `cube-eq-view.js`, `cube-eq-panel.js`, `cube-eq-panel` slot in index | CDP eqOpen/eqStation |
+| Full-screen Audio Center with station title, large visualizer, controls, equalizer | requested extension | `cube-audio-center*.js`, `cube-center-canvas.js`, `cube-audio-center.css` | CDP desktop/mobile/car + reload |
+| Color-music visualizer, 8 styles, real FFT | real analyzer + requested 5 extra presets | `cube-visualizer*.js`, `cube-visualizer-extra.js` | CDP `modeCycleOk`, contract tests |
+| Mirror visualizer dock in player bar with split scroll transition | requested extension | `cube-visualizer-dock.js`, `cube-visualizer.js`, `cube-player-ui.js` | CDP dock visible/split 49.7%/hidden |
+| Favorites page + stars, local favorites | `FavoritesPage.tsx`, `FavoritesSection.tsx` | `cube-favorites.js`, station tile, state | UI contract + persistence |
+| Recent stations strip (max 8) | `RecentStationsStrip.tsx` | `cube-recent.js` | UI contract + persistence |
+| Player bar: prev/play/next, volume, mute, Audio Center expand | `RadioPlayerBar.tsx` | `cube-player-ui.js`, `cube-player.js` | CDP playback + screenshots |
+| Record & Download WebM | `NowPlayingCard.tsx` | `cube-recorder.js`, Now Playing record row | CDP/contract |
+| Search overlay keyboard navigation | `SearchOverlay.tsx` | `cube-search-overlay.js` | contract tests |
+| AI assistant with quick chips, station cards, persisted history | `LLMChatPanel.tsx` rewritten | `cube-chat*.js`, server AI gateway adapter + local fallback | CDP chat reply |
+| AI station descriptions, Shazam recognition, Supabase auth, Capacitor, news scraping, client provider keys | old extras | removed by decision | audit docs |
+| Guide modal, settings, notifications, FPS overlay | `ProjectGuide.tsx`, `SettingsDialog.tsx` | `cube-guide.js`, `cube-dialogs.js`, `cube-notifications.js`, `cube-fps.js` | CDP/contract |
+| Responsive mobile/tablet/car layout | old mobile behaviour + requested | `cube-responsive.css`, `cube-car.css` | CDP 4 devices |
+| Event-driven reconnect on pause/end/stall/error, offline/online resume, auto-skip | old error/25 s skip behaviour improved | `cube-player.js`, `cube-player-queue.js`, transport | CDP pause/end recovery + tests |

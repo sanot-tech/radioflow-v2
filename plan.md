@@ -1,26 +1,36 @@
 # 🧊 RadioFlow v2 Delivery Plan
 
 ## Decisions (confirmed)
-- Live site `https://radio-flow.vercel.app/` is the feature/menu reference.
-- Keep all user-facing features (menu, routes, dialogs, favorites, recent,
-  notifications, guide, FPS overlay, recording, PWA) except explicit drops.
-- Drop: React/UI libraries, client-side API keys, AI station descriptions,
-  Shazam recognition, Supabase auth/entitlement, Capacitor wrappers, news scraping.
-- Keep AI chat, make it smart via server-side Kilo free models + catalogue tools.
-- Add real-time exciter + enhancer usable on RadioFlow and YouTube adapter.
-- Darker cube design; screenshots and checks on desktop/tablet/mobile.
+- Live site `https://radio-flow.vercel.app/` is the visual and feature reference.
+- Restore its layout and identity: gradient RadioFlow logo with "made by Sanot",
+  Guide/copyright/Top Stations/Trending header, seven-tool bar, centered page
+  title, artwork-backed station cards, right-side scroll buttons, endless scroll.
+- Keep all user-facing features except explicit drops: client-side provider keys,
+  AI station descriptions, Shazam recognition, Supabase auth/entitlements,
+  Capacitor wrappers, news scraping and promotional blocks.
+- AI chat stays: optional server-side OpenAI-compatible gateway via env plus a
+  deterministic local fallback router; no provider names or keys in the browser.
+- Added sound: 10-band EQ, presets, Exciter, Bass boost, Loudness maximizer,
+  unified with Now Playing; 8 visualizer styles; full-screen Audio Center.
+- Added behavior: mirror visualizer dock with split scroll transition; all Radio
+  Browser genres and countries; signed image proxy; robust event-driven playback
+  recovery with offline/online handling and failed-station auto-skip.
+- Design: darker palette, cube cards, compact corporate layout, desktop/tablet/
+  phone/car responsive rules. All repository artifacts and UI text in English,
+  plain wording without marketing or developer jargon.
 - Event-driven 0 ms: no sleep/timeout/setTimeout/setInterval/polling.
-- Persist everything in browser under `radioflow.v2.*` (MMORPG-style).
-- All repository artifacts in English; open-source later (MIT).
+- Persist everything browser-side under `radioflow.v2.*`.
+- Open-source MIT; repository public with professional, compact README.
+- Commits authored with verified GitHub noreply email for contribution activity.
 
 ## Phases — status
 - [x] 1. Line-by-line audit + feature parity (`docs/audit/`).
-- [x] 2. Rust laws/gates/pumps + unit/contract tests.
-- [x] 3. Vanilla UI cubes + dark design + persistence store.
-- [x] 4. Audio engine: 10-band EQ, exciter, enhancer, color-music visualizer.
-- [x] 5. Smart AI chat (Kilo gateway + deterministic fallback).
-- [x] 6. Native CDP screenshots/audits across devices; visual fixes; 489 checks.
-- [x] 7. 415 tests, 300+ guards, weight budget, README/devlog/aura, license.
-- [x] 8. Vercel Container deployment live at https://radioflow-v2.vercel.app;
-      remote native CDP 489/489 checks passed; stream HTTP 200 chunked audio/mpeg.
-      Optional: 330 s long-stream soak and v1.0.0 release tag after review.
+- [x] 2. Rust laws/gates/pumps + tests.
+- [x] 3. Classic layout, dark cube styling, persistence, all-genre lists, image proxy.
+- [x] 4. Audio engine, unified Now Playing + Equalizer, 8 visualizer modes, Audio Center.
+- [x] 5. Mirror dock, scroll buttons, endless scroll, stylized cards/player backdrop.
+- [x] 6. Event-driven reconnect on pause/end/stall/error, offline/online resume, auto-skip.
+- [x] 7. Optional AI gateway + local fallback; YouTube enhancer extension.
+- [x] 8. 447 Rust tests, 676 CDP checks (4 devices), 300+ guards, production VPS deploy
+      (`http://vps.invalid:8787`, isolated `radioflow-v2.service`) + Vercel container preview.
+- [x] 9. Public GitHub repository, compact professional README, refreshed screenshots, v0.3.0 tag.

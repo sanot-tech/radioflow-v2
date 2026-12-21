@@ -1,11 +1,11 @@
-/* 🧊 CUBE: tokens | 📅 2026-12-21 | 🎯 one dark palette, one rhythm, 4px grid */
+/* 🧊 CUBE: tokens | 📅 2026-12-21 | 🎯 one dark palette, brand gradient, spacing and motion */
 :root {
   --bg: #04060b;
   --bg-2: #070a12;
   --surface: #0b1019;
   --surface-2: #101725;
   --tile: #0d131f;
-  --tile-2: #121b2b;
+  --tile-2: #141b2b;
   --line: #1a2435;
   --line-strong: #2c3a54;
   --text: #eef3ff;
@@ -18,6 +18,9 @@
   --ok: #4ee6a8;
   --warn: #ffc56e;
   --bad: #ff6b7a;
+  --brand: linear-gradient(90deg, #ff5fa2 0%, #b06cff 38%, #6c8cff 66%, #55d7ff 100%);
+  --play: linear-gradient(135deg, #3b82f6, #22c55e);
+  --title-grad: linear-gradient(90deg, #8fa2ff 0%, #b58cff 48%, #7dd3fc 100%);
   --shadow: 0 16px 40px rgba(0, 0, 0, 0.48);
   --shadow-soft: 0 8px 22px rgba(0, 0, 0, 0.32);
   --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px;
@@ -27,6 +30,6 @@
   --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --dur: 160ms;
   --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
-  --header-h: 68px;
-  --player-h: 84px;
+  --header-h: 76px;
+  --player-h: 82px;
 }

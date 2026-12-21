@@ -1,37 +1,48 @@
-/* 🧊 CUBE: tiles | 📅 2026-12-21 | 🎯 independent station cubes: border, gap, shadow, hover lift */
-.rf-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
-.rf-tile {
-  position: relative; display: flex; flex-direction: column; gap: 10px;
-  background: linear-gradient(160deg, var(--tile-2), var(--tile) 62%);
-  border: 1px solid var(--line); border-radius: var(--r); padding: 12px;
-  box-shadow: var(--shadow-soft); transition: transform var(--dur) var(--ease), border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
-  min-width: 0; cursor: pointer;
-}
-.rf-tile:hover { transform: translateY(-3px); border-color: var(--line-strong); box-shadow: var(--shadow); }
-.rf-tile[data-active="true"] { border-color: rgba(124, 156, 255, 0.7); box-shadow: 0 0 0 1px rgba(124,156,255,0.25), var(--shadow); }
-.rf-tile[data-glow="true"] .rf-tile-name { color: var(--cyan); text-shadow: 0 0 14px rgba(85, 230, 255, 0.5); }
-.rf-tile-top { display: flex; gap: 10px; align-items: center; min-width: 0; }
-.rf-art {
-  width: 52px; height: 52px; border-radius: 12px; flex: 0 0 52px; overflow: hidden;
-  display: grid; place-items: center; font-weight: 800; font-size: 18px; letter-spacing: -0.04em;
-  color: #fff; border: 1px solid rgba(255,255,255,0.12); position: relative;
-}
-.rf-art img { width: 100%; height: 100%; object-fit: cover; position: absolute; inset: 0; }
-.rf-tile-meta { min-width: 0; flex: 1; }
-.rf-tile-name { font-weight: 700; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.rf-tile-sub { color: var(--muted); font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
-.rf-tile-actions { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-.rf-fav { border: 1px solid var(--line); background: rgba(5, 8, 14, 0.55); color: var(--muted); border-radius: 9px; min-width: 34px; min-height: 34px; font-size: 15px; line-height: 1; }
-.rf-fav[aria-pressed="true"] { color: var(--warn); border-color: rgba(255, 197, 110, 0.45); background: rgba(255, 197, 110, 0.08); }
-.rf-tile-play { border: 1px solid rgba(124, 156, 255, 0.35); background: rgba(124, 156, 255, 0.12); color: var(--text); border-radius: 9px; padding: 6px 12px; font-size: 12px; font-weight: 700; }
-.rf-tile-play:hover { background: rgba(124, 156, 255, 0.22); }
-.rf-badges { display: flex; flex-wrap: wrap; gap: 6px; }
-.rf-badge { border: 1px solid var(--line); background: rgba(5, 7, 12, 0.55); color: var(--muted); border-radius: 999px; padding: 3px 8px; font-size: 11px; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-button.rf-badge:hover { color: var(--text); border-color: var(--line-strong); }
-.rf-skeleton { height: 118px; border-radius: var(--r); border: 1px solid var(--line); background: linear-gradient(100deg, #0b1019 20%, #121a2a 38%, #0b1019 56%); background-size: 220% 100%; animation: rf-shimmer 1.4s linear infinite; }
+/* 🧊 CUBE: tiles | 📅 2026-12-21 | 🎯 stylized station cards with artwork background, compact badges and classic actions */
+.rf-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 320px)); gap: 16px; justify-content: center; justify-items: center; align-items: stretch; }
+.rf-tile { position: relative; width: 100%; max-width: 320px; min-height: 218px; display: flex; flex-direction: column; gap: 10px; padding: 14px; border-radius: 18px; border: 1px solid var(--line); background: linear-gradient(155deg, #141b2b, #0b1019 68%); box-shadow: var(--shadow-soft); cursor: pointer; overflow: hidden; isolation: isolate; transition: transform var(--dur) var(--ease), border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease); }
+.rf-tile-bg { position: absolute; inset: 0; z-index: 0; background-size: cover; background-position: center; opacity: 0.3; transform: scale(1.03); transition: transform 320ms var(--ease), opacity var(--dur) var(--ease); }
+.rf-tile::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(180deg, rgba(8, 12, 20, 0.5) 0%, rgba(8, 12, 20, 0.72) 48%, rgba(8, 12, 20, 0.94) 100%); }
+.rf-tile > *:not(.rf-tile-bg) { position: relative; z-index: 2; }
+.rf-tile::before { content: ""; position: absolute; top: 0; left: 0; right: 0; z-index: 3; height: 2px; background: linear-gradient(90deg, transparent, #4ee6a8, transparent); opacity: 0; transition: opacity var(--dur) var(--ease); }
+.rf-tile:hover { transform: translateY(-3px); border-color: rgba(124, 156, 255, 0.45); box-shadow: var(--shadow); }
+.rf-tile:hover .rf-tile-bg { transform: scale(1.07); opacity: 0.4; }
+.rf-tile[data-active="true"] { border-color: rgba(78, 230, 168, 0.42); box-shadow: 0 0 0 1px rgba(78, 230, 168, 0.14), var(--shadow); }
+.rf-tile[data-active="true"]::before { opacity: 1; }
+.rf-tile[data-glow="true"] .rf-tile-name { color: var(--cyan); text-shadow: 0 0 14px rgba(85, 230, 255, 0.45); }
+.rf-tile-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 30px; }
+.rf-badge { display: inline-flex; align-items: center; gap: 5px; border: 1px solid rgba(255, 255, 255, 0.1); background: rgba(5, 8, 14, 0.42); color: #d7e0f5; border-radius: 999px; padding: 4px 9px; font-size: 11px; font-weight: 600; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; backdrop-filter: blur(2px); }
+.rf-badge svg { width: 12px; height: 12px; flex: 0 0 12px; }
+.rf-tile-top .rf-badge { background: rgba(255, 255, 255, 0.1); color: #e6ecfb; border-color: transparent; font-size: 12px; }
+.rf-tile-top .rf-badge:hover { background: rgba(124, 156, 255, 0.2); color: #fff; }
+.rf-fav { display: inline-grid; place-items: center; width: 32px; height: 32px; flex: 0 0 32px; border-radius: 50%; border: 1px solid transparent; background: transparent; color: rgba(238, 243, 255, 0.55); padding: 0; transition: background var(--dur) var(--ease), color var(--dur) var(--ease); }
+.rf-fav:hover { color: var(--warn); background: rgba(255, 197, 110, 0.1); }
+.rf-fav[aria-pressed="true"] { color: var(--warn); }
+.rf-fav[aria-pressed="true"] svg path { fill: currentColor; }
+.rf-tile-body { display: flex; align-items: center; gap: 12px; flex: 1 1 auto; min-width: 0; }
+.rf-art-wrap { position: relative; flex: 0 0 72px; width: 72px; height: 72px; }
+.rf-art { width: 72px; height: 72px; flex: 0 0 72px; border-radius: 15px; position: relative; overflow: hidden; display: grid; place-items: center; font-weight: 800; font-size: 21px; color: #fff; border: 1px solid rgba(255, 255, 255, 0.14); box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35), inset 0 0 0 2px rgba(255, 255, 255, 0.05); }
+.rf-art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; background: #0b0f1a; }
+.rf-art-overlay { position: absolute; inset: 0; border-radius: 15px; background: rgba(2, 4, 8, 0.45); color: #fff; display: grid; place-items: center; opacity: 0; transition: opacity var(--dur) var(--ease); pointer-events: none; }
+.rf-tile:hover .rf-art-overlay, .rf-tile:focus-visible .rf-art-overlay { opacity: 1; }
+.rf-art-dot { position: absolute; bottom: -3px; right: -3px; width: 12px; height: 12px; border-radius: 50%; background: var(--ok); border: 2px solid #0b1019; box-shadow: 0 0 10px rgba(78, 230, 168, 0.55); }
+.rf-tile-meta { min-width: 0; flex: 1 1 auto; display: grid; gap: 3px; }
+.rf-tile-name { font-size: 15px; font-weight: 750; line-height: 1.22; letter-spacing: -0.01em; color: #f1f5ff; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.rf-tile-sub { color: var(--muted); font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rf-tile-loc { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-top: 3px; }
+.rf-tile-loc .rf-badge { padding: 3px 8px; font-size: 10px; }
+.rf-bitrate { color: rgba(214, 224, 245, 0.72); font-size: 10px; white-space: nowrap; }
+.rf-tile-actions { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: auto; }
+.rf-tile-play { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 38px; padding: 0 18px; border: 0; border-radius: 999px; background: var(--play); color: #fff; font-size: 13px; font-weight: 750; box-shadow: 0 6px 18px rgba(34, 197, 94, 0.24); }
+.rf-tile-play svg { width: 14px; height: 14px; }
+.rf-tile-play:hover { filter: brightness(1.08); }
+.rf-tile[data-active="true"] .rf-tile-play { background: rgba(78, 230, 168, 0.16); color: var(--ok); border: 1px solid rgba(78, 230, 168, 0.36); box-shadow: none; }
+.rf-skeleton { width: 100%; max-width: 320px; min-height: 218px; border-radius: 18px; border: 1px solid var(--line); background: linear-gradient(100deg, #0b1019 20%, #121a2a 38%, #0b1019 56%); background-size: 220% 100%; animation: rf-shimmer 1.4s linear infinite; justify-self: center; }
 @keyframes rf-shimmer { to { background-position: -220% 0; } }
-.rf-recent { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: thin; }
-.rf-recent-item { display: flex; align-items: center; gap: 8px; flex: 0 0 auto; border: 1px solid var(--line); background: var(--tile); border-radius: 12px; padding: 6px 10px 6px 6px; max-width: 230px; }
+.rf-recent { display: grid; gap: 8px; }
+.rf-recent-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.rf-recent-title { font-size: 13px; color: var(--muted); font-weight: 650; }
+.rf-recent-track { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: thin; }
+.rf-recent-item { display: flex; align-items: center; gap: 8px; flex: 0 0 auto; border: 1px solid var(--line); background: rgba(10, 15, 25, 0.86); border-radius: 12px; padding: 6px 10px 6px 6px; max-width: 230px; }
 .rf-recent-item .rf-art { width: 34px; height: 34px; flex-basis: 34px; border-radius: 9px; font-size: 13px; }
-.rf-recent-name { font-size: 12px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 150px; }
-.rf-empty { border: 1px dashed var(--line-strong); border-radius: var(--r); padding: 28px; text-align: center; color: var(--muted); background: rgba(8, 12, 20, 0.5); }
+.rf-recent-name { font-size: 12px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 150px; color: var(--text); }

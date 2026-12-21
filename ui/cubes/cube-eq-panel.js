@@ -1,15 +1,23 @@
-/* 🧊 CUBE: eq-panel | 📅 2026-12-21 | 🎯 equalizer + enhancer controller; state persisted on every input event */
+/* 🧊 CUBE: eq-panel | 📅 2026-12-21 | 🎯 equalizer block inside Now Playing cube; opens only with a station, saves every input */
 import { getState, dispatch, subscribe } from './cube-state.js';
-import { on } from './cube-events.js';
+import { on, emit } from './cube-events.js';
 import { presetById } from './cube-presets.js';
 import { createEqDom } from './cube-eq-view.js';
+import { cleanStationName } from './cube-format.js';
 
-let dom = null;
+let root = null; let dom = null;
 
+function openAllowed() {
+  if (getState().currentStation) return true;
+  emit('rf:toast', { message: 'Choose a station first to open the equalizer', kind: 'info' });
+  return false;
+}
 function sync(state) {
-  if (!dom) return;
-  dom.panel.hidden = !state.eq.open;
-  if (dom.panel.hidden) return;
+  if (!root || !dom) return;
+  root.hidden = !(state.eq.open && Boolean(state.currentStation));
+  if (root.hidden) return;
+  const station = state.currentStation;
+  dom.stationEl.textContent = station ? cleanStationName(station.name) : '';
   dom.presetSelect.value = state.eq.preset || 'flat';
   dom.inputs.forEach((input, i) => {
     const gain = Number(state.eq.gains[i]) || 0;
@@ -20,10 +28,8 @@ function sync(state) {
   dom.amounts.exciterAmount.value = String(state.enhancer.exciterAmount);
   dom.amounts.bassAmount.value = String(state.enhancer.bassAmount);
 }
-
 export function initEqPanel() {
-  const root = document.getElementById('rf-eq-panel');
-  if (!root) return;
+  root = document.getElementById('rf-eq-panel'); if (!root) return;
   dom = createEqDom(root, {
     onPreset(value) {
       const state = getState();
@@ -41,8 +47,7 @@ export function initEqPanel() {
     onToggle(key) { dispatch({ enhancer: { [key]: !getState().enhancer[key] } }); },
     onAmount(key, value) { dispatch({ enhancer: { [key]: value } }); },
   });
-  on('rf:eq-toggle', () => { const next = !getState().eq.open; dispatch(next ? { eq: { open: true }, chat: { open: false } } : { eq: { open: false } }); });
-  on('rf:eq-open', () => dispatch({ eq: { open: true }, chat: { open: false } }));
-  on('click', (event) => { const target = event.target.closest('[data-rf-action="eq-open"]'); if (target) { event.preventDefault(); dispatch({ eq: { open: true }, chat: { open: false } }); } });
+  on('rf:eq-toggle', () => { if (!openAllowed()) return; const next = !getState().eq.open; dispatch(next ? { eq: { open: true }, chat: { open: false } } : { eq: { open: false } }); });
+  on('rf:eq-open', () => { if (openAllowed()) dispatch({ eq: { open: true }, chat: { open: false } }); });
   subscribe(sync); sync(getState());
 }

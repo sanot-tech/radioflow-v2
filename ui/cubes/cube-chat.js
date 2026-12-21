@@ -1,4 +1,4 @@
-/* 🧊 CUBE: chat | 📅 2026-12-21 | 🎯 smart AI chat controller: persisted history/draft, Kilo API, verified actions */
+/* 🧊 CUBE: chat | 📅 2026-12-21 | 🎯 assistant chat controller: saved history and draft, verified station/sound actions */
 import { getState, dispatch, subscribe } from './cube-state.js';
 import { on, emit } from './cube-events.js';
 import { chat } from './cube-api.js';
@@ -60,7 +60,7 @@ async function send(text) {
   } catch (err) {
     if (err && err.name === 'AbortError') return;
     sending = false;
-    const msg = { role: 'assistant', content: `Chat is unavailable right now: ${err.message || 'network error'}`, source: 'local', stations: [] };
+    const msg = { role: 'assistant', content: 'The assistant is unavailable right now. Please try again.', source: 'local', stations: [] };
     dispatch({ chat: { messages: [...getState().chat.messages, msg].slice(-60) } });
   }
   paint(getState());

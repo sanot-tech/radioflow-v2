@@ -1,10 +1,10 @@
-//! 🧊 CUBE: ai-kilo
+//! 🧊 CUBE: ai-gateway
 //! 📅 DATE: 2026-12-21
-//! 🎯 PURPOSE: server-side OpenAI-compatible Kilo Gateway adapter with deterministic fallback.
+//! 🎯 PURPOSE: server-side OpenAI-compatible OpenAI-compatible AI gateway adapter with deterministic fallback.
 //! 🔲 FACES: input → ChatRequest | output → ChatResponse | errors → local fallback
 //! 🧬 KIND: Gate | REPLACE: implements Assistant; UI only sees /api/chat
 //! 🧩 NEIGHBORS: port-assistant, catalogue, intent/action laws | ⚡ PATH: event only, no client keys
-use crate::cubes::gate::cube_ai_kilo_parse::{parse_model_json, system_prompt};
+use crate::cubes::gate::cube_ai_gateway_parse::{parse_model_json, system_prompt};
 use crate::cubes::law::cube_chat_action_validate::validate_response;
 use crate::cubes::law::cube_chat_intent::{detect, fallback_reply};
 use crate::cubes::law::cube_chat_types::{ChatAction, ChatMessage, ChatRequest, ChatResponse};
@@ -14,7 +14,7 @@ use crate::ports::port_catalogue::Catalogue;
 use std::sync::Arc;
 
 #[derive(Clone)]
-pub struct KiloAssistant {
+pub struct GatewayAssistant {
     client: reqwest::Client,
     catalogue: Arc<dyn Catalogue>,
     base_url: String,
@@ -22,14 +22,14 @@ pub struct KiloAssistant {
     api_key: String,
 }
 
-impl KiloAssistant {
+impl GatewayAssistant {
     #[must_use]
     pub fn new(client: reqwest::Client, catalogue: Arc<dyn Catalogue>, base_url: String, model: String, api_key: String) -> Self {
         Self { client, catalogue, base_url: base_url.trim_end_matches('/').to_owned(), model, api_key }
     }
 }
 
-impl Assistant for KiloAssistant {
+impl Assistant for GatewayAssistant {
     fn reply<'a>(&'a self, req: &'a ChatRequest) -> AssistantFuture<'a> {
         Box::pin(async move {
             let last = req.messages.iter().rev().find(|m| m.role == "user").map(|m| m.content.clone()).unwrap_or_default();
@@ -74,7 +74,7 @@ impl Assistant for KiloAssistant {
                 return fallback;
             };
             let chosen_stations: Vec<_> = stations.iter().filter(|s| chosen_ids.is_empty() || chosen_ids.contains(&s.id)).cloned().collect();
-            let response = ChatResponse { reply, action: model_action.or(action), stations: chosen_stations, source: "kilo".into() };
+            let response = ChatResponse { reply, action: model_action.or(action), stations: chosen_stations, source: "gateway".into() };
             validate_response(&response, &ids).unwrap_or(fallback)
         })
     }

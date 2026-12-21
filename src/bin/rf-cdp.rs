@@ -1,7 +1,7 @@
-//! 🧊 CUBE: rf-cdp | 📅 2026-12-21 | 🎯 native CDP runner: device screenshots, 500+ checks, persistence verification
+//! 🧊 CUBE: rf-cdp | 📅 2026-12-21 | 🎯 native CDP runner: device screenshots, checks, audio recovery and persistence.
 //! 🔲 FACES: input → --url/--out | output → PNGs + report.json + console summary | errors → exit code 1
 //! 🧬 KIND: Pump (audit) | REPLACE: device table can grow without touching checks
-//! 🧩 NEIGHBORS: cdp-device, rf-checks.js, cdp-extra.js | ⚡ PATH: CDP events + rAF waits, zero sleep/timeouts
+//! 🧩 NEIGHBORS: cdp-device, cdp helpers, JS scripts | ⚡ PATH: CDP events + rAF waits, zero sleep/timeouts
 #[path = "../cdp/cdp-device.rs"]
 mod cdp_device;
 use std::path::PathBuf;
@@ -15,7 +15,7 @@ async fn main() {
     let args: Vec<String> = std::env::args().collect();
     let url = arg(&args, "--url", "http://127.0.0.1:8787");
     let out = PathBuf::from(arg(&args, "--out", "artifacts/screenshots"));
-    let devices = [("desktop", 1440u32, 900u32, false), ("tablet", 820, 1180, true), ("mobile", 390, 844, true)];
+    let devices = [("desktop", 1440u32, 900u32, false), ("tablet", 820, 1180, true), ("mobile", 390, 844, true), ("car", 1024, 600, true)];
     let mut report = Vec::new();
     let mut total = 0usize;
     let mut failed = 0usize;

@@ -1,51 +1,69 @@
-/* 🧊 CUBE: now-playing | 📅 2026-12-21 | 🎯 now playing card + notification event; zero timers */
+/* 🧊 CUBE: now-playing | 📅 2026-12-21 | 🎯 stylized Now Playing + Equalizer cube with artwork background and compact badges. */
 import { getState, dispatch, subscribe } from './cube-state.js';
 import { on, emit } from './cube-events.js';
-import { cleanStationName, formatBitrate, gradientFor, initialOf, shortenCountryName, safeText } from './cube-format.js';
+import { icon } from './cube-icons.js';
+import { capitalizeWords, cleanStationName, formatBitrate, gradientFor, initialOf, shortenCountryName, safeText } from './cube-format.js';
 
-let root = null;
-let lastNotifiedId = '';
-
+let root = null; let art = null; let bg = null; let titleEl = null; let badges = null; let actions = null; let recordSlot = null; let statusEl = null;
+let lastNotified = ''; let phase = 'idle'; let recording = false;
+function actionButton(iconName, label, ariaLabel, onClick) {
+  const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'rf-btn';
+  btn.append(icon(iconName, 15), Object.assign(document.createElement('span'), { textContent: label }));
+  if (ariaLabel) btn.setAttribute('aria-label', ariaLabel);
+  btn.addEventListener('click', onClick); return btn;
+}
+function paintStatus() {
+  if (!statusEl) return;
+  const labels = { idle: 'Ready', loading: 'Connecting…', playing: 'Playing', paused: 'Paused', error: 'Could not play this station' };
+  statusEl.textContent = labels[phase] || 'Ready';
+}
+function paintRecord() {
+  if (!recordSlot) return;
+  recordSlot.innerHTML = '';
+  const btn = actionButton('record', recording ? 'Recording… tap to stop' : 'Record & Download', 'Record and download current stream', () => emit('rf:record-toggle'));
+  if (recording) btn.classList.add('is-recording');
+  btn.classList.add('rf-now-record-btn');
+  recordSlot.appendChild(btn);
+}
 function paint(state) {
   if (!root) return;
   const station = state.currentStation;
-  root.classList.toggle('rf-has-station', Boolean(station));
-  root.innerHTML = '';
+  root.hidden = !station;
   if (!station) return;
   const name = cleanStationName(station.name);
-  const card = document.createElement('div'); card.className = 'rf-now-card';
-  const left = document.createElement('div'); left.className = 'rf-now-left';
-  const art = document.createElement('div'); art.className = 'rf-art'; art.style.background = gradientFor(name); art.textContent = initialOf(name); art.setAttribute('aria-hidden', 'true');
-  const meta = document.createElement('div'); meta.style.minWidth = '0';
-  const label = document.createElement('div'); label.className = 'rf-now-label'; label.textContent = 'NOW PLAYING';
-  const title = document.createElement('div'); title.className = 'rf-now-title'; title.textContent = name;
-  const sub = document.createElement('div'); sub.className = 'rf-player-sub'; sub.textContent = `${safeText(station.genre || 'Radio', 40)} · ${shortenCountryName(station.country)} · ${formatBitrate(station.bitrate)}`;
-  meta.append(label, title, sub); left.append(art, meta);
-  const right = document.createElement('div'); right.className = 'rf-now-right';
-  const fav = document.createElement('button'); fav.type = 'button'; fav.className = 'rf-btn';
+  const src = station.image || '';
+  const hasArt = src.startsWith('/img/') || /^https?:\/\//.test(src);
+  bg.style.backgroundImage = hasArt ? `url("${src.replace(/"/g, '%22')}")` : gradientFor(name);
+  root.dataset.hasArt = String(hasArt);
+  art.innerHTML = ''; art.style.background = gradientFor(name);
+  const letter = document.createElement('span'); letter.textContent = initialOf(name); letter.setAttribute('aria-hidden', 'true'); art.appendChild(letter);
+  if (hasArt) { const img = document.createElement('img'); img.alt = ''; img.decoding = 'async'; img.src = src; img.addEventListener('error', () => img.remove()); art.appendChild(img); }
+  titleEl.textContent = name;
+  badges.innerHTML = '';
+  const genre = document.createElement('button'); genre.type = 'button'; genre.className = 'rf-badge'; genre.textContent = capitalizeWords(safeText(station.genre || 'Radio', 30));
+  genre.addEventListener('click', () => emit('rf:navigate', { path: `/genre/${encodeURIComponent(station.genre || 'Radio')}` }));
+  const country = document.createElement('button'); country.type = 'button'; country.className = 'rf-badge';
+  country.append(icon('globe', 12), document.createTextNode(shortenCountryName(station.country)));
+  country.addEventListener('click', () => emit('rf:navigate', { path: `/country/${encodeURIComponent(station.country || 'Unknown')}` }));
+  const rate = document.createElement('span'); rate.className = 'rf-badge'; rate.textContent = formatBitrate(station.bitrate);
+  badges.append(genre, country, rate);
+  actions.innerHTML = '';
   const isFav = state.favorites.some((s) => s.id === station.id);
-  fav.textContent = isFav ? '★ Favorited' : '☆ Favorite'; fav.setAttribute('aria-pressed', String(isFav));
-  fav.addEventListener('click', () => {
-    const cur = getState();
-    const has = cur.favorites.some((s) => s.id === station.id);
+  const fav = actionButton('star', isFav ? 'Favorited' : 'Favorite', 'Toggle favorite', () => {
+    const cur = getState(); const has = cur.favorites.some((s) => s.id === station.id);
     dispatch({ favorites: has ? cur.favorites.filter((s) => s.id !== station.id) : [station, ...cur.favorites] });
     emit('rf:toast', { message: has ? 'Removed from favorites' : 'Added to favorites', kind: has ? 'info' : 'ok' });
   });
-  const rec = document.createElement('button'); rec.type = 'button'; rec.className = 'rf-btn'; rec.textContent = '● Record & Download';
-  rec.addEventListener('click', () => emit('rf:record-toggle'));
-  const eq = document.createElement('button'); eq.type = 'button'; eq.className = 'rf-btn'; eq.textContent = 'Equalizer';
-  eq.addEventListener('click', () => emit('rf:eq-toggle'));
-  right.append(fav, rec, eq); card.append(left, right); root.appendChild(card);
-  if (station.id !== lastNotifiedId) {
-    lastNotifiedId = station.id;
-    if (state.settings.notifications) emit('rf:toast', { message: `Now playing: ${name}`, kind: 'ok' });
-  }
+  fav.setAttribute('aria-pressed', String(isFav));
+  actions.append(fav, actionButton('sliders', 'Equalizer', 'Open equalizer for this station', () => emit('rf:eq-toggle')), actionButton('expand', 'Audio Center', 'Open full-screen Audio Center', () => emit('rf:audio-center-toggle')));
+  paintRecord(); paintStatus();
+  if (station.id !== lastNotified) { lastNotified = station.id; if (state.settings.notifications) emit('rf:toast', { message: `Now playing: ${name}`, kind: 'ok' }); }
 }
-
 export function initNowPlaying() {
-  root = document.getElementById('rf-now-playing');
-  if (!root) return;
-  on('rf:eq-open', () => dispatch({ eq: { open: true } }));
-  subscribe(paint);
-  paint(getState());
+  root = document.getElementById('rf-now-playing'); if (!root) return;
+  art = document.getElementById('rf-now-art'); bg = document.getElementById('rf-now-bg'); titleEl = document.getElementById('rf-now-title');
+  badges = document.getElementById('rf-now-badges'); actions = document.getElementById('rf-now-actions'); recordSlot = document.getElementById('rf-now-record'); statusEl = document.getElementById('rf-now-status');
+  on('rf:player', (event) => { phase = (event.detail && event.detail.phase) || 'idle'; paintStatus(); });
+  on('rf:recording', (event) => { recording = Boolean(event.detail && event.detail.active); paintRecord(); });
+  subscribe(paint); paint(getState());
 }
