@@ -21,6 +21,7 @@ const NOW: &str = include_str!("../ui/cubes/cube-now-playing.js");
 const PLAYER: &str = include_str!("../ui/cubes/cube-player.js");
 const PLAYER_UI: &str = include_str!("../ui/cubes/cube-player-ui.js");
 const PLAYER_QUEUE: &str = include_str!("../ui/cubes/cube-player-queue.js");
+const PLAYER_TRANSPORT: &str = include_str!("../ui/cubes/cube-player-transport.js");
 const EQ_VIEW: &str = include_str!("../ui/cubes/cube-eq-view.js");
 const EQ_PANEL: &str = include_str!("../ui/cubes/cube-eq-panel.js");
 const SELECT: &str = include_str!("../ui/cubes/cube-select-dialogs.js");
@@ -163,22 +164,18 @@ t!(player_ui_classic_bar, {
     }
     assert!(!PLAYER_UI.contains("rf-eq-bars"));
 });
-t!(player_reconnect_on_pause_end_stall_error, {
-    for m in [
-        "function onStreamFailure",
-        "function reconnectNow",
-        "onPause()",
-        "onEnded()",
-        "onStalled()",
-        "onError()",
-        "stream paused",
-        "stream ended",
-        "stream stalled",
-        "failures >= 2",
-        "failed.add(station.id)",
-    ] {
+t!(player_reconnect_on_pause_end_error, {
+    for m in ["function onStreamFailure", "function reconnectNow", "onPause()", "onEnded()", "onError()", "stream paused", "stream ended", "failures >= 2", "failed.add(station.id)"] {
         assert!(PLAYER.contains(m), "missing {m}");
     }
+});
+t!(player_keeps_playing_through_buffering, {
+    assert!(!PLAYER.contains("onStalled"));
+    assert!(!PLAYER.contains("onWaiting"));
+    assert!(!PLAYER.contains("stream stalled"));
+    assert!(!PLAYER.contains("stalls"));
+    assert!(!PLAYER_TRANSPORT.contains("addEventListener('waiting'"));
+    assert!(!PLAYER_TRANSPORT.contains("addEventListener('stalled'"));
 });
 t!(player_offline_online_resume, {
     assert!(PLAYER.contains("addEventListener('offline'"));

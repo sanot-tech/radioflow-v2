@@ -75,3 +75,14 @@ async fn bad_image_token_is_400() {
     let (status, _, _) = get(test_app(), "/img/not-a-valid-token").await;
     assert_eq!(status, StatusCode::BAD_REQUEST);
 }
+
+#[tokio::test]
+async fn media_responses_are_never_gzip_encoded() {
+    let req = Request::builder().method("GET").uri("/test/tone.wav").header(header::ACCEPT_ENCODING, "gzip, br").body(Body::empty()).expect("req");
+    let res = test_app().oneshot(req).await.expect("res");
+    assert_eq!(res.status(), StatusCode::OK);
+    assert!(res.headers().get(header::CONTENT_ENCODING).is_none(), "audio must stream uncompressed");
+    let req = Request::builder().method("GET").uri("/").header(header::ACCEPT_ENCODING, "gzip").body(Body::empty()).expect("req");
+    let res = test_app().oneshot(req).await.expect("res");
+    assert_eq!(res.headers().get(header::CONTENT_ENCODING).and_then(|v| v.to_str().ok()), Some("gzip"));
+}

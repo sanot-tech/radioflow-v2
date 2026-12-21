@@ -9,6 +9,8 @@ pub mod cube_health;
 pub mod cube_http;
 #[path = "cube-image-proxy.rs"]
 pub mod cube_image_proxy;
+#[path = "cube-relay-open.rs"]
+pub mod cube_relay_open;
 #[path = "cube-relay-stream.rs"]
 pub mod cube_relay_stream;
 #[path = "cube-static-manifest.rs"]

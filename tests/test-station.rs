@@ -162,3 +162,24 @@ t!(genre_mixed_case_lowercased, {
     v["tags"] = json!("Drum'n'Bass, electronic");
     assert_eq!(parse_station(&v).unwrap().genre, "drum'n'bass");
 });
+
+t!(parse_skips_hls_manifest_url, {
+    let mut v = raw();
+    v["url_resolved"] = json!("https://live.example.com/master.m3u8");
+    assert!(parse_station(&v).is_none());
+});
+t!(parse_skips_hls_flag, {
+    let mut v = raw();
+    v["hls"] = json!(1);
+    assert!(parse_station(&v).is_none());
+});
+t!(parse_skips_playlist_files, {
+    for u in ["https://example.com/listen.pls", "https://example.com/stream.m3u", "https://example.com/a.xspf"] {
+        let mut v = raw();
+        v["url_resolved"] = json!(u);
+        assert!(parse_station(&v).is_none(), "{u}");
+    }
+});
+t!(parse_keeps_mp3_stream, {
+    assert!(parse_station(&raw()).is_some());
+});

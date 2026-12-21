@@ -13,6 +13,7 @@ Generated from passport headers. Production cubes: passport ✅, aura ✅, tests
 | `query` | `src/cubes/law/cube-query.rs` | 2026-12-21 | ✅ verified |
 | `ssrf` | `src/cubes/law/cube-ssrf.rs` | 2026-12-21 | ✅ verified |
 | `station-fixture` | `src/cubes/law/cube-station-fixture.rs` | 2026-12-21 | ✅ verified |
+| `stream-url` | `src/cubes/law/cube-stream-url.rs` | 2026-12-21 | ✅ verified |
 | `station` | `src/cubes/law/cube-station.rs` | 2026-12-21 | ✅ verified |
 | `taxonomy` | `src/cubes/law/cube-taxonomy.rs` | 2026-12-21 | ✅ verified |
 | `law branch` | `src/cubes/law/mod.rs` | 2026-12-21 | ✅ verified |
@@ -29,6 +30,7 @@ Generated from passport headers. Production cubes: passport ✅, aura ✅, tests
 | `health` | `src/cubes/pump/cube-health.rs` | 2026-12-21 | ✅ verified |
 | `http` | `src/cubes/pump/cube-http.rs` | 2026-12-21 | ✅ verified |
 | `image-proxy` | `src/cubes/pump/cube-image-proxy.rs` | 2026-12-21 | ✅ verified |
+| `relay-open` | `src/cubes/pump/cube-relay-open.rs` | 2026-12-21 | ✅ verified |
 | `relay-stream` | `src/cubes/pump/cube-relay-stream.rs` | 2026-12-21 | ✅ verified |
 | `static-manifest` | `src/cubes/pump/cube-static-manifest.rs` | 2026-12-21 | ✅ verified |
 | `static-ui` | `src/cubes/pump/cube-static-ui.rs` | 2026-12-21 | ✅ verified |

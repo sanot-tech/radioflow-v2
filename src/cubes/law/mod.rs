@@ -21,5 +21,7 @@ pub mod cube_ssrf;
 pub mod cube_station;
 #[path = "cube-station-fixture.rs"]
 pub mod cube_station_fixture;
+#[path = "cube-stream-url.rs"]
+pub mod cube_stream_url;
 #[path = "cube-taxonomy.rs"]
 pub mod cube_taxonomy;

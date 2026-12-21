@@ -1,4 +1,4 @@
-/* 🧊 CUBE: player | 📅 2026-12-21 | 🎯 resilient event-driven audio: reconnect on pause/end/stall/error, offline resume, auto-skip */
+/* 🧊 CUBE: player | 📅 2026-12-21 | 🎯 resilient event-driven audio: reconnect only on real end/pause/error, never on normal buffering */
 import { getState, dispatch } from './cube-state.js';
 import { on, emit } from './cube-events.js';
 import { ensureAudioGraph } from './cube-audio-engine.js';
@@ -8,7 +8,7 @@ import { addRecent, pickNext } from './cube-player-queue.js';
 
 const audio = () => document.getElementById('rf-audio');
 let switching = false; let currentPhase = 'idle'; let cancelGesture = null;
-let wantPlaying = false; let failures = 0; let stalls = 0; let offline = false;
+let wantPlaying = false; let failures = 0; let offline = false;
 const failed = new Set();
 function setPhase(phase, error = '') { currentPhase = phase; emit('rf:player', { phase, station: getState().currentStation, error }); }
 function handleError(message) { setPhase('error', message); emit('rf:toast', { message: `Radio error: ${message}`, kind: 'error' }); }
@@ -50,7 +50,7 @@ function selectStation(station, { queue, autoplay = true, auto = false } = {}) {
   const el = audio();
   if (!el || !station || !station.stream) { emit('rf:toast', { message: 'This station has no playable stream', kind: 'error' }); return; }
   if (!auto) failed.clear();
-  wantPlaying = autoplay; failures = 0; stalls = 0;
+  wantPlaying = autoplay; failures = 0;
   const list = Array.isArray(queue) && queue.length ? queue.slice(0, 60) : getState().queue;
   dispatch({ currentStation: station, queue: list, recent: addRecent(getState().recent, station), wasPlaying: autoplay });
   switching = true; el.src = streamUrl(station.stream); el.load();
@@ -71,9 +71,7 @@ function step(direction) { const state = getState(); const list = state.queue.le
 function bindAudio() {
   const el = audio(); if (!el) return;
   bindAudioEvents(el, {
-    onPlaying() { failures = 0; stalls = 0; switching = false; wantPlaying = true; dispatch({ wasPlaying: true }); setPhase('playing'); },
-    onWaiting() { if (!switching && currentPhase === 'playing') setPhase('loading'); },
-    onStalled() { if (switching || !getState().currentStation || !wantPlaying) return; stalls += 1; setPhase('loading'); if (stalls >= 2) onStreamFailure('stream stalled'); },
+    onPlaying() { failures = 0; switching = false; wantPlaying = true; dispatch({ wasPlaying: true }); setPhase('playing'); },
     onPause() { if (switching || el.ended || currentPhase === 'error') return; if (!wantPlaying) { dispatch({ wasPlaying: false }); setPhase('paused'); return; } onStreamFailure('stream paused'); },
     onEnded() { if (switching) return; if (!wantPlaying) { dispatch({ wasPlaying: false }); setPhase('paused'); return; } onStreamFailure('stream ended'); },
     onError() { if ((switching && !el.src) || !getState().currentStation || !wantPlaying) return; onStreamFailure(errorText(el)); },
