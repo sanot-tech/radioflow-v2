@@ -29,8 +29,7 @@
 - [x] 3. Classic layout, dark cube styling, persistence, all-genre lists, image proxy.
 - [x] 4. Audio engine, unified Now Playing + Equalizer, 8 visualizer modes, Audio Center.
 - [x] 5. Mirror dock, scroll buttons, endless scroll, stylized cards/player backdrop.
-- [x] 6. Event-driven reconnect on pause/end/stall/error, offline/online resume, auto-skip.
+- [x] 6. Event-driven reconnect on pause/end/error (normal buffering never reconnects), offline/online resume, auto-skip, SSRF redirect hops, no audio compression, HLS filtering.
 - [x] 7. Optional AI gateway + local fallback; YouTube enhancer extension.
-- [x] 8. 463 Rust tests, 686 CDP checks (4 devices), 300+ guards, production VPS deploy
-      (private host, isolated `radioflow-v2.service`) + Vercel container preview.
+- [x] 8. 492 Rust tests, 626 CDP checks (4 devices), 300+ guards, Vercel production on the native Rust runtime Beta (Fluid compute, `fra1`) + private VPS fallback.
 - [x] 9. Public GitHub repository, compact professional README, refreshed screenshots, v0.3.0 tag.

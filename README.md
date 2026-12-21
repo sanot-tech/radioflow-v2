@@ -2,7 +2,7 @@
 
 A focused internet radio player: classic station grid, live search and filters, persistent favorites, a unified **Now Playing + Equalizer** block, a full-screen **Audio Center**, and complete browser-side persistence.
 
-[Live preview](https://radioflow-v2.vercel.app) · [Architecture](#architecture) · [Verification](#verification) · [Audit notes](docs/audit/NUANCES.md)
+[Live on Vercel](https://radioflow-v2.vercel.app) · [Architecture](#architecture) · [Verification](#verification) · [Audit notes](docs/audit/NUANCES.md)
 
 ---
 
@@ -11,7 +11,7 @@ A focused internet radio player: classic station grid, live search and filters, 
 RadioFlow v2 is a clean rewrite of the original React application. It serves a small vanilla-JS interface from a single Rust binary, keeps the familiar RadioFlow menu and station layout, and adds real audio processing with native Web Audio nodes.
 
 - **Stations** — all genres and countries come from the Radio Browser API, are cached in the browser, and load progressively in searchable cube lists. Station artwork is served through a signed same-origin HTTPS image proxy.
-- **Playback** — signed same-origin stream relay, immediate event-driven recovery on unexpected pause, stream end, stall or error, offline/online resume, and automatic skip to the next playable station. No timers or polling.
+- **Playback** — signed same-origin stream relay with SSRF-checked redirects and zero audio compression, immediate event-driven recovery on unexpected pause, stream end or error, offline/online resume, and automatic skip to the next playable station. Normal buffering keeps playing instead of reconnecting. No timers or polling. HLS/playlist entries are filtered out because browser audio cannot play them.
 - **Now Playing + Equalizer** — one cube containing station identity, real FFT color music, 10-band equalizer, presets, Exciter, Bass boost and Loudness maximizer. The equalizer opens only while a station is active and is saved on every change.
 - **Color music** — eight lightweight visual styles: Blocks, Bars, Wave, Mirror, Rings, Dots, Spiral, Particles; three palettes; peak markers; adaptive frame loop that pauses off-screen and while Audio Center is open.
 - **Audio Center** — full-viewport mode with the station title, large visualizer, transport controls, favorite, recording and the complete equalizer in one layout.
@@ -89,9 +89,9 @@ Server environment (see `.env.example`):
 
 ## Deployment
 
-- **Production VPS** — the release binary runs privately as the isolated `radioflow-v2.service` systemd unit (user `radioflow`, 256 MB memory cap, 50% CPU quota, 64 stream slots, port 8787) alongside the host's existing services without touching them. The host address is intentionally not published. All UI assets are embedded in the binary.
-- **Vercel Container Functions** — the repository also includes `Dockerfile.vercel`; the project uses the `container` framework setting and binds `0.0.0.0:$PORT` automatically for preview deployments.
-- **Streaming duration** — Vercel Hobby functions have a 300-second invocation limit. The client handles a clean stream end by reconnecting immediately (and skips to the next station if a station stays unavailable), so playback continues automatically. For zero-gap unlimited streaming, run the same Rust binary on a persistent host or a runtime without a per-invocation limit.
+- **Vercel production (Rust runtime Beta)** — `https://radioflow-v2.vercel.app` runs the native Rust standalone server through Vercel Functions (`@vercel/rust`, Fluid compute, region `fra1`). Vercel builds `radioflow-relay` from source and proxies every route to it; `RF_TOKEN_SECRET`, `RF_MAX_STREAMS` and `RUST_LOG` are set as encrypted project env vars. Deploy with `vercel deploy --prod`; the `Dockerfile.vercel` container definition remains as a fallback.
+- **Private VPS fallback** — the same release binary also runs privately as the isolated `radioflow-v2.service` systemd unit (user `radioflow`, 256 MB memory cap, 50% CPU quota, 64 stream slots, port 8787). The host address is intentionally not published. All UI assets are embedded in the binary.
+- **Streaming duration** — Vercel Hobby functions have a 300-second invocation limit. The client handles a clean stream end by reconnecting immediately (and skips to the next station if a station stays unavailable), so playback continues automatically with a short pause at each boundary. For zero-gap unlimited streaming, run the same Rust binary on a persistent host (or a plan with longer function duration).
 - **YouTube extension** — load `extension/youtube` unpacked in Chrome; see [`extension/youtube/README.md`](extension/youtube/README.md).
 
 ## Verification
@@ -110,14 +110,14 @@ Verified on 2026-12-21:
 
 | Check | Result |
 | --- | --- |
-| Rust test suite | **463 passed** across 18 test binaries |
-| Native CDP audit | **686 checks passed, 0 failed** on desktop 1440×900, tablet 820×1180, mobile 390×844, car 1024×600 |
+| Rust test suite | **492 passed** across 19 test binaries |
+| Native CDP audit | **626 checks passed, 0 failed** on desktop 1440×900, tablet 820×1180, mobile 390×844, car 1024×600 |
 | File and architecture guards | **300+ invariants**: passports, dates, purpose, ≤100 lines, no timers, no panics/unsafe in production sources, embedded UI presence |
 | Playback recovery | Unexpected pause recovery, stream-end reconnect, offline/online resume, failed-station auto-skip, 8-mode visualizer cycle, infinite scroll, mirror dock split at 49.7% scroll, Audio Center open and reload persistence |
-| Frontend weight | **49,409 B gzip** complete UI (old live React bundle: ~186,400 B gzip, ~3.8× heavier) |
+| Frontend weight | **49,328 B gzip** complete UI (old live React bundle: ~186,400 B gzip, ~3.8× heavier) |
 | Security checks | signed relay/image tokens, SSRF and redirect validation, audio/image content-type allowlists, size limits, server-only AI key |
 
-The live VPS deployment and the Vercel container preview were verified with the same CDP runner (686/686 checks, 0 failed); results are stored in `artifacts/vps-screenshots/` and `artifacts/vercel-screenshots/`.
+The Vercel production deployment (native Rust runtime) was verified with the same CDP runner (626/626 checks, 0 failed); results are stored in `artifacts/vercel-screenshots/`. The same binary is deployed to the private VPS fallback.
 
 ## Audit and design notes
 

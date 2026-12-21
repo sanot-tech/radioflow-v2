@@ -31,7 +31,7 @@ Reviewed for connection behavior before rewriting playback recovery:
 | Situation | Old behavior | v2 resolution |
 |---|---|---|
 | `error` | Marks station failed, waits 900 ms timeout, moves to next unfailed station | Immediate reconnect on same station, then auto-skip after two failures |
-| Loading stall | 25 s `setTimeout` pauses stream, marks failed, waits 900 ms, skips | `stalled` count triggers reconnect without timers; `waiting` shows Connecting |
+| Loading stall | 25 s `setTimeout` pauses stream, marks failed, waits 900 ms, skips | normal buffering keeps the Playing phase (no premature reconnect); real error/end/pause reconnect without timers |
 | `ended` | Clears loading, sets not playing; no reconnect | Immediate event-driven reconnect (also verified with 2 s test tone) |
 | Unexpected `pause` | Sets not playing; no reconnect | Treated as stream failure and reconnected; user pause stays paused |
 | Proxy/play rejection | Retries original URL if proxy failed, otherwise marks failed and skips | Signed relay errors follow reconnect → auto-skip path |

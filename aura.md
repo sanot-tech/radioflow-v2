@@ -1,13 +1,13 @@
 # 🛡️ Aura Matrix — 2026-12-21 · v0.3.0
 
-Evidence: `cargo test --offline --all-targets` (463 tests, 18 binaries), `rf-cdp` local report
-(`artifacts/screenshots/report.json`, 686 checks / 0 failed, 4 devices), file guards and remote CDP audit.
+Evidence: `cargo test --offline --all-targets` (492 tests, 19 binaries), `rf-cdp` local report
+(`artifacts/screenshots/report.json`, 626 checks / 0 failed, 4 devices), file guards and remote CDP audit.
 
 ## Summary
 
 | Area | Evidence | Runs | Date | Status |
 |---|---|---|---|---|
-| Rust laws | station/query/SSRF/token/presets/intent/chat-validation/audio-format/taxonomy: property-style matrices | 3+ | 2026-12-21 | ✅ |
+| Rust laws | station/stream-url/query/SSRF/token/presets/intent/chat-validation/audio-format/taxonomy: property-style matrices | 3+ | 2026-12-21 | ✅ |
 | Rust gates | radio-browser adapter + fetch/parse, taxonomy parse, HMAC token, station view, AI gateway adapter + parser | 3+ | 2026-12-21 | ✅ |
 | Rust pumps | http router, health, stations/chat/taxonomy APIs, stream relay, image proxy, static manifest/UI, tone | 3+ | 2026-12-21 | ✅ |
 | Root composition | AppState wiring, health counters, API and CDP integration | 3+ | 2026-12-21 | ✅ |
@@ -18,24 +18,25 @@ Evidence: `cargo test --offline --all-targets` (463 tests, 18 binaries), `rf-cdp
 | Visualizer | 8 styles (Blocks/Bars/Wave/Mirror/Rings/Dots/Spiral/Particles), 3 palettes, peaks, adaptive rAF | CDP mode cycle (8 modes) + contract tests | 3+ | 2026-12-21 | ✅ |
 | Mirror dock | top visualizer off-screen docks in player bar; split at half scroll (measured 49.7% hidden), hidden at top | CDP scroll checks | 3+ | 2026-12-21 | ✅ |
 | Audio Center | full-viewport station title, visualizer, transport, favorite, record, integrated equalizer; Escape/close; persisted | CDP desktop/mobile/car + reload | 3+ | 2026-12-21 | ✅ |
-| Playback resilience | unexpected pause, stream end, stall, error reconnect; offline pause + online resume; 2 attempts then auto-skip failed stations | CDP pause/end recovery + contract tests | 3+ | 2026-12-21 | ✅ |
+| Playback resilience | unexpected pause, stream end and error reconnect; offline pause + online resume; 2 attempts then auto-skip failed stations; normal buffering keeps playing | CDP pause/end recovery + contract tests | 3+ | 2026-12-21 | ✅ |
 | Genres & countries | two separate side-by-side panels (Genres and Countries) in one modal, each with its own search, count, list from all Radio Browser tags (12,000+) and countries cached in browser; lowercase tag normalization; empty result instead of false fallback | tablet CDP dialog + API tests | 3+ | 2026-12-21 | ✅ |
 | Images | signed same-origin HTTPS `/img/{token}` proxy, SSRF/redirect guard, 2 MB cap, cache header; station card, bottom player and Now Playing artwork | CDP images loaded (11 on desktop) | 3+ | 2026-12-21 | ✅ |
 | Persistence | station, queue, recent, favorites, chat/draft, EQ, enhancer, visualizer, taxonomy, recordings, settings, Audio Center, route, scroll | CDP reload checks | 3+ | 2026-12-21 | ✅ |
 | YouTube adapter (`extension/youtube/`) | MV3 manifest, native enhancer graph, local toggle persistence, SPA events, no timers; 17 contract tests | 3+ | 2026-12-21 | ✅ |
 | Guards | 300+ file invariants: passports/dates/purpose, ≤100 lines, no timers, no panics/unsafe, embedded UI exists | 3+ | 2026-12-21 | ✅ |
-| Deployment | Production VPS (private host; `radioflow-v2.service`, isolated user/limits) — remote CDP 686/686 passed; Vercel container preview via `Dockerfile.vercel` | remote | 2026-12-21 | ✅ |
+| Stream delivery | relay follows up to 5 SSRF-checked redirects; gzip excluded from audio/image/tone so live frames are never buffered; HLS/playlist entries filtered out of stations | unit tests + live stream probes + CDP | 3+ | 2026-12-21 | ✅ |
+| Deployment | Vercel production on native Rust runtime Beta (`@vercel/rust`, Fluid compute, `fra1`, encrypted env) — remote CDP 626/626 passed; same binary on private VPS fallback (`radioflow-v2.service`) | remote | 2026-12-21 | ✅ |
 
 ## Totals (measured)
 
-- Rust tests: **463 passed** across 18 test binaries.
-- Native CDP checks: **686 / 686 passed, 0 failed**:
-  - desktop 1440×900: 182 checks
-  - tablet 820×1180: 171 checks
-  - mobile 390×844: 167 checks
-  - car 1024×600: 166 checks
+- Rust tests: **492 passed** across 19 test binaries.
+- Native CDP checks: **626 / 626 passed, 0 failed**:
+  - desktop 1440×900: 167 checks
+  - tablet 820×1180: 156 checks
+  - mobile 390×844: 152 checks
+  - car 1024×600: 151 checks
 - File guards: **300+** invariants, 0 failures.
 - Production timer calls: **0**; production panics/unsafe markers: **0**.
-- Complete UI weight: **49,409 B gzip** (~48.3 KiB); old live React UI ~186,400 B gzip (~3.8× heavier).
+- Complete UI weight: **49,328 B gzip** (~48.2 KiB); old live React UI ~186,400 B gzip (~3.8× heavier).
 - Recovery evidence: `pauseRecovered=true`, `toneReconnected=true`, `infiniteScrollLoaded=true`, `miniDockVisible=true`, `mirrorSplitOk=true` (49.7% hidden), `modeCycleOk=true`, Audio Center opens/persists, 8 visualizer modes.
 - Images: station artwork loaded via `/img/` proxy on every device.

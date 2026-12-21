@@ -2,6 +2,16 @@
 
 ## [Unreleased]
 ### Changed
+- Stream relay no longer gzip-compresses live audio, images or the test tone —
+  gzip framing buffered radio frames and caused audible microgaps.
+- Relay follows up to 5 redirects, re-validating every hop for SSRF, so stations
+  behind HTTP→HTTPS or CDN redirects (for example SWR3) now play.
+- HLS and playlist entries (`.m3u8`, `.m3u`, `.pls`, `.xspf`, …) are filtered from
+  station results because browser audio elements cannot play them.
+- Player keeps playing through normal buffering; only unexpected pause, stream end
+  or error triggers a reconnect.
+- Vercel production now runs on the native Rust runtime Beta (`@vercel/rust`,
+  standalone server on Fluid compute, region `fra1`, encrypted env vars).
 - Now Playing equalizer is now a huge full-bleed 10-column fader bank across the
   card background width, with compact controls underneath.
 - Genres and Countries open in one modal as two separate side-by-side panels with

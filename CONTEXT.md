@@ -10,7 +10,7 @@ optional server-side AI chat, and a lightweight YouTube enhancer extension.
 
 | Path | Purpose |
 |---|---|
-| `src/main.rs` | Process entry (env + composition, `0.0.0.0:$PORT` container support) |
+| `src/main.rs` | Process entry (env + composition, `0.0.0.0:$PORT` for Vercel Rust standalone server / containers) |
 | `src/lib.rs` | Library surface: `build_router`, `AppState` |
 | `src/cubes/law/` | Pure rules: station, query, SSRF, taxonomy, presets, chat intent/words/types/validation, audio format |
 | `src/cubes/gate/` | Boundaries: Radio Browser adapter + fetch/parse, taxonomy parse, HMAC token, station view, AI gateway adapter + parse |
@@ -24,10 +24,10 @@ optional server-side AI chat, and a lightweight YouTube enhancer extension.
 | `ui/cubes/` | UI cubes: player, queue, now-playing, station-tile, equalizer view/panel, Audio Center view/eq/canvas, visualizer + 5 extra modes + dock, select list/dialogs, chat, guide, dialogs, etc. |
 | `ui/main.js` | Composition root |
 | `extension/youtube/` | MV3 YouTube enhancer adapter (`audio.js`, `content.js`, `manifest.json`) |
-| `tests/` | 463 Rust tests: laws, API/static, guards, UI contract, taxonomy, CDP report, extension, tone |
-| `artifacts/screenshots/` | Device screenshots + `report.json` (686 checks, 4 devices) |
+| `tests/` | 492 Rust tests: laws, API/static, guards, UI contract, taxonomy, CDP report, extension, tone, stream URL |
+| `artifacts/screenshots/` | Device screenshots + `report.json` (626 checks, 4 devices) |
 | `artifacts/vps-screenshots/` | Remote CDP audit of production VPS deployment |
-| `artifacts/vercel-screenshots/` | Remote CDP audit of Vercel container preview |
+| `artifacts/vercel-screenshots/` | Remote CDP audit of Vercel production (native Rust runtime Beta) |
 | `docs/audit/` | Old-project audit, nuance registry, feature parity |
 | `registry.md` / `aura.md` / `devlog.md` / `plan.md` | Cube registry, test evidence, living guide, delivery plan |
 

@@ -87,11 +87,13 @@ nuances (see `docs/audit/NUANCES.md`).
   reach the browser.
 - **YouTube extension** — `extension/youtube/` MV3 adapter using native Web Audio
   nodes, local toggle persistence and YouTube SPA events; no network, no tracking.
-- **Deployment** — production runs on a private VPS (host address intentionally unpublished) as
-  `radioflow-v2.service` with user `radioflow`, `/opt/radioflow/radioflow-relay`,
-  `/etc/radioflow/radioflow.env` (secret token generated on server), port 8787,
-  64 stream slots, 256 MB memory cap and 50% CPU quota. Existing server services
-  on 8000/8100/8443 were left untouched. Vercel preview uses `Dockerfile.vercel`.
+- **Deployment** — public production is `https://radioflow-v2.vercel.app` on the
+  native Vercel Rust runtime Beta: Vercel builds the standalone `radioflow-relay`
+  binary from source with `@vercel/rust` (Fluid compute, region `fra1`) and proxies
+  every path to it; `RF_TOKEN_SECRET`, `RF_MAX_STREAMS=64` and `RUST_LOG=info` live
+  in encrypted Vercel project env. The same release binary also runs on a private VPS
+  (host unpublished) as `radioflow-v2.service` with `radioflow` user, 64 stream
+  slots, 256 MB memory cap and 50% CPU quota. `Dockerfile.vercel` remains a fallback.
 
 ## 4. Connection handling: old project vs v2
 
@@ -100,8 +102,8 @@ v2 source: `ui/cubes/cube-player.js`, `cube-player-queue.js`, `cube-player-trans
 
 | Situation | Old React player | RadioFlow v2 |
 |---|---|---|
-| Normal play | `play`/`playing` set flags | `playing` resets failures/stalls, persists `wasPlaying`, phase Playing |
-| Loading | `loadstart`/`waiting`/`stalled`/`suspend` set loading; 25-second timer pauses and marks station failed, then skips after 900 ms | `waiting` shows Connecting, `stalled` counts; second stall without recovery reconnects immediately; no timers |
+| Normal play | `play`/`playing` set flags | `playing` resets failures, persists `wasPlaying`, phase Playing |
+| Loading | `loadstart`/`waiting`/`stalled`/`suspend` set loading; 25-second timer pauses and marks station failed, then skips after 900 ms | normal `waiting`/`stalled` buffering keeps the Playing phase; only unexpected pause, `ended` or `error` triggers reconnect; no timers |
 | Stream error | `error` marks station failed, waits 900 ms, then plays next unfailed station | Immediate reconnect on same station; after 2 failed reconnects adds station to session failed set and auto-skips to next unfailed station |
 | Stream ends cleanly (`ended`) | Clears loading, sets not playing — **no reconnect** | Reconnects immediately (test tone end verified in CDP); after failures auto-skips |
 | Unexpected `pause` (browser/network, user did not press pause) | Sets not playing — **no reconnect** | Treated as stream failure and reconnected immediately (verified by CDP `pauseRecovered`) |
@@ -139,11 +141,11 @@ RF_HOST=127.0.0.1 RF_PORT=8787 cargo run --release --bin radioflow-relay
 ```bash
 cargo fmt --all -- --check
 cargo clippy --offline --all-targets --all-features -- -D warnings
-cargo test --offline --all-targets        # 463 tests
+cargo test --offline --all-targets        # 492 tests
 cargo build --offline --features cdp --bin rf-cdp
 ./target/debug/rf-cdp --url http://127.0.0.1:8787 --out artifacts/screenshots
 ```
-Expected: 463 Rust tests pass; CDP prints `TOTAL checks=686 failed=0` for desktop,
+Expected: 492 Rust tests pass; CDP prints `TOTAL checks=626 failed=0` for desktop,
 tablet, mobile and car (local relay); screenshots and `report.json` update; guards verify
 passports, ≤100 lines, no timers and embedded files. See `aura.md`.
 
@@ -167,12 +169,13 @@ passports, ≤100 lines, no timers and embedded files. See `aura.md`.
 - Do not lowercase only in the UI: tag matching is normalized in the query law.
 - Do not add fake visualizer fallback or per-frame allocations.
 - Do not add JS timers; playback recovery is event-driven. A user Pause must stay
-  paused, while unexpected Pause/ended/error/stall reconnect.
+  paused, while unexpected Pause/ended/error reconnect; normal buffering never reconnects.
 - Do not grow files past 100 lines; guards fail. Do not move the equalizer out of
   the Now Playing cube or let it open without a station.
-- Vercel Hobby container functions have a 300 s invocation limit; stream end is
-  handled by automatic reconnect. For zero-gap unlimited streaming, run the relay
-  on a persistent host.
+- Vercel Hobby functions (native Rust runtime included) have a 300 s invocation
+  limit; stream end is handled by automatic reconnect. For zero-gap unlimited
+  streaming, run the relay on a persistent host. Keep live audio out of gzip and
+  re-validate every redirect hop for SSRF.
 - `rf-cdp` uses fresh browser profiles per device; check `report.json` for actual
   measurements rather than relying on screenshots alone.
 
@@ -185,5 +188,10 @@ passports, ≤100 lines, no timers and embedded files. See `aura.md`.
   mirror dock split transition, endless scroll, right-side scroll buttons,
   artwork-backed stylized cards and player backdrop, Record & Download row, all
   Radio Browser genres/countries, signed image proxy, genre normalization/empty
-  results fix, event-driven reconnect on pause/end/stall/error + offline/online
-  resume + auto-skip, car/phone/tablet layouts, 686 CDP checks.
+  results fix, event-driven reconnect on pause/end/error + offline/online
+  resume + auto-skip, car/phone/tablet layouts, 626 CDP checks.
+- **Streaming reliability fix** — the global gzip middleware was compressing
+  `audio/mpeg` streams, which buffered frames and produced microgaps; audio/image/
+  tone routes now bypass compression. Relay follows up to 5 SSRF-checked redirects.
+  HLS/playlist catalogue entries are filtered out. Vercel production was moved to
+  the native Rust runtime Beta (standalone server, Fluid compute, `fra1`).
