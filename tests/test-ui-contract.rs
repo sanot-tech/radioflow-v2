@@ -45,6 +45,7 @@ const GRAPH: &str = include_str!("../ui/cubes/cube-audio-graph.js");
 const AUDIO_CSS: &str = include_str!("../ui/styles/cube-audio.css");
 const RESPONSIVE_CSS: &str = include_str!("../ui/styles/cube-responsive.css");
 const DIALOGS_CSS: &str = include_str!("../ui/styles/cube-dialogs.css");
+const CONTROLS_CSS: &str = include_str!("../ui/styles/cube-controls.css");
 t!(index_has_classic_shell, {
     for m in [
         "<html lang=\"en\">",
@@ -344,6 +345,10 @@ t!(now_playing_huge_background_equalizer, {
     assert!(PLAYER_CSS.contains(".rf-visualizer { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%"));
     assert!(PLAYER_CSS.contains("min-height: clamp(290px, 40dvh, 390px)"));
     assert!(PLAYER_CSS.contains(".rf-now-content { position: relative; z-index: 3"));
+    assert!(PLAYER_CSS.contains("--card-pad: clamp(14px, 2vw, 20px)"));
+    assert!(PLAYER_CSS.contains("data-eq-open=\"true\""));
+    assert!(AUDIO_CSS.contains("height: clamp(168px, 27dvh, 248px)"));
+    assert!(AUDIO_CSS.contains("margin-inline: calc(-1 * var(--card-pad, 16px))"));
 });
 t!(player_ui_shows_station_artwork, {
     assert!(PLAYER_UI.contains("els.art.innerHTML = ''"));
@@ -351,15 +356,29 @@ t!(player_ui_shows_station_artwork, {
     assert!(PLAYER_UI.contains("els.art.appendChild(img)"));
 });
 t!(equalizer_auto_scaling_rules, {
-    assert!(AUDIO_CSS.contains("grid-template-columns: minmax(0, 1fr) minmax(190px, 320px)"));
-    assert!(AUDIO_CSS.contains("clamp(54px, 11dvh, 100px)"));
-    assert!(CENTER_CSS.contains("clamp(34px, 8dvh, 78px)"));
-    assert!(RESPONSIVE_CSS.contains(".rf-now-eq-panel { grid-template-columns: 1fr"));
+    assert!(AUDIO_CSS.contains("grid-template-columns: repeat(10, minmax(0, 1fr))"));
+    assert!(AUDIO_CSS.contains(".rf-eq-controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr))"));
+    assert!(CENTER_CSS.contains("clamp(68px, 11dvh, 108px)"));
+    assert!(RESPONSIVE_CSS.contains(".rf-now-eq-panel .rf-eq-bands { height: clamp(142px, 24dvh, 188px)"));
+    assert!(CAR_CSS.contains(".rf-now-eq-panel .rf-eq-bands { height: clamp(104px, 20dvh, 148px)"));
 });
-t!(mixed_genres_countries_labels, {
-    assert!(SELECT_LIST.contains("item.kind === 'country' ? 'Country'"));
+t!(separate_genres_countries_panels, {
+    assert!(SELECT.contains("rf-select-panels"));
+    assert!(SELECT.contains("panelDom('genre', 'Genres'"));
+    assert!(SELECT.contains("panelDom('country', 'Countries'"));
+    assert!(SELECT.contains("missing[p.kind]"));
+    assert!(SELECT.contains("initial.input.focus()"));
     assert!(SELECT_LIST.contains("btn.dataset.kind = item.kind"));
+    assert!(DIALOGS_CSS.contains(".rf-select-panels"));
+    assert!(DIALOGS_CSS.contains(".rf-select-panel[data-panel=\"genre\"]"));
+    assert!(DIALOGS_CSS.contains(".rf-select-panel[data-panel=\"country\"]"));
     assert!(DIALOGS_CSS.contains(".rf-modal-item span"));
+});
+t!(quick_toolbar_gap_above_player, {
+    assert!(CONTROLS_CSS.contains("margin: 10px auto clamp(12px, 1.8dvh, 18px)"));
+    assert!(RESPONSIVE_CSS.contains("margin-bottom: 10px"));
+    assert!(CAR_CSS.contains("margin-bottom: 8px"));
+    assert!(BASE.contains("scroll-margin-top: calc(var(--header-h) + 96px)"));
 });
 t!(first_load_gzip_budget, {
     use std::io::Write;

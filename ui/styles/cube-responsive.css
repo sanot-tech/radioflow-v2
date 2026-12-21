@@ -16,14 +16,14 @@
   .rf-logo-made strong { font-size: 14px; }
   .rf-logo-made small { font-size: 7px; }
   .rf-main { padding: 0 10px 22px; gap: 10px; }
-  .rf-fixed { top: var(--header-h); width: calc(100% - 16px); gap: 4px; padding: 6px; margin-top: 8px; border-radius: 14px; }
+  .rf-fixed { top: var(--header-h); width: calc(100% - 16px); gap: 4px; padding: 6px; margin-top: 8px; margin-bottom: 10px; border-radius: 14px; }
   .rf-tool { min-height: 50px; font-size: 9px; gap: 2px; padding: 4px 2px; border-radius: 10px; }
   .rf-tool svg { width: 18px; height: 18px; }
   .rf-page-head { padding: 4px 0 0; }
   .rf-section-title { font-size: 29px; }
   .rf-grid { grid-template-columns: minmax(0, 360px); gap: 12px; }
   .rf-tile { max-width: 360px; min-height: 196px; padding: 12px; }
-  .rf-now-card { padding: 12px; border-radius: 16px; min-height: 260px; }
+  .rf-now-card { --card-pad: 12px; padding: 12px; border-radius: 16px; min-height: 260px; }
   .rf-now-left { flex-basis: 100%; gap: 10px; }
   .rf-now-art-wrap { flex-basis: 48px; width: 48px; height: 48px; }
   .rf-now-left .rf-art { width: 48px; height: 48px; flex-basis: 48px; border-radius: 12px; font-size: 16px; }
@@ -44,13 +44,17 @@
   .rf-pbtn svg { width: 17px; height: 17px; }
   .rf-eq-bars { height: 15px; }
   .rf-volume-row .rf-range { width: 96px; }
-  .rf-now-eq-panel { grid-template-columns: 1fr; column-gap: 0; }
-  .rf-now-eq-panel > .rf-eq-bands { grid-column: 1; grid-row: auto; }
-  .rf-now-eq-panel > :not(.rf-drawer-head):not(.rf-eq-bands) { grid-column: 1; }
-  .rf-eq-bands { gap: 2px; }
-  .rf-eq-band input { height: clamp(54px, 9dvh, 84px); }
-  .rf-eq-band label, .rf-eq-band output { font-size: 8px; }
-  .rf-eq-row { padding: 4px 0; font-size: 11px; }
+  .rf-now-eq-panel { gap: 6px; }
+  .rf-now-eq-panel .rf-eq-bands { height: clamp(142px, 24dvh, 188px); padding-inline: 4px; gap: 2px; margin-inline: calc(-1 * var(--card-pad, 12px)); }
+  .rf-now-eq-panel .rf-eq-band::before, .rf-now-eq-panel .rf-eq-band::after { width: 8px; }
+  .rf-now-eq-panel .rf-eq-band label, .rf-now-eq-panel .rf-eq-band output { font-size: 8px; min-width: 0; padding-inline: 3px; }
+  .rf-eq-controls { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 10px; }
+  .rf-eq-row { padding: 4px 0; font-size: 11px; gap: 4px; }
+  .rf-eq-row .rf-range { width: 64px; min-width: 48px; }
+  .rf-select-card { padding: 12px; max-height: 92dvh; }
+  .rf-select-panels { grid-template-columns: 1fr; gap: 8px; }
+  .rf-select-panel { padding: 10px; gap: 6px; }
+  .rf-select-panel .rf-modal-list { max-height: 30dvh; }
   .rf-modal { padding: 8px; }
   .rf-modal-card { padding: 13px; border-radius: 16px; max-height: 92dvh; }
   .rf-modal-list { grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: 6px; max-height: 58dvh; }
@@ -58,7 +62,7 @@
   .rf-overlay { padding: 8vh 8px 10px; }
   .rf-chat-panel { right: 8px; left: 8px; width: auto; bottom: calc(var(--player-h) + 8px); height: min(72dvh, 560px); }
   .rf-robot { right: 12px; bottom: calc(var(--player-h) + 12px); }
-  .rf-toast-root { top: calc(var(--header-h) + 64px); right: 8px; width: calc(100vw - 16px); }
+  .rf-toast-root { right: 8px; bottom: calc(var(--player-h) + 8px); width: calc(100vw - 16px); }
   .rf-scroll-buttons { right: 6px; gap: 6px; }
   .rf-scroll-btn { width: 32px; height: 46px; border-radius: 11px; }
   .rf-audio-center { padding: 10px; gap: 8px; }
@@ -67,7 +71,7 @@
   .rf-ac-close { min-height: 38px; padding: 6px 10px; font-size: 12px; }
   .rf-ac-stage { min-height: 160px; border-radius: 16px; }
   .rf-ac-eq { grid-template-columns: 1fr; gap: 8px; padding: 8px; }
-  .rf-ac-eq .rf-eq-band input { height: clamp(34px, 6.5dvh, 56px); }
+  .rf-ac-eq .rf-eq-band input { height: clamp(46px, 8dvh, 76px); }
   .rf-ac-eq-toggles { max-width: none; justify-content: center; }
   .rf-ac-controls .rf-pbtn { min-width: 42px; min-height: 42px; }
   .rf-ac-controls .rf-pbtn-main { min-width: 50px; min-height: 50px; }

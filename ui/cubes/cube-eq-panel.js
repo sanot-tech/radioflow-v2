@@ -15,6 +15,7 @@ function openAllowed() {
 function sync(state) {
   if (!root || !dom) return;
   root.hidden = !(state.eq.open && Boolean(state.currentStation));
+  const host = root.closest('#rf-now-playing'); if (host) host.dataset.eqOpen = String(!root.hidden);
   if (root.hidden) return;
   const station = state.currentStation;
   dom.stationEl.textContent = station ? cleanStationName(station.name) : '';
@@ -23,6 +24,7 @@ function sync(state) {
     const gain = Number(state.eq.gains[i]) || 0;
     if (document.activeElement !== input) input.value = String(gain);
     dom.outputs[i].textContent = gain > 0 ? `+${gain}` : `${gain}`;
+    const band = input.closest('.rf-eq-band'); if (band) band.style.setProperty('--eq-fill', String((gain + 12) / 24));
   });
   for (const [key, btn] of Object.entries(dom.toggles)) btn.setAttribute('aria-checked', String(Boolean(state.enhancer[key])));
   dom.amounts.exciterAmount.value = String(state.enhancer.exciterAmount);

@@ -4,7 +4,7 @@
   .rf-header { padding: 6px 18px; min-height: var(--header-h); }
   .rf-logo-text { font-size: 24px; }
   .rf-logo-made strong { font-size: 14px; }
-  .rf-fixed { top: var(--header-h); margin-top: 6px; padding: 5px 6px; gap: 5px; width: min(700px, calc(100% - 24px)); }
+  .rf-fixed { top: var(--header-h); margin-top: 6px; margin-bottom: 8px; padding: 5px 6px; gap: 5px; width: min(700px, calc(100% - 24px)); }
   .rf-tool { min-height: 44px; font-size: 10px; gap: 1px; }
   .rf-tool svg { width: 16px; height: 16px; }
   .rf-main { padding: 0 16px 18px; gap: 8px; }
@@ -13,7 +13,15 @@
   .rf-section-title::after { margin-top: 6px; height: 3px; }
   .rf-grid { gap: 10px; grid-template-columns: repeat(3, minmax(0, 300px)); }
   .rf-tile { min-height: 188px; max-width: 300px; padding: 11px; gap: 8px; }
-  .rf-now-card { padding: 10px 12px; min-height: 220px; }
+  .rf-now-card { --card-pad: 12px; padding: 10px 12px; min-height: 220px; }
+  .rf-now-playing[data-eq-open="true"] .rf-now-card { min-height: 0; }
+  .rf-now-eq-panel .rf-eq-bands { height: clamp(104px, 20dvh, 148px); }
+  .rf-now-eq-panel .rf-eq-band::before { top: 20px; bottom: 18px; }
+  .rf-now-eq-panel .rf-eq-band::after { bottom: 18px; height: calc((100% - 38px) * var(--eq-fill, 0.5)); }
+  .rf-now-eq-panel .rf-eq-band input { top: 20px; bottom: 16px; }
+  .rf-eq-controls { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 12px; }
+  .rf-eq-row { padding: 2px 0; font-size: 10px; }
+  .rf-eq-row .rf-range { width: 62px; }
   .rf-now-content { gap: 6px; }
   .rf-now-main { display: flex; }
   .rf-now-art-wrap { flex-basis: 42px; width: 42px; height: 42px; }
@@ -26,8 +34,7 @@
   .rf-pbtn { min-width: 36px; min-height: 36px; }
   .rf-pbtn-main { min-width: 42px; min-height: 42px; }
   .rf-volume-row .rf-range { width: 90px; }
-  .rf-now-eq-panel > .rf-eq-row { padding: 3px 0; font-size: 11px; }
-  .rf-eq-band input, .rf-now-eq-panel > .rf-eq-bands .rf-eq-band input { height: 54px; }
+  .rf-eq-band input { height: 54px; }
   .rf-audio-center { padding: 10px 16px; gap: 8px; }
   .rf-ac-kicker { display: none; }
   .rf-ac-title { font-size: 32px; }
@@ -35,8 +42,8 @@
   .rf-ac-controls .rf-pbtn { min-width: 38px; min-height: 38px; }
   .rf-ac-controls .rf-pbtn-main { min-width: 46px; min-height: 46px; }
   .rf-ac-eq { padding: 6px 10px; border-radius: 14px; }
-  .rf-ac-eq .rf-eq-band input { height: clamp(30px, 7dvh, 44px); }
-  .rf-ac-eq .rf-eq-band label { font-size: 9px; }
+  .rf-ac-eq .rf-eq-band input { height: clamp(38px, 8dvh, 58px); }
+  .rf-ac-eq .rf-eq-band label, .rf-ac-eq .rf-eq-band output { font-size: 9px; }
   .rf-ac-toggle { min-height: 30px; padding: 3px 8px; font-size: 10px; }
   .rf-chat-panel { top: 8px; bottom: calc(var(--player-h) + 8px); height: auto; max-height: none; }
 }

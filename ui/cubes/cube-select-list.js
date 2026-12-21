@@ -1,4 +1,4 @@
-/* 🧊 CUBE: select-list | 📅 2026-12-21 | 🎯 endless filtered cube list for mixed genres/countries; observer-driven chunks */
+/* 🧊 CUBE: select-list | 📅 2026-12-21 | 🎯 endless filtered cube list for separate genre/country panels; observer-driven chunks */
 import { capitalizeWords, safeText } from './cube-format.js';
 const CHUNK = 120;
 function displayName(name) { return capitalizeWords(safeText(name, 60)); }

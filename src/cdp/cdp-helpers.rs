@@ -29,10 +29,18 @@ fn bool_of(value: &serde_json::Value, key: &str) -> bool {
 pub fn add_device_checks(result: &mut serde_json::Value, name: &str, extra: &serde_json::Value) {
     if name == "tablet" {
         add_check(result, "tablet genres dialog opens", extra.get("genreDialogOpen").and_then(serde_json::Value::as_bool) == Some(true), "");
-        add_check(result, "tablet all genres loaded", extra.get("genreItems").and_then(serde_json::Value::as_u64).unwrap_or(0) > 0, text(extra, "genreFirst"));
+        add_check(result, "tablet genres loaded", extra.get("genreItems").and_then(serde_json::Value::as_u64).unwrap_or(0) > 0, text(extra, "genreFirst"));
+        add_check(result, "tablet countries loaded", extra.get("countryItems").and_then(serde_json::Value::as_u64).unwrap_or(0) > 0, "");
         add_check(result, "tablet genre name visible", !text(extra, "genreFirst").is_empty(), text(extra, "genreFirst"));
-        add_check(result, "tablet mixed genres and countries", bool_of(extra, "mixedKinds"), "");
+        add_check(
+            result,
+            "tablet genres and countries are separate panels",
+            bool_of(extra, "separatePanels") && bool_of(extra, "genrePanelOnlyGenres") && bool_of(extra, "countryPanelOnlyCountries"),
+            text(extra, "panelHeadings"),
+        );
+        add_check(result, "tablet separate panel headings", text(extra, "panelHeadings") == "Genres,Countries", text(extra, "panelHeadings"));
         add_check(result, "tablet dialog title is Genres & Countries", text(extra, "dialogTitle") == "Genres & Countries", text(extra, "dialogTitle"));
+        add_check(result, "tablet countries tool opens countries panel", bool_of(extra, "countryDialogOpen") && bool_of(extra, "countryFocused"), "");
     } else if name == "mobile" {
         add_check(result, "mobile menu opens", extra.get("menuOpen").and_then(serde_json::Value::as_bool) == Some(true), "");
         add_check(result, "mobile audio center opens", extra.get("audioCenterOpen").and_then(serde_json::Value::as_bool) == Some(true), "");
@@ -54,6 +62,13 @@ pub fn add_desktop_checks(result: &mut serde_json::Value, extra: &serde_json::Va
     add_check(result, "desktop visualizer sized", bool_of(extra, "visualizerSized"), "");
     add_check(result, "desktop equalizer opens with station", bool_of(extra, "eqOpen") && !text(extra, "eqStation").is_empty(), text(extra, "eqStation"));
     add_check(result, "desktop equalizer shows station name", text(extra, "eqStation").contains("Test Tone"), text(extra, "eqStation"));
+    add_check(result, "desktop equalizer huge full-width", bool_of(extra, "eqHugeFullWidth"), "");
+    add_check(
+        result,
+        "desktop quick toolbar gap above player",
+        extra.get("toolbarPlayerGap").and_then(serde_json::Value::as_f64).unwrap_or(0.0) > 6.0,
+        extra.get("toolbarPlayerGap").map(|v| v.to_string()).unwrap_or_default(),
+    );
     add_check(
         result,
         "desktop chat replies",

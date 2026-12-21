@@ -1,11 +1,14 @@
 /* 🧊 CUBE: player-style | 📅 2026-12-21 | 🎯 Now Playing cube with full-bleed equalizer background, floating content and fixed player */
 .rf-now-playing { display: block; }
-.rf-now-card { position: relative; display: block; min-height: clamp(290px, 40dvh, 390px); border: 1px solid var(--line); border-radius: 22px; background: #070b13; padding: clamp(14px, 2vw, 20px); box-shadow: var(--shadow); overflow: hidden; isolation: isolate; }
+.rf-now-card { --card-pad: clamp(14px, 2vw, 20px); position: relative; display: block; min-height: clamp(290px, 40dvh, 390px); border: 1px solid var(--line); border-radius: 22px; background: #070b13; padding: var(--card-pad); box-shadow: var(--shadow); overflow: hidden; isolation: isolate; }
 .rf-now-bg { position: absolute; inset: 0; z-index: 0; background-size: cover; background-position: center; opacity: 0.3; transform: scale(1.03); pointer-events: none; }
-.rf-visualizer { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; border: 0; border-radius: 0; background: #060911; overflow: hidden; opacity: 0.92; pointer-events: none; }
+.rf-visualizer { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; border: 0; border-radius: 0; background: #060911; overflow: hidden; opacity: 0.92; pointer-events: none; transition: opacity 220ms var(--ease); }
 .rf-visualizer canvas { width: 100%; height: 100%; display: block; }
 .rf-now-card::after { content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none; background: linear-gradient(180deg, rgba(4, 7, 13, 0.62) 0%, rgba(4, 7, 13, 0.34) 44%, rgba(4, 7, 13, 0.84) 100%); }
 .rf-now-content { position: relative; z-index: 3; display: grid; gap: clamp(8px, 1.2dvh, 12px); align-content: start; }
+.rf-now-playing[data-eq-open="true"] .rf-now-card { min-height: clamp(480px, 64dvh, 650px); }
+.rf-now-playing[data-eq-open="true"] .rf-visualizer { opacity: 0.28; }
+.rf-now-playing[data-eq-open="true"] .rf-now-card::after { background: linear-gradient(180deg, rgba(4, 7, 13, 0.72) 0%, rgba(4, 7, 13, 0.42) 34%, rgba(4, 7, 13, 0.86) 100%); }
 .rf-now-main { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; min-width: 0; }
 .rf-now-left { display: flex; align-items: center; gap: 14px; min-width: 0; flex: 1 1 300px; }
 .rf-now-art-wrap { position: relative; flex: 0 0 74px; width: 74px; height: 74px; }

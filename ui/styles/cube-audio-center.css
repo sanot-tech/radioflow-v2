@@ -15,8 +15,8 @@
 .rf-ac-controls .rf-pbtn-main { min-width: clamp(44px, 6.2dvh, 62px); min-height: clamp(44px, 6.2dvh, 62px); }
 .rf-ac-eq { display: grid; grid-template-columns: minmax(92px, auto) minmax(0, 1fr) minmax(0, auto); gap: clamp(6px, 1.2vw, 14px); align-items: center; border: 1px solid var(--line); border-radius: clamp(12px, 1.4vw, 18px); background: rgba(8, 12, 20, 0.72); padding: clamp(6px, 1vw, 12px); }
 .rf-ac-eq .rf-eq-bands { padding: 0; gap: clamp(2px, 0.5vw, 8px); }
-.rf-ac-eq .rf-eq-band input { height: clamp(34px, 8dvh, 78px); }
-.rf-ac-eq .rf-eq-band label, .rf-ac-eq .rf-eq-band output { font-size: clamp(8px, 0.85vw, 10px); }
+.rf-ac-eq .rf-eq-band input { height: clamp(68px, 11dvh, 108px); }
+.rf-ac-eq .rf-eq-band label, .rf-ac-eq .rf-eq-band output { font-size: clamp(9px, 0.9vw, 11px); }
 .rf-ac-eq-toggles { display: flex; flex-wrap: wrap; gap: clamp(4px, 0.7vw, 8px); justify-content: flex-end; max-width: min(34vw, 290px); }
 .rf-ac-toggle { display: inline-flex; align-items: center; gap: 6px; min-height: clamp(28px, 4.6dvh, 38px); padding: clamp(3px, 0.55dvh, 6px) clamp(7px, 0.85vw, 11px); border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--muted); font-size: clamp(9px, 0.95vw, 12px); font-weight: 650; white-space: nowrap; }
 .rf-ac-toggle[aria-pressed="true"] { color: var(--text); border-color: rgba(124, 156, 255, 0.55); background: rgba(124, 156, 255, 0.14); }

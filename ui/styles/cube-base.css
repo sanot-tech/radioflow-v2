@@ -13,7 +13,7 @@ a { color: inherit; text-decoration: none; }
 h1, h2, h3, h4, p { margin: 0; }
 [hidden] { display: none !important; }
 .rf-scroll-lock { overflow: hidden; }
-#rf-now-playing, #rf-eq-panel, #rf-page-title { scroll-margin-top: calc(var(--header-h) + 78px); }
+#rf-now-playing, #rf-eq-panel, #rf-page-title { scroll-margin-top: calc(var(--header-h) + 96px); }
 :focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; border-radius: 6px; }
 ::selection { background: rgba(124, 156, 255, 0.35); color: #fff; }
 .rf-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

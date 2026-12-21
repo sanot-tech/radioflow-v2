@@ -38,6 +38,8 @@
     out.playingPhase = status();
     out.audio = window.__radioflow.audioDebug();
     out.nowPlayingVisible = Boolean($('#rf-now-playing') && !$('#rf-now-playing').hidden);
+    const fixedRect = $('#rf-fixed-controls')?.getBoundingClientRect(); const cardRect0 = $('.rf-now-card')?.getBoundingClientRect();
+    out.toolbarPlayerGap = fixedRect && cardRect0 ? Math.round(cardRect0.top - fixedRect.bottom) : -999;
     const mainCanvas = $('#rf-visualizer canvas'); out.visualizerSized = Boolean(mainCanvas && mainCanvas.width > 100 && mainCanvas.height > 50);
     const eqBtn = $('#rf-now-actions button[aria-label="Open equalizer for this station"]');
     if (eqBtn && $('#rf-eq-panel')?.hidden !== false) { eqBtn.click(); await raf(); await raf(); }
@@ -46,7 +48,9 @@
     out.eqStation = ($('[data-eq-station]')?.textContent || '').trim();
     const eqRoot = $('#rf-eq-panel'); const cardEl = $('.rf-now-card'); const eqRect = eqRoot ? eqRoot.getBoundingClientRect() : null; const cardRect = cardEl ? cardEl.getBoundingClientRect() : null;
     const eqSliders = eqRoot ? Array.from(eqRoot.querySelectorAll('.rf-eq-band input')).map((el) => el.getBoundingClientRect()) : [];
+    const bandsRect = eqRoot ? eqRoot.querySelector('.rf-eq-bands')?.getBoundingClientRect() : null;
     out.eqAutoScaleOk = Boolean(eqRect && cardRect && !eqRoot.hidden && eqSliders.length === 10 && eqSliders.every((r) => r.width > 6 && r.height > 30) && eqRect.left >= cardRect.left - 2 && eqRect.right <= cardRect.right + 2);
+    out.eqHugeFullWidth = Boolean(!eqRoot.hidden && bandsRect && cardRect && Math.abs(bandsRect.width - cardRect.width) <= 5 && bandsRect.height >= 160 && eqSliders.length === 10 && eqSliders.every((r) => r.width >= 20 && r.height >= 140));
     const visRect = $('#rf-visualizer')?.getBoundingClientRect(); const nowCardRect = $('.rf-now-card')?.getBoundingClientRect();
     out.visualizerFillsCard = Boolean(visRect && nowCardRect && nowCardRect.height >= 250 && Math.abs(visRect.width - nowCardRect.width) <= 4 && Math.abs(visRect.height - nowCardRect.height) <= 4);
     const pArt = $('.rf-player-now img'); await waitFor(() => !pArt || pArt.complete, 100);
@@ -85,12 +89,24 @@
     out.miniHiddenAtTop = document.getElementById('rf-viz-mini')?.dataset.show !== 'true';
   } else if (mode === 'tablet') {
     const genres = $('.rf-tool[data-fixed-action="genres"]'); if (genres) genres.click();
-    await waitFor(() => document.querySelectorAll('.rf-modal-list .rf-modal-item').length > 0, 800);
+    await waitFor(() => document.querySelectorAll('.rf-select-panel[data-panel="genre"] .rf-modal-item').length > 0, 800);
+    await waitFor(() => document.querySelectorAll('.rf-select-panel[data-panel="country"] .rf-modal-item').length > 0, 800);
+    const gItems = Array.from(document.querySelectorAll('.rf-select-panel[data-panel="genre"] .rf-modal-item'));
+    const cItems = Array.from(document.querySelectorAll('.rf-select-panel[data-panel="country"] .rf-modal-item'));
     out.genreDialogOpen = Boolean($('.rf-modal[data-modal="genres"]'));
-    out.genreItems = document.querySelectorAll('.rf-modal-list .rf-modal-item').length;
-    out.genreFirst = ($('.rf-modal-list .rf-modal-item span')?.textContent || '').trim();
+    out.genreItems = gItems.length; out.countryItems = cItems.length;
+    out.genreFirst = ($('.rf-select-panel[data-panel="genre"] .rf-modal-item span')?.textContent || '').trim();
     out.dialogTitle = ($('.rf-modal[data-modal="genres"] .rf-modal-title')?.textContent || '').trim();
-    out.mixedKinds = new Set(Array.from(document.querySelectorAll('.rf-modal-list .rf-modal-item')).map((el) => el.dataset.kind)).size === 2;
+    out.separatePanels = document.querySelectorAll('.rf-select-panel').length === 2;
+    out.panelHeadings = Array.from(document.querySelectorAll('.rf-select-panel h3')).map((el) => el.textContent.trim()).join(',');
+    out.genrePanelOnlyGenres = gItems.every((el) => el.dataset.kind === 'genre');
+    out.countryPanelOnlyCountries = cItems.every((el) => el.dataset.kind === 'country');
+    $('.rf-modal .rf-modal-close')?.click(); await raf();
+    $('.rf-tool[data-fixed-action="countries"]')?.click(); await raf(); await raf();
+    out.countryDialogOpen = Boolean($('.rf-modal[data-modal="countries"]'));
+    out.countryFocused = Boolean(document.activeElement && document.activeElement.closest('.rf-select-panel[data-panel="country"]'));
+    $('.rf-modal .rf-modal-close')?.click(); await raf();
+    $('.rf-tool[data-fixed-action="genres"]')?.click(); await raf(); await raf();
   } else if (mode === 'mobile') {
     const menu = $('.rf-menu-btn'); if (menu) menu.click(); await raf(); await raf();
     out.menuOpen = $('#rf-header')?.dataset.menuOpen === 'true' && Boolean($('.rf-nav') && getComputedStyle($('.rf-nav')).display !== 'none');

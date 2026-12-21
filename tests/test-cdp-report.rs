@@ -119,6 +119,14 @@ t!(desktop_equalizer_auto_scales, {
     assert_eq!(device("desktop")["extra"]["eqAutoScaleOk"], true);
 });
 
+t!(desktop_equalizer_huge_full_width, {
+    assert_eq!(device("desktop")["extra"]["eqHugeFullWidth"], true);
+});
+
+t!(desktop_quick_toolbar_gap, {
+    assert!(device("desktop")["extra"]["toolbarPlayerGap"].as_f64().unwrap_or(0.0) > 6.0);
+});
+
 t!(desktop_equalizer_fills_background, {
     assert_eq!(device("desktop")["extra"]["visualizerFillsCard"], true);
 });
@@ -135,8 +143,13 @@ t!(desktop_audio_center_eq_fits, {
     assert_eq!(device("desktop")["center"]["acEqFits"], true);
 });
 
-t!(tablet_mixed_genres_and_countries, {
-    assert_eq!(device("tablet")["extra"]["mixedKinds"], true);
+t!(tablet_separate_genres_and_countries_panels, {
+    assert_eq!(device("tablet")["extra"]["separatePanels"], true);
+    assert_eq!(device("tablet")["extra"]["genrePanelOnlyGenres"], true);
+    assert_eq!(device("tablet")["extra"]["countryPanelOnlyCountries"], true);
+    assert_eq!(device("tablet")["extra"]["panelHeadings"], "Genres,Countries");
+    assert_eq!(device("tablet")["extra"]["countryDialogOpen"], true);
+    assert_eq!(device("tablet")["extra"]["countryFocused"], true);
     assert_eq!(device("tablet")["extra"]["dialogTitle"], "Genres & Countries");
 });
 

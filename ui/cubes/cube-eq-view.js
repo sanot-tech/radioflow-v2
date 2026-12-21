@@ -1,4 +1,4 @@
-/* 🧊 CUBE: eq-view | 📅 2026-12-21 | 🎯 DOM builder for the equalizer block inside the Now Playing cube. */
+/* 🧊 CUBE: eq-view | 📅 2026-12-21 | 🎯 DOM builder for the full-width equalizer block inside the Now Playing cube. */
 import { PRESETS, BAND_LABELS } from './cube-presets.js';
 
 function toggleRow(label, key, onToggle) {
@@ -21,9 +21,12 @@ export function createEqDom(container, handlers) {
   const panel = document.createElement('section'); panel.className = 'rf-now-eq-panel'; panel.setAttribute('aria-label', 'Equalizer and sound enhancer');
   panel.innerHTML = `
     <div class="rf-drawer-head"><div><div class="rf-now-label">EQUALIZER</div><div class="rf-drawer-station" data-eq-station></div></div><button type="button" class="rf-modal-close" data-eq-close aria-label="Close equalizer">×</button></div>
-    <div class="rf-eq-row"><span>Preset</span><select class="rf-eq-select" aria-label="Equalizer preset"></select></div>
     <div class="rf-eq-bands"></div>
-    <div class="rf-eq-row"><span>Reset curve</span><button type="button" class="rf-btn rf-btn-ghost" data-eq-reset>Reset</button></div>`;
+    <div class="rf-eq-controls">
+      <div class="rf-eq-row"><span>Preset</span><select class="rf-eq-select" aria-label="Equalizer preset"></select></div>
+      <div class="rf-eq-row"><span>Reset curve</span><button type="button" class="rf-btn rf-btn-ghost" data-eq-reset>Reset</button></div>
+    </div>`;
+  const controls = panel.querySelector('.rf-eq-controls');
   const presetSelect = panel.querySelector('select');
   for (const p of PRESETS) { const o = document.createElement('option'); o.value = p.id; o.textContent = p.name; presetSelect.appendChild(o); }
   const custom = document.createElement('option'); custom.value = 'custom'; custom.textContent = 'Custom'; presetSelect.appendChild(custom);
@@ -42,9 +45,9 @@ export function createEqDom(container, handlers) {
   panel.querySelector('[data-eq-reset]').addEventListener('click', handlers.onReset);
   const toggles = {}; const amounts = {};
   for (const [key, label] of [['exciter', 'Exciter'], ['bass', 'Bass boost'], ['maximizer', 'Loudness maximizer']]) {
-    const { row, btn } = toggleRow(label, key, handlers.onToggle); toggles[key] = btn; panel.appendChild(row);
-    if (key === 'exciter') { const a = amountRow('Exciter amount', 'exciterAmount', handlers.onAmount); amounts.exciterAmount = a.input; panel.appendChild(a.row); }
-    if (key === 'bass') { const a = amountRow('Bass amount', 'bassAmount', handlers.onAmount); amounts.bassAmount = a.input; panel.appendChild(a.row); }
+    const { row, btn } = toggleRow(label, key, handlers.onToggle); toggles[key] = btn; controls.appendChild(row);
+    if (key === 'exciter') { const a = amountRow('Exciter amount', 'exciterAmount', handlers.onAmount); amounts.exciterAmount = a.input; controls.appendChild(a.row); }
+    if (key === 'bass') { const a = amountRow('Bass amount', 'bassAmount', handlers.onAmount); amounts.bassAmount = a.input; controls.appendChild(a.row); }
   }
   container.appendChild(panel);
   return { panel, presetSelect, inputs, outputs, toggles, amounts, stationEl: panel.querySelector('[data-eq-station]') };

@@ -1,5 +1,5 @@
 {
-  "checks": 681,
+  "checks": 686,
   "devices": [
     {
       "device": "desktop",
@@ -598,31 +598,6 @@
             "pass": true
           },
           {
-            "detail": "Bollywood Gaane Purane",
-            "name": "tile name: Bollywood Gaane Purane",
-            "pass": true
-          },
-          {
-            "detail": "",
-            "name": "tile play: Bollywood Gaane Purane",
-            "pass": true
-          },
-          {
-            "detail": "",
-            "name": "tile favorite: Bollywood Gaane Purane",
-            "pass": true
-          },
-          {
-            "detail": "2",
-            "name": "tile badges: Bollywood Gaane Purane",
-            "pass": true
-          },
-          {
-            "detail": "320x218",
-            "name": "tile box: Bollywood Gaane Purane",
-            "pass": true
-          },
-          {
             "detail": "Nostalgie HQ",
             "name": "tile name: Nostalgie HQ",
             "pass": true
@@ -645,6 +620,31 @@
           {
             "detail": "320x218",
             "name": "tile box: Nostalgie HQ",
+            "pass": true
+          },
+          {
+            "detail": "Bollywood Gaane Purane",
+            "name": "tile name: Bollywood Gaane Purane",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "tile play: Bollywood Gaane Purane",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "tile favorite: Bollywood Gaane Purane",
+            "pass": true
+          },
+          {
+            "detail": "2",
+            "name": "tile badges: Bollywood Gaane Purane",
+            "pass": true
+          },
+          {
+            "detail": "320x218",
+            "name": "tile box: Bollywood Gaane Purane",
             "pass": true
           },
           {
@@ -873,6 +873,16 @@
             "pass": true
           },
           {
+            "detail": "",
+            "name": "desktop equalizer huge full-width",
+            "pass": true
+          },
+          {
+            "detail": "16",
+            "name": "desktop quick toolbar gap above player",
+            "pass": true
+          },
+          {
             "detail": "Playing the best match from 8 stations I found.SMOOTH JAZZeasy listening · The United States Of…▶Smooth Jazz Loungejazz · Brazil▶IBIZA CHILLOUT LOUNGE Ambient D",
             "name": "desktop chat replies",
             "pass": true
@@ -925,6 +935,7 @@
           "chatMessages": 2,
           "chatOpen": true,
           "eqAutoScaleOk": true,
+          "eqHugeFullWidth": true,
           "eqOpen": true,
           "eqStation": "RadioFlow Test Tone",
           "infiniteScrollLoaded": true,
@@ -941,6 +952,7 @@
           "playingPhase": "Playing",
           "stationAfterChat": "d28420a4-eccf-47a2-ace1-088c7e7cb7e0",
           "toneReconnected": true,
+          "toolbarPlayerGap": 16,
           "visualizerFillsCard": true,
           "visualizerSized": true,
           "volume": 0.55
@@ -1579,31 +1591,6 @@
             "pass": true
           },
           {
-            "detail": "Bollywood Gaane Purane",
-            "name": "tile name: Bollywood Gaane Purane",
-            "pass": true
-          },
-          {
-            "detail": "",
-            "name": "tile play: Bollywood Gaane Purane",
-            "pass": true
-          },
-          {
-            "detail": "",
-            "name": "tile favorite: Bollywood Gaane Purane",
-            "pass": true
-          },
-          {
-            "detail": "2",
-            "name": "tile badges: Bollywood Gaane Purane",
-            "pass": true
-          },
-          {
-            "detail": "320x218",
-            "name": "tile box: Bollywood Gaane Purane",
-            "pass": true
-          },
-          {
             "detail": "Nostalgie HQ",
             "name": "tile name: Nostalgie HQ",
             "pass": true
@@ -1626,6 +1613,31 @@
           {
             "detail": "320x218",
             "name": "tile box: Nostalgie HQ",
+            "pass": true
+          },
+          {
+            "detail": "Bollywood Gaane Purane",
+            "name": "tile name: Bollywood Gaane Purane",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "tile play: Bollywood Gaane Purane",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "tile favorite: Bollywood Gaane Purane",
+            "pass": true
+          },
+          {
+            "detail": "2",
+            "name": "tile badges: Bollywood Gaane Purane",
+            "pass": true
+          },
+          {
+            "detail": "320x218",
+            "name": "tile box: Bollywood Gaane Purane",
             "pass": true
           },
           {
@@ -1814,32 +1826,53 @@
             "pass": true
           },
           {
-            "detail": "The United States Of America",
-            "name": "tablet all genres loaded",
-            "pass": true
-          },
-          {
-            "detail": "The United States Of America",
-            "name": "tablet genre name visible",
+            "detail": "Pop",
+            "name": "tablet genres loaded",
             "pass": true
           },
           {
             "detail": "",
-            "name": "tablet mixed genres and countries",
+            "name": "tablet countries loaded",
+            "pass": true
+          },
+          {
+            "detail": "Pop",
+            "name": "tablet genre name visible",
+            "pass": true
+          },
+          {
+            "detail": "Genres,Countries",
+            "name": "tablet genres and countries are separate panels",
+            "pass": true
+          },
+          {
+            "detail": "Genres,Countries",
+            "name": "tablet separate panel headings",
             "pass": true
           },
           {
             "detail": "Genres & Countries",
             "name": "tablet dialog title is Genres & Countries",
             "pass": true
+          },
+          {
+            "detail": "",
+            "name": "tablet countries tool opens countries panel",
+            "pass": true
           }
         ],
         "extra": {
+          "countryDialogOpen": true,
+          "countryFocused": true,
+          "countryItems": 120,
+          "countryPanelOnlyCountries": true,
           "dialogTitle": "Genres & Countries",
           "genreDialogOpen": true,
-          "genreFirst": "The United States Of America",
+          "genreFirst": "Pop",
           "genreItems": 120,
-          "mixedKinds": true
+          "genrePanelOnlyGenres": true,
+          "panelHeadings": "Genres,Countries",
+          "separatePanels": true
         },
         "metrics": {
           "audio": {
@@ -2462,31 +2495,6 @@
             "pass": true
           },
           {
-            "detail": "Bollywood Gaane Purane",
-            "name": "tile name: Bollywood Gaane Purane",
-            "pass": true
-          },
-          {
-            "detail": "",
-            "name": "tile play: Bollywood Gaane Purane",
-            "pass": true
-          },
-          {
-            "detail": "",
-            "name": "tile favorite: Bollywood Gaane Purane",
-            "pass": true
-          },
-          {
-            "detail": "2",
-            "name": "tile badges: Bollywood Gaane Purane",
-            "pass": true
-          },
-          {
-            "detail": "360x196",
-            "name": "tile box: Bollywood Gaane Purane",
-            "pass": true
-          },
-          {
             "detail": "Nostalgie HQ",
             "name": "tile name: Nostalgie HQ",
             "pass": true
@@ -2509,6 +2517,31 @@
           {
             "detail": "360x196",
             "name": "tile box: Nostalgie HQ",
+            "pass": true
+          },
+          {
+            "detail": "Bollywood Gaane Purane",
+            "name": "tile name: Bollywood Gaane Purane",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "tile play: Bollywood Gaane Purane",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "tile favorite: Bollywood Gaane Purane",
+            "pass": true
+          },
+          {
+            "detail": "2",
+            "name": "tile badges: Bollywood Gaane Purane",
+            "pass": true
+          },
+          {
+            "detail": "360x196",
+            "name": "tile box: Bollywood Gaane Purane",
             "pass": true
           },
           {
@@ -3339,31 +3372,6 @@
             "pass": true
           },
           {
-            "detail": "Bollywood Gaane Purane",
-            "name": "tile name: Bollywood Gaane Purane",
-            "pass": true
-          },
-          {
-            "detail": "",
-            "name": "tile play: Bollywood Gaane Purane",
-            "pass": true
-          },
-          {
-            "detail": "",
-            "name": "tile favorite: Bollywood Gaane Purane",
-            "pass": true
-          },
-          {
-            "detail": "2",
-            "name": "tile badges: Bollywood Gaane Purane",
-            "pass": true
-          },
-          {
-            "detail": "300x199",
-            "name": "tile box: Bollywood Gaane Purane",
-            "pass": true
-          },
-          {
             "detail": "Nostalgie HQ",
             "name": "tile name: Nostalgie HQ",
             "pass": true
@@ -3386,6 +3394,31 @@
           {
             "detail": "300x199",
             "name": "tile box: Nostalgie HQ",
+            "pass": true
+          },
+          {
+            "detail": "Bollywood Gaane Purane",
+            "name": "tile name: Bollywood Gaane Purane",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "tile play: Bollywood Gaane Purane",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "tile favorite: Bollywood Gaane Purane",
+            "pass": true
+          },
+          {
+            "detail": "2",
+            "name": "tile badges: Bollywood Gaane Purane",
+            "pass": true
+          },
+          {
+            "detail": "300x199",
+            "name": "tile box: Bollywood Gaane Purane",
             "pass": true
           },
           {
