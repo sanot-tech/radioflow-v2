@@ -1,0 +1,48 @@
+[package]
+name = "radioflow"
+version = "0.2.0"
+edition = "2024"
+rust-version = "1.99"
+license = "MIT"
+authors = ["Sanot <sanot-tech>"]
+description = "RadioFlow v2: event-driven radio player with real-time audio enhancer and AI chat"
+
+[lib]
+name = "radioflow"
+path = "src/lib.rs"
+
+[[bin]]
+name = "radioflow-relay"
+path = "src/main.rs"
+
+[[bin]]
+name = "rf-cdp"
+path = "src/bin/rf-cdp.rs"
+
+[dependencies]
+axum = "0.8.9"
+tokio = { version = "1.54.1", features = ["rt-multi-thread", "macros", "net", "signal", "sync"] }
+tower-http = { version = "0.6.11", features = ["compression-gzip"] }
+reqwest = { version = "0.12.28", default-features = false, features = ["stream", "rustls-tls", "json", "charset", "http2"] }
+futures-util = "0.3.34"
+bytes = "1.12.1"
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1.0.154"
+tracing = "0.1.44"
+tracing-subscriber = { version = "0.3.23", features = ["env-filter"] }
+url = "2.5.8"
+hmac = "0.12.1"
+sha2 = "0.10.9"
+hex = "0.4.3"
+base64 = "0.22.1"
+chromiumoxide = { version = "0.7.0", default-features = false, features = ["tokio-runtime"] }
+
+[dev-dependencies]
+tower = { version = "0.5.3", features = ["util"] }
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+opt-level = 3
+strip = true
+panic = "unwind"
