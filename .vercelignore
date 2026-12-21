@@ -1,0 +1,10 @@
+target
+artifacts
+tests
+docs
+extension
+.git
+.env
+.env.*
+*.log
+plan.md
