@@ -1,15 +1,21 @@
-/* 🧊 CUBE: audio-style | 📅 2026-12-21 | 🎯 equalizer drawer, toasts, FPS overlay and volume dialog */
+/* 🧊 CUBE: audio-style | 📅 2026-12-21 | 🎯 device-scaled inline equalizer block, toasts, FPS overlay and volume dialog */
 .rf-eq-panel { display: block; }
-.rf-now-eq-panel { border-top: 1px solid var(--line); padding-top: 10px; margin-top: 2px; display: grid; gap: 2px; }
-.rf-drawer-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 6px; }
-.rf-drawer-station { color: var(--muted); font-size: 12px; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 260px; }
-.rf-eq-bands { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 4px; align-items: end; padding: 8px 0 4px; }
-.rf-eq-band { display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 0; }
-.rf-eq-band input { width: 100%; min-width: 0; height: 104px; writing-mode: vertical-lr; direction: rtl; accent-color: var(--accent); }
-.rf-eq-band label { font-size: 9px; color: var(--dim); white-space: nowrap; }
-.rf-eq-band output { font-size: 9px; color: var(--muted); }
-.rf-eq-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 0; border-top: 1px solid var(--line); font-size: 12px; color: var(--muted); }
-.rf-eq-select { border: 1px solid var(--line-strong); background: #070b13; color: var(--text); border-radius: 9px; padding: 6px 8px; font-size: 12px; min-height: 36px; }
+.rf-now-eq-panel { display: grid; grid-template-columns: minmax(0, 1fr) minmax(190px, 320px); column-gap: clamp(10px, 1.6vw, 18px); row-gap: 0; align-items: start; border-top: 1px solid rgba(255, 255, 255, 0.12); padding-top: clamp(6px, 1dvh, 10px); margin-top: 2px; }
+.rf-now-eq-panel > .rf-drawer-head { grid-column: 1 / -1; margin-bottom: 2px; }
+.rf-now-eq-panel > .rf-eq-bands { grid-column: 1; grid-row: 2 / span 8; padding: 2px 0 4px; }
+.rf-now-eq-panel > :not(.rf-drawer-head):not(.rf-eq-bands) { grid-column: 2; }
+.rf-drawer-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 4px; }
+.rf-drawer-station { color: #dbe4f8; font-size: clamp(11px, 1.1vw, 13px); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 62vw; }
+.rf-eq-bands { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: clamp(2px, 0.5vw, 8px); align-items: end; padding: 2px 0; }
+.rf-eq-band { display: flex; flex-direction: column; align-items: center; gap: 3px; min-width: 0; }
+.rf-eq-band input { width: 100%; min-width: 0; height: clamp(54px, 11dvh, 100px); writing-mode: vertical-lr; direction: rtl; accent-color: var(--accent); }
+.rf-eq-band label { font-size: clamp(8px, 0.8vw, 10px); color: var(--dim); white-space: nowrap; }
+.rf-eq-band output { font-size: clamp(8px, 0.8vw, 10px); color: var(--muted); }
+.rf-eq-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: clamp(3px, 0.75dvh, 7px) 0; border-top: 1px solid var(--line); font-size: clamp(11px, 1.05vw, 13px); color: var(--muted); }
+.rf-eq-row > span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rf-eq-row .rf-range { width: clamp(80px, 12vw, 122px); min-width: 60px; flex: 0 0 auto; }
+.rf-eq-row .rf-btn { min-height: clamp(30px, 4.5dvh, 38px); padding: 4px 10px; font-size: 11px; }
+.rf-eq-select { border: 1px solid var(--line-strong); background: #070b13; color: var(--text); border-radius: 9px; padding: 5px 8px; font-size: clamp(11px, 1vw, 12px); min-height: clamp(32px, 4.5dvh, 38px); max-width: 100%; }
 .rf-toast-root { position: fixed; top: calc(var(--header-h) + 74px); right: 14px; z-index: 170; display: flex; flex-direction: column; gap: 8px; pointer-events: none; width: min(360px, calc(100vw - 28px)); }
 .rf-toast { pointer-events: auto; display: flex; align-items: center; gap: 10px; border: 1px solid var(--line-strong); background: rgba(9, 13, 22, 0.96); color: var(--text); border-radius: 13px; padding: 10px 12px; box-shadow: var(--shadow); font-size: 13px; animation: rf-toast-in 0.22s var(--ease) both, rf-toast-out 0.3s var(--ease) 4.2s forwards; }
 .rf-toast[data-kind="error"] { border-color: rgba(255, 107, 122, 0.55); }

@@ -47,7 +47,7 @@ export function initEqPanel() {
     onToggle(key) { dispatch({ enhancer: { [key]: !getState().enhancer[key] } }); },
     onAmount(key, value) { dispatch({ enhancer: { [key]: value } }); },
   });
-  on('rf:eq-toggle', () => { if (!openAllowed()) return; const next = !getState().eq.open; dispatch(next ? { eq: { open: true }, chat: { open: false } } : { eq: { open: false } }); });
-  on('rf:eq-open', () => { if (openAllowed()) dispatch({ eq: { open: true }, chat: { open: false } }); });
+  on('rf:eq-toggle', () => { if (!openAllowed()) return; const next = !getState().eq.open; dispatch(next ? { eq: { open: true }, chat: { open: false } } : { eq: { open: false } }); if (next) emit('rf:view-follow', { selector: '#rf-eq-panel' }); });
+  on('rf:eq-open', () => { if (openAllowed()) { dispatch({ eq: { open: true }, chat: { open: false } }); emit('rf:view-follow', { selector: '#rf-eq-panel' }); } });
   subscribe(sync); sync(getState());
 }

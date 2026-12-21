@@ -4,7 +4,7 @@ import { emit } from './cube-events.js';
 import { icon } from './cube-icons.js';
 import { capitalizeWords, cleanStationName, formatBitrate, gradientFor, initialOf, isGlowStation, shortenCountryName, safeText } from './cube-format.js';
 
-function artSrc(station) { const src = station.image || ''; return src.startsWith('/img/') || /^https?:\/\//.test(src) ? src : ''; }
+function artSrc(station) { const src = station.image || ''; return src.startsWith('/') || /^https?:\/\//.test(src) ? src : ''; }
 function makeArt(station, name) {
   const art = document.createElement('div'); art.className = 'rf-art'; art.style.background = gradientFor(name);
   const letter = document.createElement('span'); letter.textContent = initialOf(name); letter.setAttribute('aria-hidden', 'true'); art.appendChild(letter);

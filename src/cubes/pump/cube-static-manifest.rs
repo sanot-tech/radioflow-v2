@@ -64,6 +64,7 @@ pub const FILES: &[(&str, &str, &str)] = &[
     ("cubes/cube-state.js", "text/javascript; charset=utf-8", include_str!("../../../ui/cubes/cube-state.js")),
     ("cubes/cube-station-tile.js", "text/javascript; charset=utf-8", include_str!("../../../ui/cubes/cube-station-tile.js")),
     ("cubes/cube-storage.js", "text/javascript; charset=utf-8", include_str!("../../../ui/cubes/cube-storage.js")),
+    ("cubes/cube-view-follow.js", "text/javascript; charset=utf-8", include_str!("../../../ui/cubes/cube-view-follow.js")),
     ("cubes/cube-visualizer-dock.js", "text/javascript; charset=utf-8", include_str!("../../../ui/cubes/cube-visualizer-dock.js")),
     ("cubes/cube-visualizer-draw.js", "text/javascript; charset=utf-8", include_str!("../../../ui/cubes/cube-visualizer-draw.js")),
     ("cubes/cube-visualizer-extra.js", "text/javascript; charset=utf-8", include_str!("../../../ui/cubes/cube-visualizer-extra.js")),

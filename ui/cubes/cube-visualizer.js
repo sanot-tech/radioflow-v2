@@ -28,8 +28,11 @@ function draw(dt) {
 function resize() {
   if (!canvas || !g) return;
   const rect = canvas.parentElement.getBoundingClientRect();
-  const dpr = Math.min(2, window.devicePixelRatio || 1);
   W = Math.max(200, rect.width); H = Math.max(120, rect.height);
+  const rawDpr = Math.min(2, window.devicePixelRatio || 1);
+  const state = getState();
+  const budget = state.settings && state.settings.quality === 'economy' ? 650000 : 1500000;
+  const dpr = Math.max(0.75, Math.min(rawDpr, Math.sqrt(budget / Math.max(1, W * H))));
   canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
   g.setTransform(dpr, 0, 0, dpr, 0, 0);
   if (phase !== 'playing') paintIdle(); else draw(0.016);

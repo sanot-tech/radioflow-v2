@@ -21,6 +21,8 @@ export function renderRecentStrip(container, state) {
   for (const station of recent) {
     const item = document.createElement('button'); item.type = 'button'; item.className = 'rf-recent-item'; item.title = cleanStationName(station.name);
     const art = document.createElement('div'); art.className = 'rf-art'; art.style.background = gradientFor(station.name); art.textContent = initialOf(station.name);
+    const src = station.image || '';
+    if (src.startsWith('/') || /^https?:\/\//.test(src)) { const img = document.createElement('img'); img.alt = ''; img.decoding = 'async'; img.loading = 'lazy'; img.src = src; img.addEventListener('error', () => img.remove()); art.appendChild(img); }
     const name = document.createElement('span'); name.className = 'rf-recent-name'; name.textContent = cleanStationName(station.name);
     item.append(art, name); item.addEventListener('click', () => emit('rf:play-station', { station, queue: recent }));
     track.appendChild(item);

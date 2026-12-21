@@ -114,3 +114,36 @@ t!(images_loaded_on_every_device, {
         assert!(device(name)["metrics"]["images"].as_u64().unwrap_or(0) >= 1, "{name} no images");
     }
 });
+
+t!(desktop_equalizer_auto_scales, {
+    assert_eq!(device("desktop")["extra"]["eqAutoScaleOk"], true);
+});
+
+t!(desktop_equalizer_fills_background, {
+    assert_eq!(device("desktop")["extra"]["visualizerFillsCard"], true);
+});
+
+t!(desktop_player_artwork_visible, {
+    assert_eq!(device("desktop")["extra"]["playerArtwork"], true);
+});
+
+t!(desktop_autoscroll_on_station_action, {
+    assert_eq!(device("desktop")["extra"]["autoScrolledToPlayer"], true);
+});
+
+t!(desktop_audio_center_eq_fits, {
+    assert_eq!(device("desktop")["center"]["acEqFits"], true);
+});
+
+t!(tablet_mixed_genres_and_countries, {
+    assert_eq!(device("tablet")["extra"]["mixedKinds"], true);
+    assert_eq!(device("tablet")["extra"]["dialogTitle"], "Genres & Countries");
+});
+
+t!(mobile_audio_center_eq_fits, {
+    assert_eq!(device("mobile")["extra"]["acEqFits"], true);
+});
+
+t!(car_audio_center_eq_fits, {
+    assert_eq!(device("car")["extra"]["acEqFits"], true);
+});

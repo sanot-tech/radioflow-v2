@@ -13,13 +13,12 @@
   .rf-section-title::after { margin-top: 6px; height: 3px; }
   .rf-grid { gap: 10px; grid-template-columns: repeat(3, minmax(0, 300px)); }
   .rf-tile { min-height: 188px; max-width: 300px; padding: 11px; gap: 8px; }
-  .rf-now-card { padding: 9px 12px; }
+  .rf-now-card { padding: 10px 12px; min-height: 220px; }
   .rf-now-content { gap: 6px; }
   .rf-now-main { display: flex; }
   .rf-now-art-wrap { flex-basis: 42px; width: 42px; height: 42px; }
   .rf-now-left .rf-art { width: 42px; height: 42px; flex-basis: 42px; border-radius: 11px; font-size: 15px; }
   .rf-now-title { font-size: 19px; }
-  .rf-visualizer { height: 88px; width: min(46vw, 430px); }
   .rf-now-footer { display: none; }
   .rf-player-ui { padding: 6px 18px calc(6px + env(safe-area-inset-bottom, 0px)); gap: 8px; }
   .rf-player-now .rf-art { width: 40px; height: 40px; flex-basis: 40px; }
@@ -27,7 +26,8 @@
   .rf-pbtn { min-width: 36px; min-height: 36px; }
   .rf-pbtn-main { min-width: 42px; min-height: 42px; }
   .rf-volume-row .rf-range { width: 90px; }
-  .rf-eq-band input { height: 78px; }
+  .rf-now-eq-panel > .rf-eq-row { padding: 3px 0; font-size: 11px; }
+  .rf-eq-band input, .rf-now-eq-panel > .rf-eq-bands .rf-eq-band input { height: 54px; }
   .rf-audio-center { padding: 10px 16px; gap: 8px; }
   .rf-ac-kicker { display: none; }
   .rf-ac-title { font-size: 32px; }
@@ -35,7 +35,7 @@
   .rf-ac-controls .rf-pbtn { min-width: 38px; min-height: 38px; }
   .rf-ac-controls .rf-pbtn-main { min-width: 46px; min-height: 46px; }
   .rf-ac-eq { padding: 6px 10px; border-radius: 14px; }
-  .rf-ac-eq .rf-eq-band input { height: 46px; }
+  .rf-ac-eq .rf-eq-band input { height: clamp(30px, 7dvh, 44px); }
   .rf-ac-eq .rf-eq-band label { font-size: 9px; }
   .rf-ac-toggle { min-height: 30px; padding: 3px 8px; font-size: 10px; }
   .rf-chat-panel { top: 8px; bottom: calc(var(--player-h) + 8px); height: auto; max-height: none; }

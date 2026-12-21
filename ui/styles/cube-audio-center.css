@@ -1,21 +1,22 @@
-/* 🧊 CUBE: audio-center-style | 📅 2026-12-21 | 🎯 full-screen Audio Center: big color music, station title, equalizer */
-.rf-audio-center { position: fixed; inset: 0; z-index: 190; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: 14px; padding: clamp(14px, 2.6vw, 30px); background: radial-gradient(900px 520px at 50% -10%, rgba(124, 156, 255, 0.18), transparent 62%), radial-gradient(800px 520px at 100% 100%, rgba(255, 106, 213, 0.08), transparent 60%), #04060b; overflow: auto; }
-.rf-ac-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; }
-.rf-ac-heading { min-width: 0; display: grid; gap: 6px; }
-.rf-ac-kicker { font-size: 10px; letter-spacing: 0.18em; color: var(--cyan); font-weight: 700; }
-.rf-ac-title { font-size: clamp(28px, 4.6vw, 58px); line-height: 1.04; font-weight: 850; letter-spacing: -0.04em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: min(78vw, 1100px); background: var(--title-grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.rf-ac-sub { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; color: var(--muted); font-size: 13px; }
-.rf-ac-close { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 14px; border-radius: 12px; border: 1px solid var(--line-strong); background: rgba(8, 12, 20, 0.8); color: var(--text); font-weight: 650; }
-.rf-ac-stage { position: relative; min-height: 220px; border-radius: 24px; border: 1px solid var(--line); background: #060911; overflow: hidden; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.02), var(--shadow); }
+/* 🧊 CUBE: audio-center-style | 📅 2026-12-21 | 🎯 full-screen Audio Center with auto-scaled station, visualizer, transport and equalizer */
+.rf-audio-center { position: fixed; inset: 0; z-index: 190; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: clamp(8px, 1.6dvh, 16px); padding: clamp(10px, 2.4vw, 30px); background: radial-gradient(900px 520px at 50% -10%, rgba(124, 156, 255, 0.18), transparent 62%), radial-gradient(800px 520px at 100% 100%, rgba(255, 106, 213, 0.08), transparent 60%), #04060b; overflow: auto; }
+.rf-ac-top { display: flex; align-items: flex-start; justify-content: space-between; gap: clamp(8px, 2vw, 16px); }
+.rf-ac-heading { min-width: 0; display: grid; gap: clamp(2px, 0.6dvh, 6px); }
+.rf-ac-kicker { font-size: clamp(8px, 0.8vw, 10px); letter-spacing: 0.18em; color: var(--cyan); font-weight: 700; }
+.rf-ac-title { font-size: clamp(24px, 4.6vw, 58px); line-height: 1.04; font-weight: 850; letter-spacing: -0.04em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: min(78vw, 1100px); background: var(--title-grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.rf-ac-sub { display: flex; align-items: center; gap: clamp(4px, 0.8vw, 8px); flex-wrap: wrap; color: var(--muted); font-size: clamp(10px, 1.1vw, 13px); }
+.rf-ac-sub .rf-badge { font-size: clamp(10px, 1vw, 11px); }
+.rf-ac-close { display: inline-flex; align-items: center; gap: 8px; min-height: clamp(36px, 5dvh, 46px); padding: 6px clamp(10px, 1.2vw, 14px); border-radius: 12px; border: 1px solid var(--line-strong); background: rgba(8, 12, 20, 0.8); color: var(--text); font-weight: 650; font-size: clamp(11px, 1.1vw, 13px); flex: 0 0 auto; }
+.rf-ac-stage { position: relative; min-height: 120px; border-radius: clamp(14px, 1.8vw, 24px); border: 1px solid var(--line); background: #060911; overflow: hidden; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.02), var(--shadow); }
 .rf-ac-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-.rf-ac-bottom { display: grid; gap: 10px; }
-.rf-ac-controls { display: flex; align-items: center; justify-content: center; gap: 12px; }
-.rf-ac-controls .rf-pbtn { min-width: 50px; min-height: 50px; }
-.rf-ac-controls .rf-pbtn-main { min-width: 62px; min-height: 62px; }
-.rf-ac-eq { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 12px; align-items: center; border: 1px solid var(--line); border-radius: 18px; background: rgba(8, 12, 20, 0.72); padding: 10px 12px; }
-.rf-ac-eq .rf-eq-bands { padding: 0; gap: 6px; }
-.rf-ac-eq .rf-eq-band input { height: 74px; }
-.rf-ac-eq .rf-eq-band label { font-size: 10px; }
-.rf-ac-eq-toggles { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; max-width: 280px; }
-.rf-ac-toggle { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 5px 10px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--muted); font-size: 11px; font-weight: 650; }
-.rf-ac-toggle[aria-pressed="true"] { color: var(--text); border-color: rgba(124, 156, 255, 0.55); background: rgba(124, 156, 255, 0.12); }
+.rf-ac-bottom { display: grid; gap: clamp(6px, 1.1dvh, 10px); }
+.rf-ac-controls { display: flex; align-items: center; justify-content: center; gap: clamp(6px, 1.2vw, 14px); }
+.rf-ac-controls .rf-pbtn { min-width: clamp(36px, 5dvh, 50px); min-height: clamp(36px, 5dvh, 50px); }
+.rf-ac-controls .rf-pbtn-main { min-width: clamp(44px, 6.2dvh, 62px); min-height: clamp(44px, 6.2dvh, 62px); }
+.rf-ac-eq { display: grid; grid-template-columns: minmax(92px, auto) minmax(0, 1fr) minmax(0, auto); gap: clamp(6px, 1.2vw, 14px); align-items: center; border: 1px solid var(--line); border-radius: clamp(12px, 1.4vw, 18px); background: rgba(8, 12, 20, 0.72); padding: clamp(6px, 1vw, 12px); }
+.rf-ac-eq .rf-eq-bands { padding: 0; gap: clamp(2px, 0.5vw, 8px); }
+.rf-ac-eq .rf-eq-band input { height: clamp(34px, 8dvh, 78px); }
+.rf-ac-eq .rf-eq-band label, .rf-ac-eq .rf-eq-band output { font-size: clamp(8px, 0.85vw, 10px); }
+.rf-ac-eq-toggles { display: flex; flex-wrap: wrap; gap: clamp(4px, 0.7vw, 8px); justify-content: flex-end; max-width: min(34vw, 290px); }
+.rf-ac-toggle { display: inline-flex; align-items: center; gap: 6px; min-height: clamp(28px, 4.6dvh, 38px); padding: clamp(3px, 0.55dvh, 6px) clamp(7px, 0.85vw, 11px); border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--muted); font-size: clamp(9px, 0.95vw, 12px); font-weight: 650; white-space: nowrap; }
+.rf-ac-toggle[aria-pressed="true"] { color: var(--text); border-color: rgba(124, 156, 255, 0.55); background: rgba(124, 156, 255, 0.14); }

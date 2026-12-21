@@ -11,7 +11,7 @@ function toggleRow(label, key, onToggle) {
 function amountRow(label, key, onAmount) {
   const row = document.createElement('div'); row.className = 'rf-eq-row';
   const text = document.createElement('span'); text.textContent = label;
-  const input = document.createElement('input'); input.type = 'range'; input.className = 'rf-range'; input.min = '0'; input.max = '1'; input.step = '0.05'; input.style.width = '120px'; input.setAttribute('aria-label', label);
+  const input = document.createElement('input'); input.type = 'range'; input.className = 'rf-range'; input.min = '0'; input.max = '1'; input.step = '0.05'; input.setAttribute('aria-label', label);
   input.addEventListener('input', () => onAmount(key, Number(input.value)));
   row.append(text, input); return { row, input };
 }

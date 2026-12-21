@@ -42,6 +42,9 @@ const CHAT_RENDER: &str = include_str!("../ui/cubes/cube-chat-render.js");
 const CHIPS: &str = include_str!("../ui/cubes/cube-chat-chips.js");
 const PRESETS_JS: &str = include_str!("../ui/cubes/cube-presets.js");
 const GRAPH: &str = include_str!("../ui/cubes/cube-audio-graph.js");
+const AUDIO_CSS: &str = include_str!("../ui/styles/cube-audio.css");
+const RESPONSIVE_CSS: &str = include_str!("../ui/styles/cube-responsive.css");
+const DIALOGS_CSS: &str = include_str!("../ui/styles/cube-dialogs.css");
 t!(index_has_classic_shell, {
     for m in [
         "<html lang=\"en\">",
@@ -141,7 +144,7 @@ t!(tile_classic_card_structure, {
     for m in ["rf-tile-top", "rf-tile-body", "rf-tile-actions", "rf-tile-play", "rf-fav", "rf-tile-loc", "rf-bitrate"] {
         assert!(TILE.contains(m), "missing {m}");
     }
-    assert!(TILE.contains("startsWith('/img/')"));
+    assert!(TILE.contains("startsWith('/')"));
     assert!(TILE.contains("rf-tile-bg"));
     assert!(TILE.contains("'Play'") || TILE.contains("'Pause'"));
     assert!(TILE.contains("icon('star'"));
@@ -212,6 +215,7 @@ t!(eq_view_plain_labels, {
 });
 t!(select_all_genres_and_countries, {
     assert!(SELECT.contains("getGenres"));
+    assert!(SELECT.contains("Genres & Countries"));
     assert!(SELECT.contains("getCountries"));
     assert!(SELECT.contains("Loading…"));
     assert!(SELECT.contains("taxonomy"));
@@ -326,6 +330,36 @@ t!(state_has_audio_center_and_taxonomy, {
     for m in ["audioCenter: { open: false }", "taxonomy: { genres: [], countries: [] }", "visualizerMode: 'cubes'"] {
         assert!(STATE.contains(m), "missing {m}");
     }
+});
+const VIEW_FOLLOW: &str = include_str!("../ui/cubes/cube-view-follow.js");
+t!(view_follow_autoscroll, {
+    assert!(VIEW_FOLLOW.contains("scrollIntoView"));
+    assert!(VIEW_FOLLOW.contains("rf:view-follow"));
+    assert!(VIEW_FOLLOW.contains("rf-scroll-lock"));
+    assert!(PLAYER.contains("rf:view-follow"));
+    assert!(EQ_PANEL.contains("rf:view-follow"));
+    assert!(BASE.contains(".rf-scroll-lock"));
+});
+t!(now_playing_huge_background_equalizer, {
+    assert!(PLAYER_CSS.contains(".rf-visualizer { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%"));
+    assert!(PLAYER_CSS.contains("min-height: clamp(290px, 40dvh, 390px)"));
+    assert!(PLAYER_CSS.contains(".rf-now-content { position: relative; z-index: 3"));
+});
+t!(player_ui_shows_station_artwork, {
+    assert!(PLAYER_UI.contains("els.art.innerHTML = ''"));
+    assert!(PLAYER_UI.contains("const img = document.createElement('img')"));
+    assert!(PLAYER_UI.contains("els.art.appendChild(img)"));
+});
+t!(equalizer_auto_scaling_rules, {
+    assert!(AUDIO_CSS.contains("grid-template-columns: minmax(0, 1fr) minmax(190px, 320px)"));
+    assert!(AUDIO_CSS.contains("clamp(54px, 11dvh, 100px)"));
+    assert!(CENTER_CSS.contains("clamp(34px, 8dvh, 78px)"));
+    assert!(RESPONSIVE_CSS.contains(".rf-now-eq-panel { grid-template-columns: 1fr"));
+});
+t!(mixed_genres_countries_labels, {
+    assert!(SELECT_LIST.contains("item.kind === 'country' ? 'Country'"));
+    assert!(SELECT_LIST.contains("btn.dataset.kind = item.kind"));
+    assert!(DIALOGS_CSS.contains(".rf-modal-item span"));
 });
 t!(first_load_gzip_budget, {
     use std::io::Write;

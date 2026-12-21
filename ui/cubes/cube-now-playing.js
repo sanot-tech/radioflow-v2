@@ -32,7 +32,7 @@ function paint(state) {
   if (!station) return;
   const name = cleanStationName(station.name);
   const src = station.image || '';
-  const hasArt = src.startsWith('/img/') || /^https?:\/\//.test(src);
+  const hasArt = src.startsWith('/') || /^https?:\/\//.test(src);
   bg.style.backgroundImage = hasArt ? `url("${src.replace(/"/g, '%22')}")` : gradientFor(name);
   root.dataset.hasArt = String(hasArt);
   art.innerHTML = ''; art.style.background = gradientFor(name);

@@ -42,9 +42,12 @@ function bind() {
 }
 function paintStation(state) {
   const station = state.currentStation;
-  if (!station) { els.art.style.background = 'linear-gradient(135deg,#172033,#0b1019)'; els.art.textContent = 'R'; els.title.textContent = 'Pick a station'; els.sub.textContent = 'Choose a station to start listening'; return; }
+  if (!station) { els.art.innerHTML = ''; els.art.style.background = 'linear-gradient(135deg,#172033,#0b1019)'; els.art.textContent = 'R'; els.title.textContent = 'Pick a station'; els.sub.textContent = 'Choose a station to start listening'; return; }
   const name = cleanStationName(station.name);
-  els.art.style.background = gradientFor(name); els.art.textContent = initialOf(name);
+  els.art.innerHTML = ''; els.art.style.background = gradientFor(name);
+  const letter = document.createElement('span'); letter.textContent = initialOf(name); letter.setAttribute('aria-hidden', 'true'); els.art.appendChild(letter);
+  const src = station.image || '';
+  if (src.startsWith('/') || /^https?:\/\//.test(src)) { const img = document.createElement('img'); img.alt = ''; img.decoding = 'async'; img.src = src; img.addEventListener('error', () => img.remove()); els.art.appendChild(img); }
   els.title.textContent = name;
   els.sub.textContent = `${station.genre || 'Radio'} · ${shortenCountryName(station.country)} · ${formatBitrate(station.bitrate)}`;
 }

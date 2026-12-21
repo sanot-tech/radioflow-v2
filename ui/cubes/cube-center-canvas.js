@@ -23,7 +23,9 @@ export function createCenterCanvas(canvas) {
     const rect = canvas.parentElement ? canvas.parentElement.getBoundingClientRect() : { width: 320, height: 180 };
     const nw = Math.max(240, Math.round(rect.width || 0)); const nh = Math.max(160, Math.round(rect.height || 0));
     if (nw === W && nh === H) return;
-    W = nw; H = nh; const dpr = Math.min(1.5, window.devicePixelRatio || 1);
+    W = nw; H = nh;
+    const rawDpr = Math.min(1.5, window.devicePixelRatio || 1);
+    const dpr = Math.max(0.75, Math.min(rawDpr, Math.sqrt(1500000 / Math.max(1, W * H))));
     canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr); g.setTransform(dpr, 0, 0, dpr, 0, 0); redraw();
   }
   function loop(now) {

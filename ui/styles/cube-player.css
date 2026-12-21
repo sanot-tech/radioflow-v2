@@ -1,31 +1,31 @@
-/* 🧊 CUBE: player-style | 📅 2026-12-21 | 🎯 stylized Now Playing cube with artwork backdrop, equalizer block and fixed player */
+/* 🧊 CUBE: player-style | 📅 2026-12-21 | 🎯 Now Playing cube with full-bleed equalizer background, floating content and fixed player */
 .rf-now-playing { display: block; }
-.rf-now-card { position: relative; display: block; border: 1px solid var(--line); border-radius: 22px; background: linear-gradient(150deg, #121b2c, #070b13 72%); padding: 16px; box-shadow: var(--shadow); overflow: hidden; isolation: isolate; }
-.rf-now-bg { position: absolute; inset: 0; z-index: 0; background-size: cover; background-position: center; opacity: 0.34; transform: scale(1.03); pointer-events: none; }
-.rf-now-card::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(180deg, rgba(5, 8, 14, 0.46) 0%, rgba(5, 8, 14, 0.74) 46%, rgba(5, 8, 14, 0.95) 100%); }
-.rf-now-content { position: relative; z-index: 2; display: grid; gap: 10px; }
+.rf-now-card { position: relative; display: block; min-height: clamp(290px, 40dvh, 390px); border: 1px solid var(--line); border-radius: 22px; background: #070b13; padding: clamp(14px, 2vw, 20px); box-shadow: var(--shadow); overflow: hidden; isolation: isolate; }
+.rf-now-bg { position: absolute; inset: 0; z-index: 0; background-size: cover; background-position: center; opacity: 0.3; transform: scale(1.03); pointer-events: none; }
+.rf-visualizer { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; border: 0; border-radius: 0; background: #060911; overflow: hidden; opacity: 0.92; pointer-events: none; }
+.rf-visualizer canvas { width: 100%; height: 100%; display: block; }
+.rf-now-card::after { content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none; background: linear-gradient(180deg, rgba(4, 7, 13, 0.62) 0%, rgba(4, 7, 13, 0.34) 44%, rgba(4, 7, 13, 0.84) 100%); }
+.rf-now-content { position: relative; z-index: 3; display: grid; gap: clamp(8px, 1.2dvh, 12px); align-content: start; }
 .rf-now-main { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; min-width: 0; }
 .rf-now-left { display: flex; align-items: center; gap: 14px; min-width: 0; flex: 1 1 300px; }
 .rf-now-art-wrap { position: relative; flex: 0 0 74px; width: 74px; height: 74px; }
-.rf-now-left .rf-art { width: 74px; height: 74px; flex-basis: 74px; border-radius: 17px; font-size: 22px; box-shadow: 0 10px 24px rgba(0, 0, 0, 0.4), inset 0 0 0 2px rgba(255, 255, 255, 0.06); }
+.rf-now-left .rf-art { width: 74px; height: 74px; flex-basis: 74px; border-radius: 17px; font-size: 22px; box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45), inset 0 0 0 2px rgba(255, 255, 255, 0.08); }
 .rf-now-dot { position: absolute; bottom: -3px; right: -3px; width: 12px; height: 12px; border-radius: 50%; background: var(--ok); border: 2px solid #0b1019; box-shadow: 0 0 10px rgba(78, 230, 168, 0.6); }
 .rf-now-meta { min-width: 0; display: grid; gap: 4px; }
 .rf-now-label { font-size: 10px; letter-spacing: 0.17em; color: var(--cyan); font-weight: 700; }
-.rf-now-title { font-size: clamp(23px, 2.8vw, 36px); line-height: 1.08; font-weight: 850; letter-spacing: -0.03em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: min(64vw, 800px); background: var(--title-grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.rf-now-title { font-size: clamp(23px, 2.8vw, 38px); line-height: 1.06; font-weight: 850; letter-spacing: -0.03em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: min(64vw, 800px); background: linear-gradient(90deg, #f3f6ff, #b8c6ff 52%, #86e7ff); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 2px 14px rgba(0, 0, 0, 0.45)); }
 .rf-now-badges { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-.rf-now-badges .rf-badge { padding: 4px 9px; font-size: 11px; background: rgba(255, 255, 255, 0.08); border-color: rgba(255, 255, 255, 0.1); }
+.rf-now-badges .rf-badge { padding: 4px 9px; font-size: 11px; background: rgba(8, 12, 20, 0.62); border-color: rgba(255, 255, 255, 0.14); color: #e8eeff; }
 .rf-now-actions { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; justify-content: flex-end; }
-.rf-now-actions .rf-btn, .rf-now-record .rf-btn { min-height: 38px; padding: 7px 12px; font-size: 12px; background: rgba(10, 15, 25, 0.55); border-color: rgba(255, 255, 255, 0.12); }
-.rf-now-actions .rf-btn:hover, .rf-now-record .rf-btn:hover { background: rgba(124, 156, 255, 0.14); border-color: rgba(124, 156, 255, 0.45); }
+.rf-now-actions .rf-btn, .rf-now-record .rf-btn { min-height: 38px; padding: 7px 12px; font-size: 12px; background: rgba(8, 12, 20, 0.58); border-color: rgba(255, 255, 255, 0.14); }
+.rf-now-actions .rf-btn:hover, .rf-now-record .rf-btn:hover { background: rgba(124, 156, 255, 0.16); border-color: rgba(124, 156, 255, 0.5); }
 .rf-now-actions .rf-btn[aria-pressed="true"] { color: var(--warn); border-color: rgba(255, 197, 110, 0.45); }
 .rf-now-actions .rf-btn[aria-pressed="true"] svg path, .rf-audio-center [data-ac-fav][aria-pressed="true"] svg path { fill: currentColor; }
 .rf-now-actions .rf-btn svg, .rf-now-record .rf-btn svg { width: 15px; height: 15px; }
 .rf-now-record { display: flex; justify-content: center; margin-top: -2px; }
-.rf-now-record .rf-btn { min-height: 36px; padding: 6px 14px; border-radius: 999px; color: #dbe4f8; }
-.rf-now-record .rf-btn.is-recording { color: var(--bad); border-color: rgba(255, 107, 122, 0.5); background: rgba(255, 107, 122, 0.12); }
-.rf-visualizer { width: 100%; height: 150px; border-radius: 14px; border: 1px solid rgba(255, 255, 255, 0.08); background: #060911; overflow: hidden; }
-.rf-visualizer canvas { width: 100%; height: 100%; display: block; }
-.rf-now-footer { display: flex; align-items: center; justify-content: flex-end; gap: 6px; font-size: 11px; color: var(--muted); }
+.rf-now-record .rf-btn { min-height: 36px; padding: 6px 14px; border-radius: 999px; color: #e4ebff; }
+.rf-now-record .rf-btn.is-recording { color: var(--bad); border-color: rgba(255, 107, 122, 0.5); background: rgba(255, 107, 122, 0.14); }
+.rf-now-footer { display: flex; align-items: center; justify-content: flex-end; gap: 6px; font-size: 11px; color: #c7d2ea; margin-top: auto; }
 .rf-live-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); display: inline-block; box-shadow: 0 0 10px rgba(78, 230, 168, 0.8); }
 .rf-player-ui { position: fixed; left: 0; right: 0; bottom: 0; z-index: 80; min-height: var(--player-h); display: grid; grid-template-columns: minmax(0, 1.15fr) auto minmax(0, 0.85fr); align-items: center; gap: 12px; padding: 9px clamp(12px, 3vw, 28px) calc(9px + env(safe-area-inset-bottom, 0px)); background: #060910; border-top: 1px solid var(--line); }
 .rf-player-now { display: flex; align-items: center; gap: 10px; min-width: 0; }

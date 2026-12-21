@@ -22,6 +22,7 @@ import { initChat } from './cubes/cube-chat.js';
 import { initRouter } from './cubes/cube-router.js';
 import { initAudioCenter } from './cubes/cube-audio-center.js';
 import { initScrollButtons } from './cubes/cube-scroll-buttons.js';
+import { initViewFollow } from './cubes/cube-view-follow.js';
 
 function boot() {
   initNotifications();
@@ -43,6 +44,7 @@ function boot() {
   initChat();
   initAudioCenter();
   initScrollButtons();
+  initViewFollow();
   on('click', (event) => {
     const target = event.target.closest('[data-rf-action="search-open"]');
     if (target) { event.preventDefault(); emit('rf:open-search'); }

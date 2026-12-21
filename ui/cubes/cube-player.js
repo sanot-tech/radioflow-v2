@@ -54,6 +54,7 @@ function selectStation(station, { queue, autoplay = true, auto = false } = {}) {
   const list = Array.isArray(queue) && queue.length ? queue.slice(0, 60) : getState().queue;
   dispatch({ currentStation: station, queue: list, recent: addRecent(getState().recent, station), wasPlaying: autoplay });
   switching = true; el.src = streamUrl(station.stream); el.load();
+  if (!auto) emit('rf:view-follow', { selector: '#rf-now-playing' });
   if (autoplay) { ensureAudioGraph(el); playCurrent(); } else setPhase('paused');
 }
 function toggle() {

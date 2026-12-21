@@ -5,9 +5,11 @@
   const out = {};
   const audio = () => document.getElementById('rf-audio');
   const status = () => ($('#rf-now-status')?.textContent || '').trim();
-  const tone = { id: 'rf-test-tone', name: 'RadioFlow Test Tone', genre: 'Test', country: 'Local', bitrate: 128, image: '', tags: 'test tone', preset: 'flat', votes: 1, clicks: 1, stream: '/test/tone.wav' };
+  const tone = { id: 'rf-test-tone', name: 'RadioFlow Test Tone', genre: 'Test', country: 'Local', bitrate: 128, image: '/favicon.svg', tags: 'test tone', preset: 'flat', votes: 1, clicks: 1, stream: '/test/tone.wav' };
   const startTone = () => document.dispatchEvent(new CustomEvent('rf:play-station', { detail: { station: tone, queue: [tone] } }));
   const playing = (frames = 320) => waitFor(() => status() === 'Playing' && audio() && !audio().paused, frames);
+  const settleScroll = async () => { let prev = window.scrollY; let stable = 0; for (let i = 0; i < 240; i += 1) { await raf(); if (Math.abs(window.scrollY - prev) < 1) stable += 1; else stable = 0; prev = window.scrollY; if (stable >= 3 && i > 8) break; } };
+  const acEqFits = () => { const eq = $('[data-ac-eq]'); const sliders = eq ? Array.from(eq.querySelectorAll('.rf-eq-band input')) : []; const r = eq ? eq.getBoundingClientRect() : null; return Boolean(r && r.left >= -1 && r.right <= window.innerWidth + 1 && sliders.length === 10 && sliders.every((s) => { const x = s.getBoundingClientRect(); return x.height >= 20 && x.width >= 4; })); };
   if (mode === 'desktop') {
     startTone(); await playing(); await raf();
     const a = audio();
@@ -39,8 +41,16 @@
     const mainCanvas = $('#rf-visualizer canvas'); out.visualizerSized = Boolean(mainCanvas && mainCanvas.width > 100 && mainCanvas.height > 50);
     const eqBtn = $('#rf-now-actions button[aria-label="Open equalizer for this station"]');
     if (eqBtn && $('#rf-eq-panel')?.hidden !== false) { eqBtn.click(); await raf(); await raf(); }
+    if (eqBtn && $('#rf-now-actions button[aria-label="Open equalizer for this station"]')) { await settleScroll(); }
     out.eqOpen = Boolean($('#rf-eq-panel') && !$('#rf-eq-panel').hidden);
     out.eqStation = ($('[data-eq-station]')?.textContent || '').trim();
+    const eqRoot = $('#rf-eq-panel'); const cardEl = $('.rf-now-card'); const eqRect = eqRoot ? eqRoot.getBoundingClientRect() : null; const cardRect = cardEl ? cardEl.getBoundingClientRect() : null;
+    const eqSliders = eqRoot ? Array.from(eqRoot.querySelectorAll('.rf-eq-band input')).map((el) => el.getBoundingClientRect()) : [];
+    out.eqAutoScaleOk = Boolean(eqRect && cardRect && !eqRoot.hidden && eqSliders.length === 10 && eqSliders.every((r) => r.width > 6 && r.height > 30) && eqRect.left >= cardRect.left - 2 && eqRect.right <= cardRect.right + 2);
+    const visRect = $('#rf-visualizer')?.getBoundingClientRect(); const nowCardRect = $('.rf-now-card')?.getBoundingClientRect();
+    out.visualizerFillsCard = Boolean(visRect && nowCardRect && nowCardRect.height >= 250 && Math.abs(visRect.width - nowCardRect.width) <= 4 && Math.abs(visRect.height - nowCardRect.height) <= 4);
+    const pArt = $('.rf-player-now img'); await waitFor(() => !pArt || pArt.complete, 100);
+    out.playerArtwork = Boolean(pArt && pArt.complete && pArt.naturalWidth > 0);
     const vol = $('[data-volume]'); if (vol) { vol.value = '55'; vol.dispatchEvent(new Event('input', { bubbles: true })); }
     await raf(); out.volume = window.__radioflow.getState().volume;
     const chatBtn = $('.rf-tool[data-fixed-action="chat"]'); if (chatBtn) chatBtn.click(); await raf(); await raf();
@@ -52,6 +62,11 @@
     const replies = Array.from(document.querySelectorAll('.rf-msg[data-role="assistant"]'));
     out.lastAssistant = replies.length ? replies[replies.length - 1].textContent.slice(0, 160) : '';
     out.stationAfterChat = window.__radioflow.getState().currentStation ? window.__radioflow.getState().currentStation.id : null;
+    window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' }); await raf(); await raf();
+    document.dispatchEvent(new CustomEvent('rf:play-station', { detail: { station: tone, queue: [tone] } }));
+    await settleScroll(); await raf(); await raf();
+    const npRect = document.getElementById('rf-now-playing')?.getBoundingClientRect();
+    out.autoScrolledToPlayer = Boolean(npRect && npRect.top >= -2 && npRect.top < window.innerHeight * 0.65 && npRect.bottom > 60);
     const tilesBefore = document.querySelectorAll('#rf-grid .rf-tile').length;
     window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' });
     await raf(); await raf();
@@ -74,6 +89,8 @@
     out.genreDialogOpen = Boolean($('.rf-modal[data-modal="genres"]'));
     out.genreItems = document.querySelectorAll('.rf-modal-list .rf-modal-item').length;
     out.genreFirst = ($('.rf-modal-list .rf-modal-item span')?.textContent || '').trim();
+    out.dialogTitle = ($('.rf-modal[data-modal="genres"] .rf-modal-title')?.textContent || '').trim();
+    out.mixedKinds = new Set(Array.from(document.querySelectorAll('.rf-modal-list .rf-modal-item')).map((el) => el.dataset.kind)).size === 2;
   } else if (mode === 'mobile') {
     const menu = $('.rf-menu-btn'); if (menu) menu.click(); await raf(); await raf();
     out.menuOpen = $('#rf-header')?.dataset.menuOpen === 'true' && Boolean($('.rf-nav') && getComputedStyle($('.rf-nav')).display !== 'none');
@@ -81,12 +98,12 @@
     startTone(); await playing(); await raf();
     const center = $('[data-player="center"]'); if (center) center.click(); await raf(); await raf(); await raf();
     out.audioCenterOpen = Boolean($('.rf-audio-center') && !$('.rf-audio-center').hidden);
-    out.acTitle = ($('[data-ac-title]')?.textContent || '').trim();
+    out.acTitle = ($('[data-ac-title]')?.textContent || '').trim(); out.acEqFits = acEqFits();
   } else if (mode === 'car') {
     startTone(); await playing(); await raf();
     const center = $('[data-player="center"]'); if (center) center.click(); await raf(); await raf(); await raf();
     out.audioCenterOpen = Boolean($('.rf-audio-center') && !$('.rf-audio-center').hidden);
-    out.acTitle = ($('[data-ac-title]')?.textContent || '').trim();
+    out.acTitle = ($('[data-ac-title]')?.textContent || '').trim(); out.acEqFits = acEqFits();
   } else { out.mounted = Boolean($('[data-chat-input]')); }
   return out;
 })
