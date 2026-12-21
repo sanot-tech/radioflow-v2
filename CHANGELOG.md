@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 ### Changed
+- Initial home feed now starts at a random rank inside the popular (clickcount)
+  pool and fills a full 24+ station page even when HLS/playlist entries are
+  skipped; cursor-based `next_offset`/`has_more` keeps infinite scroll endless
+  with no gaps or duplicates.
 - Country labels hide a leading article ("The Netherlands" → "Netherlands",
   "The United States Of America" → "USA", "The United Kingdom…" → "UK") in
   the Countries panel, station cards, Now Playing, Audio Center and search.

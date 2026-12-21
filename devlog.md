@@ -141,11 +141,11 @@ RF_HOST=127.0.0.1 RF_PORT=8787 cargo run --release --bin radioflow-relay
 ```bash
 cargo fmt --all -- --check
 cargo clippy --offline --all-targets --all-features -- -D warnings
-cargo test --offline --all-targets        # 493 tests
+cargo test --offline --all-targets        # 496 tests
 cargo build --offline --features cdp --bin rf-cdp
 ./target/debug/rf-cdp --url http://127.0.0.1:8787 --out artifacts/screenshots
 ```
-Expected: 493 Rust tests pass; CDP prints `TOTAL checks=627 failed=0` for desktop,
+Expected: 496 Rust tests pass; CDP prints `TOTAL checks=691 failed=0` for desktop,
 tablet, mobile and car (local relay); screenshots and `report.json` update; guards verify
 passports, ≤100 lines, no timers and embedded files. See `aura.md`.
 
@@ -189,7 +189,7 @@ passports, ≤100 lines, no timers and embedded files. See `aura.md`.
   artwork-backed stylized cards and player backdrop, Record & Download row, all
   Radio Browser genres/countries, signed image proxy, genre normalization/empty
   results fix, event-driven reconnect on pause/end/error + offline/online
-  resume + auto-skip, car/phone/tablet layouts, 627 CDP checks.
+  resume + auto-skip, car/phone/tablet layouts, 691 CDP checks.
 - **Streaming reliability fix** — the global gzip middleware was compressing
   `audio/mpeg` streams, which buffered frames and produced microgaps; audio/image/
   tone routes now bypass compression. Relay follows up to 5 SSRF-checked redirects.

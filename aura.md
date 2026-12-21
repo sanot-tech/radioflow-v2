@@ -1,7 +1,7 @@
 # 🛡️ Aura Matrix — 2026-12-21 · v0.3.0
 
-Evidence: `cargo test --offline --all-targets` (493 tests, 19 binaries), `rf-cdp` local report
-(`artifacts/screenshots/report.json`, 627 checks / 0 failed, 4 devices), file guards and remote CDP audit.
+Evidence: `cargo test --offline --all-targets` (496 tests, 19 binaries), `rf-cdp` local report
+(`artifacts/screenshots/report.json`, 691 checks / 0 failed, 4 devices), file guards and remote CDP audit.
 
 ## Summary
 
@@ -12,7 +12,7 @@ Evidence: `cargo test --offline --all-targets` (493 tests, 19 binaries), `rf-cdp
 | Rust pumps | http router, health, stations/chat/taxonomy APIs, stream relay, image proxy, static manifest/UI, tone | 3+ | 2026-12-21 | ✅ |
 | Root composition | AppState wiring, health counters, API and CDP integration | 3+ | 2026-12-21 | ✅ |
 | UI core cubes | storage, state, events, format, api, router, fps, notifications, icons, categories | 3+ | 2026-12-21 | ✅ |
-| UI classic layout | header logo + made-by Sanot, 7-tool bar, centered All Stations, station cards with artwork background and compact actions, recent strip, scroll buttons, infinite scroll | CDP desktop/tablet/mobile/car | 3+ | 2026-12-21 | ✅ |
+| UI classic layout | header logo + made-by Sanot, 7-tool bar, centered All Stations with random popular start and cursor-based endless scroll (24+ tiles per page, no duplicates), station cards with artwork background and compact actions, recent strip, scroll buttons | CDP desktop/tablet/mobile/car | 3+ | 2026-12-21 | ✅ |
 | Unified audio cube | Now Playing + Equalizer in one block, station-only open, station name inside panel, full-bleed 10-column equalizer across the card width, artwork/visualizer backdrop, Record & Download lower row | CDP + UI contract + screenshots | 3+ | 2026-12-21 | ✅ |
 | Audio engine | native Web Audio: 10-band EQ, 16 presets, exciter, bass, maximizer; real FFT visualizer | CDP real tone playback | 3+ | 2026-12-21 | ✅ |
 | Visualizer | 8 styles (Blocks/Bars/Wave/Mirror/Rings/Dots/Spiral/Particles), 3 palettes, peaks, adaptive rAF | CDP mode cycle (8 modes) + contract tests | 3+ | 2026-12-21 | ✅ |
@@ -25,18 +25,18 @@ Evidence: `cargo test --offline --all-targets` (493 tests, 19 binaries), `rf-cdp
 | YouTube adapter (`extension/youtube/`) | MV3 manifest, native enhancer graph, local toggle persistence, SPA events, no timers; 17 contract tests | 3+ | 2026-12-21 | ✅ |
 | Guards | 300+ file invariants: passports/dates/purpose, ≤100 lines, no timers, no panics/unsafe, embedded UI exists | 3+ | 2026-12-21 | ✅ |
 | Stream delivery | relay follows up to 5 SSRF-checked redirects; gzip excluded from audio/image/tone so live frames are never buffered; HLS/playlist entries filtered out of stations | unit tests + live stream probes + CDP | 3+ | 2026-12-21 | ✅ |
-| Deployment | Vercel production on native Rust runtime Beta (`@vercel/rust`, Fluid compute, `fra1`, encrypted env) — remote CDP 627/627 passed; same binary on private VPS fallback (`radioflow-v2.service`) | remote | 2026-12-21 | ✅ |
+| Deployment | Vercel production on native Rust runtime Beta (`@vercel/rust`, Fluid compute, `fra1`, encrypted env) — remote CDP 691/691 passed; same binary on private VPS fallback (`radioflow-v2.service`) | remote | 2026-12-21 | ✅ |
 
 ## Totals (measured)
 
-- Rust tests: **493 passed** across 19 test binaries.
-- Native CDP checks: **627 / 627 passed, 0 failed**:
-  - desktop 1440×900: 167 checks
-  - tablet 820×1180: 157 checks
-  - mobile 390×844: 152 checks
-  - car 1024×600: 151 checks
+- Rust tests: **496 passed** across 19 test binaries.
+- Native CDP checks: **691 / 691 passed, 0 failed**:
+  - desktop 1440×900: 183 checks
+  - tablet 820×1180: 173 checks
+  - mobile 390×844: 168 checks
+  - car 1024×600: 167 checks
 - File guards: **300+** invariants, 0 failures.
 - Production timer calls: **0**; production panics/unsafe markers: **0**.
-- Complete UI weight: **49,514 B gzip** (~48.4 KiB); old live React UI ~186,400 B gzip (~3.8× heavier).
+- Complete UI weight: **49,926 B gzip** (~48.8 KiB); old live React UI ~186,400 B gzip (~3.7× heavier).
 - Recovery evidence: `pauseRecovered=true`, `toneReconnected=true`, `infiniteScrollLoaded=true`, `miniDockVisible=true`, `mirrorSplitOk=true` (49.7% hidden), `modeCycleOk=true`, Audio Center opens/persists, 8 visualizer modes.
 - Images: station artwork loaded via `/img/` proxy on every device.
