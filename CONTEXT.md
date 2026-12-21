@@ -24,8 +24,8 @@ optional server-side AI chat, and a lightweight YouTube enhancer extension.
 | `ui/cubes/` | UI cubes: player, queue, now-playing, station-tile, equalizer view/panel, Audio Center view/eq/canvas, visualizer + 5 extra modes + dock, select list/dialogs, chat, guide, dialogs, etc. |
 | `ui/main.js` | Composition root |
 | `extension/youtube/` | MV3 YouTube enhancer adapter (`audio.js`, `content.js`, `manifest.json`) |
-| `tests/` | 447 Rust tests: laws, API/static, guards, UI contract, taxonomy, CDP report, extension, tone |
-| `artifacts/screenshots/` | Device screenshots + `report.json` (676 checks, 4 devices) |
+| `tests/` | 463 Rust tests: laws, API/static, guards, UI contract, taxonomy, CDP report, extension, tone |
+| `artifacts/screenshots/` | Device screenshots + `report.json` (686 checks, 4 devices) |
 | `artifacts/vps-screenshots/` | Remote CDP audit of production VPS deployment |
 | `artifacts/vercel-screenshots/` | Remote CDP audit of Vercel container preview |
 | `docs/audit/` | Old-project audit, nuance registry, feature parity |

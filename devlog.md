@@ -119,7 +119,7 @@ RF_HOST=127.0.0.1 RF_PORT=8787 cargo run --release --bin radioflow-relay
 ```
 - Browse home cards; scroll down to load more automatically. Use the right-side
   two cube buttons (single click page, double click top/bottom).
-- Press Genres or Country for searchable complete lists from Radio Browser.
+- Press Genres or Country for two separate searchable panels (Genres / Countries) with complete Radio Browser lists; each panel has its own search and count.
 - Press Play on a card or Pause on the active card. The bottom bar controls
   playback, volume, mute and Audio Center.
 - When a station is active, the Now Playing cube appears with Favorite, Equalizer,
@@ -139,11 +139,11 @@ RF_HOST=127.0.0.1 RF_PORT=8787 cargo run --release --bin radioflow-relay
 ```bash
 cargo fmt --all -- --check
 cargo clippy --offline --all-targets --all-features -- -D warnings
-cargo test --offline --all-targets        # 447 tests
+cargo test --offline --all-targets        # 463 tests
 cargo build --offline --features cdp --bin rf-cdp
 ./target/debug/rf-cdp --url http://127.0.0.1:8787 --out artifacts/screenshots
 ```
-Expected: 447 Rust tests pass; CDP prints `TOTAL checks=681 failed=0` for desktop,
+Expected: 463 Rust tests pass; CDP prints `TOTAL checks=686 failed=0` for desktop,
 tablet, mobile and car (local relay); screenshots and `report.json` update; guards verify
 passports, ≤100 lines, no timers and embedded files. See `aura.md`.
 
@@ -186,4 +186,4 @@ passports, ≤100 lines, no timers and embedded files. See `aura.md`.
   artwork-backed stylized cards and player backdrop, Record & Download row, all
   Radio Browser genres/countries, signed image proxy, genre normalization/empty
   results fix, event-driven reconnect on pause/end/stall/error + offline/online
-  resume + auto-skip, car/phone/tablet layouts, 681 CDP checks.
+  resume + auto-skip, car/phone/tablet layouts, 686 CDP checks.

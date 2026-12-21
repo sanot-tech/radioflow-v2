@@ -73,5 +73,5 @@ Every old behavior found during the line-by-line pass gets a row. Status values:
 | N050 | Genre sometimes shows same radios | tag lowercase normalization; empty valid result returns empty instead of fallback; genre parsed lowercase | `cube-query.rs`, `cube-radio-browser*.rs` | API manual + unit tests |
 | N051 | Station images not visible | signed same-origin HTTPS image proxy with SSRF/redirect/size/content checks | `cube-image-proxy.rs`, `cube-station-view.rs` | CDP images loaded |
 | N052 | Radio stops with pause and no reconnect | old project audited; immediate event-driven reconnect on unexpected pause/end/stall/error + auto-skip + offline/online resume | `cube-player.js`, `cube-player-queue.js` | CDP pauseRecovered/toneReconnected |
-| N053 | Deploy to available server so local does not lag | production `radioflow-v2.service` on VPS port 8787, isolated user/limits; remote CDP 676/676 | deployment config | `artifacts/vps-screenshots/report.json` |
+| N053 | Deploy to available server so local does not lag | production `radioflow-v2.service` on VPS port 8787, isolated user/limits; remote CDP 686/686 | deployment config | `artifacts/vps-screenshots/report.json` |
 | N054 | Keep GitHub active and open project professionally | English professional compact README, screenshots refreshed, public repo, verified commit email | docs | manual/GitHub |

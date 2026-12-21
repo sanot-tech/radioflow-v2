@@ -1,6 +1,6 @@
 # ✅ Feature Parity Matrix (live reference → v2)
 
-All rows are implemented and covered by 447 Rust tests and 676 native CDP checks
+All rows are implemented and covered by 463 Rust tests and 686 native CDP checks
 (4 devices, 0 failed). Production VPS report: `artifacts/vps-screenshots/report.json`.
 
 | Feature | Reference source | v2 cube(s) | Verified by |
@@ -11,11 +11,11 @@ All rows are implemented and covered by 447 Rust tests and 676 native CDP checks
 | Stylized station cards with artwork background, top genre, top-right star, hover overlay, compact country/bitrate, Play pill | `StationCard.tsx` | `cube-station-tile.js`, `cube-tiles.css` | CDP tiles + images |
 | Endless scroll without Load More button | `InfiniteScrollTrigger.tsx` | `cube-home.js` observer + sentinel | CDP `infiniteScrollLoaded` |
 | Right-side up/down scroll cube buttons (double-click top/bottom) | `ScrollToButtons.tsx` | `cube-scroll-buttons.js`, layout CSS | CDP scroll buttons |
-| Genres dialog with search and all Radio Browser genres | old `GenreSelectionDialog` / Radio Browser tags | taxonomy API, `cube-select-dialogs.js`, `cube-select-list.js` | tablet CDP dialog + API tests |
-| Country dialog with search and all countries | `CountrySelectionDialog.tsx` / Radio Browser countries | taxonomy API, `cube-select-dialogs.js` | API tests + CDP |
+| Genres panel with independent search and all Radio Browser genres | old `GenreSelectionDialog` / Radio Browser tags | taxonomy API, `cube-select-dialogs.js`, `cube-select-list.js` | tablet CDP separate-panel checks + API tests |
+| Countries panel with independent search and all countries | `CountrySelectionDialog.tsx` / Radio Browser countries | taxonomy API, `cube-select-dialogs.js` | API tests + tablet CDP focused-panel check |
 | Station artwork visible | old images / `StationImagePlaceholder` | signed `img` proxy + gradient fallback | CDP `images loaded` on all devices |
 | Now Playing cube with artwork backdrop, gradient title, compact genre/country/bitrate badges, Record & Download lower row | `NowPlayingCard.tsx` | `cube-now-playing.js`, `cube-player.css`, `index.html` | desktop/mobile CDP + screenshots |
-| Equalizer integrated in the Now Playing cube, only with active station, station name inside | requested extension | `cube-eq-view.js`, `cube-eq-panel.js`, `cube-eq-panel` slot in index | CDP eqOpen/eqStation |
+| Huge full-bleed equalizer across Now Playing card background, only with active station, station name inside | requested extension | `cube-eq-view.js`, `cube-eq-panel.js`, `cube-eq-panel` slot in index, `cube-audio.css` | CDP eqOpen/eqStation + full-bleed checks |
 | Full-screen Audio Center with station title, large visualizer, controls, equalizer | requested extension | `cube-audio-center*.js`, `cube-center-canvas.js`, `cube-audio-center.css` | CDP desktop/mobile/car + reload |
 | Color-music visualizer, 8 styles, real FFT | real analyzer + requested 5 extra presets | `cube-visualizer*.js`, `cube-visualizer-extra.js` | CDP `modeCycleOk`, contract tests |
 | Mirror visualizer dock in player bar with split scroll transition | requested extension | `cube-visualizer-dock.js`, `cube-visualizer.js`, `cube-player-ui.js` | CDP dock visible/split 49.7%/hidden |

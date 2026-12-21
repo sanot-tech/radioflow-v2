@@ -1,5 +1,16 @@
 # Changelog
 
+## [Unreleased]
+### Changed
+- Now Playing equalizer is now a huge full-bleed 10-column fader bank across the
+  card background width, with compact controls underneath.
+- Genres and Countries open in one modal as two separate side-by-side panels with
+  independent search, counts and lists (the selected toolbar tool focuses its panel).
+- Fixed quick-toolbar spacing above the player card and moved toasts above the
+  bottom player so they do not cover the top controls or player header.
+- Slightly larger Audio Center bottom equalizer sliders on desktop/mobile/car.
+- Remote CDP audit timeout raised to 120 seconds for slow production hosts.
+
 ## [0.3.0] — 2026-12-21
 ### Added
 - Classic RadioFlow layout: gradient logo with made-by mark, header nav, seven-tool

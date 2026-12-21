@@ -1,13 +1,14 @@
 {
-  "checks": 676,
+  "checks": 686,
   "devices": [
     {
       "device": "desktop",
       "height": 900,
       "result": {
         "center": {
+          "acEqFits": true,
           "open": true,
-          "title": "SMOOTH JAZZ",
+          "title": "RadioFlow Test Tone",
           "visible": true
         },
         "checks": [
@@ -122,7 +123,7 @@
             "pass": true
           },
           {
-            "detail": "9/11",
+            "detail": "11/11",
             "name": "station images loaded",
             "pass": true
           },
@@ -372,31 +373,6 @@
             "pass": true
           },
           {
-            "detail": "SWR3",
-            "name": "tile name: SWR3",
-            "pass": true
-          },
-          {
-            "detail": "",
-            "name": "tile play: SWR3",
-            "pass": true
-          },
-          {
-            "detail": "",
-            "name": "tile favorite: SWR3",
-            "pass": true
-          },
-          {
-            "detail": "2",
-            "name": "tile badges: SWR3",
-            "pass": true
-          },
-          {
-            "detail": "320x218",
-            "name": "tile box: SWR3",
-            "pass": true
-          },
-          {
             "detail": "Hindi Gold Radio",
             "name": "tile name: Hindi Gold Radio",
             "pass": true
@@ -419,6 +395,31 @@
           {
             "detail": "320x218",
             "name": "tile box: Hindi Gold Radio",
+            "pass": true
+          },
+          {
+            "detail": "SWR3",
+            "name": "tile name: SWR3",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "tile play: SWR3",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "tile favorite: SWR3",
+            "pass": true
+          },
+          {
+            "detail": "2",
+            "name": "tile badges: SWR3",
+            "pass": true
+          },
+          {
+            "detail": "320x218",
+            "name": "tile box: SWR3",
             "pass": true
           },
           {
@@ -872,13 +873,28 @@
             "pass": true
           },
           {
+            "detail": "",
+            "name": "desktop equalizer huge full-width",
+            "pass": true
+          },
+          {
+            "detail": "16",
+            "name": "desktop quick toolbar gap above player",
+            "pass": true
+          },
+          {
             "detail": "Playing the best match from 8 stations I found.SMOOTH JAZZeasy listening · The United States Of…▶Smooth Jazz Loungejazz · Brazil▶IBIZA CHILLOUT LOUNGE Ambient D",
             "name": "desktop chat replies",
             "pass": true
           },
           {
-            "detail": "SMOOTH JAZZ",
+            "detail": "RadioFlow Test Tone",
             "name": "desktop audio center opens",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "desktop audio center equalizer fits",
             "pass": true
           },
           {
@@ -897,7 +913,7 @@
             "pass": true
           },
           {
-            "detail": "d28420a4-eccf-47a2-ace1-088c7e7cb7e0",
+            "detail": "rf-test-tone",
             "name": "desktop station restored",
             "pass": true
           },
@@ -915,8 +931,11 @@
             "fftSize": 1024,
             "ready": true
           },
+          "autoScrolledToPlayer": true,
           "chatMessages": 2,
           "chatOpen": true,
+          "eqAutoScaleOk": true,
+          "eqHugeFullWidth": true,
           "eqOpen": true,
           "eqStation": "RadioFlow Test Tone",
           "infiniteScrollLoaded": true,
@@ -929,9 +948,12 @@
           "modeCycleOk": true,
           "nowPlayingVisible": true,
           "pauseRecovered": true,
+          "playerArtwork": true,
           "playingPhase": "Playing",
           "stationAfterChat": "d28420a4-eccf-47a2-ace1-088c7e7cb7e0",
           "toneReconnected": true,
+          "toolbarPlayerGap": 16,
+          "visualizerFillsCard": true,
           "visualizerSized": true,
           "volume": 0.55
         },
@@ -962,7 +984,7 @@
           "restoredAudioCenter": true,
           "restoredChat": 2,
           "restoredDraft": true,
-          "restoredStation": "d28420a4-eccf-47a2-ace1-088c7e7cb7e0",
+          "restoredStation": "rf-test-tone",
           "restoredVolume": 0.55,
           "storageKeys": [
             "radioflow.v2.scroll",
@@ -1344,31 +1366,6 @@
             "pass": true
           },
           {
-            "detail": "SWR3",
-            "name": "tile name: SWR3",
-            "pass": true
-          },
-          {
-            "detail": "",
-            "name": "tile play: SWR3",
-            "pass": true
-          },
-          {
-            "detail": "",
-            "name": "tile favorite: SWR3",
-            "pass": true
-          },
-          {
-            "detail": "2",
-            "name": "tile badges: SWR3",
-            "pass": true
-          },
-          {
-            "detail": "320x218",
-            "name": "tile box: SWR3",
-            "pass": true
-          },
-          {
             "detail": "Hindi Gold Radio",
             "name": "tile name: Hindi Gold Radio",
             "pass": true
@@ -1391,6 +1388,31 @@
           {
             "detail": "320x218",
             "name": "tile box: Hindi Gold Radio",
+            "pass": true
+          },
+          {
+            "detail": "SWR3",
+            "name": "tile name: SWR3",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "tile play: SWR3",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "tile favorite: SWR3",
+            "pass": true
+          },
+          {
+            "detail": "2",
+            "name": "tile badges: SWR3",
+            "pass": true
+          },
+          {
+            "detail": "320x218",
+            "name": "tile box: SWR3",
             "pass": true
           },
           {
@@ -1805,19 +1827,52 @@
           },
           {
             "detail": "Pop",
-            "name": "tablet all genres loaded",
+            "name": "tablet genres loaded",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "tablet countries loaded",
             "pass": true
           },
           {
             "detail": "Pop",
             "name": "tablet genre name visible",
             "pass": true
+          },
+          {
+            "detail": "Genres,Countries",
+            "name": "tablet genres and countries are separate panels",
+            "pass": true
+          },
+          {
+            "detail": "Genres,Countries",
+            "name": "tablet separate panel headings",
+            "pass": true
+          },
+          {
+            "detail": "Genres & Countries",
+            "name": "tablet dialog title is Genres & Countries",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "tablet countries tool opens countries panel",
+            "pass": true
           }
         ],
         "extra": {
+          "countryDialogOpen": true,
+          "countryFocused": true,
+          "countryItems": 120,
+          "countryPanelOnlyCountries": true,
+          "dialogTitle": "Genres & Countries",
           "genreDialogOpen": true,
           "genreFirst": "Pop",
-          "genreItems": 120
+          "genreItems": 120,
+          "genrePanelOnlyGenres": true,
+          "panelHeadings": "Genres,Countries",
+          "separatePanels": true
         },
         "metrics": {
           "audio": {
@@ -2215,31 +2270,6 @@
             "pass": true
           },
           {
-            "detail": "SWR3",
-            "name": "tile name: SWR3",
-            "pass": true
-          },
-          {
-            "detail": "",
-            "name": "tile play: SWR3",
-            "pass": true
-          },
-          {
-            "detail": "",
-            "name": "tile favorite: SWR3",
-            "pass": true
-          },
-          {
-            "detail": "2",
-            "name": "tile badges: SWR3",
-            "pass": true
-          },
-          {
-            "detail": "360x196",
-            "name": "tile box: SWR3",
-            "pass": true
-          },
-          {
             "detail": "Hindi Gold Radio",
             "name": "tile name: Hindi Gold Radio",
             "pass": true
@@ -2262,6 +2292,31 @@
           {
             "detail": "360x196",
             "name": "tile box: Hindi Gold Radio",
+            "pass": true
+          },
+          {
+            "detail": "SWR3",
+            "name": "tile name: SWR3",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "tile play: SWR3",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "tile favorite: SWR3",
+            "pass": true
+          },
+          {
+            "detail": "2",
+            "name": "tile badges: SWR3",
+            "pass": true
+          },
+          {
+            "detail": "360x196",
+            "name": "tile box: SWR3",
             "pass": true
           },
           {
@@ -2683,9 +2738,15 @@
             "detail": "RadioFlow Test Tone",
             "name": "mobile station title in audio center",
             "pass": true
+          },
+          {
+            "detail": "",
+            "name": "mobile audio center equalizer fits",
+            "pass": true
           }
         ],
         "extra": {
+          "acEqFits": true,
           "acTitle": "RadioFlow Test Tone",
           "audioCenterOpen": true,
           "menuOpen": true
@@ -3086,31 +3147,6 @@
             "pass": true
           },
           {
-            "detail": "SWR3",
-            "name": "tile name: SWR3",
-            "pass": true
-          },
-          {
-            "detail": "",
-            "name": "tile play: SWR3",
-            "pass": true
-          },
-          {
-            "detail": "",
-            "name": "tile favorite: SWR3",
-            "pass": true
-          },
-          {
-            "detail": "2",
-            "name": "tile badges: SWR3",
-            "pass": true
-          },
-          {
-            "detail": "300x188",
-            "name": "tile box: SWR3",
-            "pass": true
-          },
-          {
             "detail": "Hindi Gold Radio",
             "name": "tile name: Hindi Gold Radio",
             "pass": true
@@ -3133,6 +3169,31 @@
           {
             "detail": "300x188",
             "name": "tile box: Hindi Gold Radio",
+            "pass": true
+          },
+          {
+            "detail": "SWR3",
+            "name": "tile name: SWR3",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "tile play: SWR3",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "tile favorite: SWR3",
+            "pass": true
+          },
+          {
+            "detail": "2",
+            "name": "tile badges: SWR3",
+            "pass": true
+          },
+          {
+            "detail": "300x188",
+            "name": "tile box: SWR3",
             "pass": true
           },
           {
@@ -3549,9 +3610,15 @@
             "detail": "RadioFlow Test Tone",
             "name": "car station title in audio center",
             "pass": true
+          },
+          {
+            "detail": "",
+            "name": "car audio center equalizer fits",
+            "pass": true
           }
         ],
         "extra": {
+          "acEqFits": true,
           "acTitle": "RadioFlow Test Tone",
           "audioCenterOpen": true
         },

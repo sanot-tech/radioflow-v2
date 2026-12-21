@@ -110,14 +110,14 @@ Verified on 2026-12-21:
 
 | Check | Result |
 | --- | --- |
-| Rust test suite | **447 passed** across 18 test binaries |
-| Native CDP audit | **681 checks passed, 0 failed** on desktop 1440×900, tablet 820×1180, mobile 390×844, car 1024×600 |
+| Rust test suite | **463 passed** across 18 test binaries |
+| Native CDP audit | **686 checks passed, 0 failed** on desktop 1440×900, tablet 820×1180, mobile 390×844, car 1024×600 |
 | File and architecture guards | **300+ invariants**: passports, dates, purpose, ≤100 lines, no timers, no panics/unsafe in production sources, embedded UI presence |
 | Playback recovery | Unexpected pause recovery, stream-end reconnect, offline/online resume, failed-station auto-skip, 8-mode visualizer cycle, infinite scroll, mirror dock split at 49.7% scroll, Audio Center open and reload persistence |
-| Frontend weight | **46,513 B gzip** complete UI (old live React bundle: ~186,400 B gzip, ~4.0× heavier) |
+| Frontend weight | **49,409 B gzip** complete UI (old live React bundle: ~186,400 B gzip, ~3.8× heavier) |
 | Security checks | signed relay/image tokens, SSRF and redirect validation, audio/image content-type allowlists, size limits, server-only AI key |
 
-The live VPS deployment was verified with the same CDP runner (676/676 checks, 0 failed); results are stored in `artifacts/vps-screenshots/`. The Vercel container preview uses the same build.
+The live VPS deployment and the Vercel container preview were verified with the same CDP runner (686/686 checks, 0 failed); results are stored in `artifacts/vps-screenshots/` and `artifacts/vercel-screenshots/`.
 
 ## Audit and design notes
 
