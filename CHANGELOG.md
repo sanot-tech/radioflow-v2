@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 ### Changed
+- Country labels hide a leading article ("The Netherlands" → "Netherlands",
+  "The United States Of America" → "USA", "The United Kingdom…" → "UK") in
+  the Countries panel, station cards, Now Playing, Audio Center and search.
+  Routing and filters keep the real Radio Browser country value.
 - Stream relay no longer gzip-compresses live audio, images or the test tone —
   gzip framing buffered radio frames and caused audible microgaps.
 - Relay follows up to 5 redirects, re-validating every hop for SSRF, so stations

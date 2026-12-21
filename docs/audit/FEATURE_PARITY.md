@@ -1,6 +1,6 @@
 # ✅ Feature Parity Matrix (live reference → v2)
 
-All rows are implemented and covered by 492 Rust tests and 626 native CDP checks
+All rows are implemented and covered by 493 Rust tests and 627 native CDP checks
 (4 devices, 0 failed). Production Vercel report: `artifacts/vercel-screenshots/report.json`.
 
 | Feature | Reference source | v2 cube(s) | Verified by |
@@ -12,6 +12,7 @@ All rows are implemented and covered by 492 Rust tests and 626 native CDP checks
 | Endless scroll without Load More button | `InfiniteScrollTrigger.tsx` | `cube-home.js` observer + sentinel | CDP `infiniteScrollLoaded` |
 | Right-side up/down scroll cube buttons (double-click top/bottom) | `ScrollToButtons.tsx` | `cube-scroll-buttons.js`, layout CSS | CDP scroll buttons |
 | Genres panel with independent search and all Radio Browser genres | old `GenreSelectionDialog` / Radio Browser tags | taxonomy API, `cube-select-dialogs.js`, `cube-select-list.js` | tablet CDP separate-panel checks + API tests |
+| Country names shown without leading "The" (routing keeps the real Radio Browser value) | requested polish | `cube-format.js` (`stripLeadingThe`, `shortenCountryName`), `cube-select-list.js` | tablet CDP `countryNamesNoThe` + UI contract |
 | Countries panel with independent search and all countries | `CountrySelectionDialog.tsx` / Radio Browser countries | taxonomy API, `cube-select-dialogs.js` | API tests + tablet CDP focused-panel check |
 | Station artwork visible | old images / `StationImagePlaceholder` | signed `img` proxy + gradient fallback | CDP `images loaded` on all devices |
 | Now Playing cube with artwork backdrop, gradient title, compact genre/country/bitrate badges, Record & Download lower row | `NowPlayingCard.tsx` | `cube-now-playing.js`, `cube-player.css`, `index.html` | desktop/mobile CDP + screenshots |
