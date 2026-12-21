@@ -3,6 +3,7 @@
   const waitFor = async (pred, frames = 500) => { for (let i = 0; i < frames; i += 1) { if (pred()) return true; await raf(); } return Boolean(pred()); };
   const $ = (s) => document.querySelector(s);
   const out = {};
+  await waitFor(() => Boolean(window.__radioflow), 1800);
   const audio = () => document.getElementById('rf-audio');
   const status = () => ($('#rf-now-status')?.textContent || '').trim();
   const tone = { id: 'rf-test-tone', name: 'RadioFlow Test Tone', genre: 'Test', country: 'Local', bitrate: 128, image: '/favicon.svg', tags: 'test tone', preset: 'flat', votes: 1, clicks: 1, stream: '/test/tone.wav' };

@@ -2,7 +2,7 @@
 name = "radioflow"
 version = "0.3.0"
 edition = "2024"
-rust-version = "1.99"
+rust-version = "1.92"
 license = "MIT"
 authors = ["Sanot <sanot-tech>"]
 description = "RadioFlow v2: event-driven radio player with real-time audio enhancer and AI chat"
