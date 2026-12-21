@@ -1,7 +1,7 @@
 /* 🧊 CUBE: select-list | 📅 2026-12-21 | 🎯 endless filtered cube list for separate genre/country panels; observer-driven chunks */
-import { capitalizeWords, safeText } from './cube-format.js';
+import { capitalizeWords, safeText, stripLeadingThe } from './cube-format.js';
 const CHUNK = 120;
-function displayName(name) { return capitalizeWords(safeText(name, 60)); }
+function displayName(item) { const base = item.kind === 'country' ? stripLeadingThe(item.name) : item.name; return capitalizeWords(safeText(base, 60)); }
 function metaText(item) {
   const kind = item.kind === 'country' ? 'Country' : item.kind === 'genre' ? 'Genre' : '';
   const count = item.count ? Number(item.count).toLocaleString() : '';
@@ -17,7 +17,7 @@ export function createIncrementalList(listEl, onPick) {
     for (let i = shown; i < end; i += 1) {
       const item = filtered[i];
       const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'rf-modal-item'; btn.dataset.kind = item.kind || 'genre';
-      const name = document.createElement('span'); name.textContent = displayName(item.name);
+      const name = document.createElement('span'); name.textContent = displayName(item);
       const meta = document.createElement('small'); meta.textContent = metaText(item);
       btn.append(name, meta); btn.addEventListener('click', () => onPick(item)); frag.appendChild(btn);
     }

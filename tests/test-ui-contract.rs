@@ -6,6 +6,7 @@ const BASE: &str = include_str!("../ui/styles/cube-base.css");
 const TOKENS: &str = include_str!("../ui/styles/cube-tokens.css");
 const HEADER_CSS: &str = include_str!("../ui/styles/cube-header.css");
 const PLAYER_CSS: &str = include_str!("../ui/styles/cube-player.css");
+const FORMAT: &str = include_str!("../ui/cubes/cube-format.js");
 const CAR_CSS: &str = include_str!("../ui/styles/cube-car.css");
 const CENTER_CSS: &str = include_str!("../ui/styles/cube-audio-center.css");
 const STORAGE: &str = include_str!("../ui/cubes/cube-storage.js");
@@ -398,4 +399,13 @@ t!(first_load_gzip_budget, {
     child.stdin.take().unwrap().write_all(data.as_bytes()).unwrap();
     let out = child.wait_with_output().unwrap();
     assert!(out.stdout.len() <= 56 * 1024, "first load gzip {} exceeds 56 KiB", out.stdout.len());
+});
+
+t!(country_names_hide_leading_the, {
+    assert!(FORMAT.contains("export function stripLeadingThe"));
+    assert!(FORMAT.contains("replace(/^the\\s+/i"));
+    assert!(FORMAT.contains("'united states of america': 'USA'"));
+    assert!(FORMAT.contains("'united kingdom of great britain and northern ireland': 'UK'"));
+    assert!(SELECT_LIST.contains("item.kind === 'country' ? stripLeadingThe(item.name) : item.name"));
+    assert!(SELECT_LIST.contains("displayName(item)"));
 });

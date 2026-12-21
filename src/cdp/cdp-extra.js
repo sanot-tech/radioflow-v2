@@ -106,6 +106,9 @@
     $('.rf-tool[data-fixed-action="countries"]')?.click(); await raf(); await raf();
     out.countryDialogOpen = Boolean($('.rf-modal[data-modal="countries"]'));
     out.countryFocused = Boolean(document.activeElement && document.activeElement.closest('.rf-select-panel[data-panel="country"]'));
+    const cNames = cItems.map((el) => (el.querySelector('span')?.textContent || '').trim());
+    out.countryFirst = cNames[0] || '';
+    out.countryNamesNoThe = cNames.length > 0 && cNames.every((name) => !/^the\s/i.test(name));
     $('.rf-modal .rf-modal-close')?.click(); await raf();
     $('.rf-tool[data-fixed-action="genres"]')?.click(); await raf(); await raf();
   } else if (mode === 'mobile') {

@@ -41,6 +41,7 @@ pub fn add_device_checks(result: &mut serde_json::Value, name: &str, extra: &ser
         add_check(result, "tablet separate panel headings", text(extra, "panelHeadings") == "Genres,Countries", text(extra, "panelHeadings"));
         add_check(result, "tablet dialog title is Genres & Countries", text(extra, "dialogTitle") == "Genres & Countries", text(extra, "dialogTitle"));
         add_check(result, "tablet countries tool opens countries panel", bool_of(extra, "countryDialogOpen") && bool_of(extra, "countryFocused"), "");
+        add_check(result, "tablet country names hide leading The", bool_of(extra, "countryNamesNoThe"), text(extra, "countryFirst"));
     } else if name == "mobile" {
         add_check(result, "mobile menu opens", extra.get("menuOpen").and_then(serde_json::Value::as_bool) == Some(true), "");
         add_check(result, "mobile audio center opens", extra.get("audioCenterOpen").and_then(serde_json::Value::as_bool) == Some(true), "");

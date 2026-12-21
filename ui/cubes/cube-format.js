@@ -6,10 +6,21 @@ export function cleanStationName(raw = '') {
   return cleaned.replace(/(^|[\s\-])(\p{L})/gu, (m, a, b) => a + b.toUpperCase());
 }
 
+const COUNTRY_SHORT = {
+  'united states': 'USA', 'united states of america': 'USA', 'united kingdom': 'UK',
+  'united kingdom of great britain and northern ireland': 'UK', 'russian federation': 'Russia',
+  'czech republic': 'Czechia', 'south korea': 'Korea', 'korea, republic of': 'Korea',
+};
+
+/** Country labels read better without a leading article: "The Netherlands" -> "Netherlands". */
+export function stripLeadingThe(name = '') {
+  return String(name ?? '').trim().replace(/^the\s+/i, '').trim();
+}
+
 export function shortenCountryName(name = '') {
-  const map = { 'United States': 'USA', 'United Kingdom': 'UK', 'Russian Federation': 'Russia', 'Czech Republic': 'Czechia', 'South Korea': 'Korea' };
-  const clean = String(name || 'Unknown').trim();
-  if (map[clean]) return map[clean];
+  const clean = stripLeadingThe(name) || 'Unknown';
+  const mapped = COUNTRY_SHORT[clean.toLowerCase()];
+  if (mapped) return mapped;
   return clean.length > 22 ? `${clean.slice(0, 20)}…` : clean;
 }
 

@@ -160,3 +160,9 @@ t!(mobile_audio_center_eq_fits, {
 t!(car_audio_center_eq_fits, {
     assert_eq!(device("car")["extra"]["acEqFits"], true);
 });
+
+t!(tablet_country_names_hide_leading_the, {
+    assert_eq!(device("tablet")["extra"]["countryNamesNoThe"], true);
+    assert!(!device("tablet")["extra"]["countryFirst"].as_str().unwrap_or("").to_ascii_lowercase().starts_with("the "));
+    assert!(!device("tablet")["extra"]["countryFirst"].as_str().unwrap_or("").is_empty());
+});
