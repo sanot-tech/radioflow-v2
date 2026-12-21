@@ -7,6 +7,7 @@ const TOKENS: &str = include_str!("../ui/styles/cube-tokens.css");
 const HEADER_CSS: &str = include_str!("../ui/styles/cube-header.css");
 const PLAYER_CSS: &str = include_str!("../ui/styles/cube-player.css");
 const FORMAT: &str = include_str!("../ui/cubes/cube-format.js");
+const HOME_PAGER: &str = include_str!("../ui/cubes/cube-home-pager.js");
 const CAR_CSS: &str = include_str!("../ui/styles/cube-car.css");
 const CENTER_CSS: &str = include_str!("../ui/styles/cube-audio-center.css");
 const STORAGE: &str = include_str!("../ui/cubes/cube-storage.js");
@@ -139,7 +140,8 @@ t!(home_endless_scroll_observer, {
     assert!(HOME.contains("IntersectionObserver"));
     assert!(HOME.contains("rootMargin: '600px 0px'"));
     assert!(HOME.contains("load(true)"));
-    assert!(HOME.contains("lastBatch >= LIMIT"));
+    assert!(HOME.contains("hasMore && !loading"));
+    assert!(!HOME.contains("lastBatch"));
     assert!(!HOME.contains("setTimeout"));
     assert!(!HOME.contains("search"));
 });
@@ -408,4 +410,18 @@ t!(country_names_hide_leading_the, {
     assert!(FORMAT.contains("'united kingdom of great britain and northern ireland': 'UK'"));
     assert!(SELECT_LIST.contains("item.kind === 'country' ? stripLeadingThe(item.name) : item.name"));
     assert!(SELECT_LIST.contains("displayName(item)"));
+});
+
+t!(home_endless_random_popular_paging, {
+    assert!(HOME_PAGER.contains("export const PAGE_SIZE = 24"));
+    assert!(HOME_PAGER.contains("POPULAR_SPAN = 4000"));
+    assert!(HOME_PAGER.contains("randomPopularOffset"));
+    assert!(HOME_PAGER.contains("next_offset"));
+    assert!(HOME_PAGER.contains("has_more !== false"));
+    assert!(HOME.contains("randomPopularOffset()"));
+    assert!(HOME.contains("nextOffset = meta.nextOffset"));
+    assert!(HOME.contains("if (hasMore) watchSentinel()"));
+    assert!(HOME.contains("mergeStations(items, batch)"));
+    assert!(HOME.contains("state.stationsCache.items"));
+    assert!(!HOME.contains("fetched.has"));
 });

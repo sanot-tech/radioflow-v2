@@ -166,3 +166,8 @@ t!(tablet_country_names_hide_leading_the, {
     assert!(!device("tablet")["extra"]["countryFirst"].as_str().unwrap_or("").to_ascii_lowercase().starts_with("the "));
     assert!(!device("tablet")["extra"]["countryFirst"].as_str().unwrap_or("").is_empty());
 });
+
+t!(desktop_infinite_scroll_loads_more, {
+    assert_eq!(device("desktop")["extra"]["infiniteScrollLoaded"], true);
+    assert!(device("desktop")["metrics"]["tiles"].as_u64().unwrap_or(0) >= 24);
+});

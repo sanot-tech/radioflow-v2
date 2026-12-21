@@ -1,4 +1,4 @@
-/* 🧊 CUBE: home | 📅 2026-12-21 | 🎯 explorer controller: classic layout, cached API, endless scroll via events */
+/* 🧊 CUBE: home | 📅 2026-12-21 | 🎯 explorer controller: random popular home, cursor paging, endless scroll via events */
 import { getState, dispatch, subscribe } from './cube-state.js';
 import { on, emit } from './cube-events.js';
 import { getStations } from './cube-api.js';
@@ -6,21 +6,21 @@ import { parseRoute } from './cube-home-route.js';
 import { buildShell, paintChips, paintGrid } from './cube-home-view.js';
 import { renderRecentStrip } from './cube-recent.js';
 import { renderFavoritesPage } from './cube-favorites.js';
-const LIMIT = 24;
+import { baseQuery, cacheKey, isRandomHome, mergeStations, randomPopularOffset, readPageMeta } from './cube-home-pager.js';
+
 const el = { root: null, title: null, chips: null, recent: null, grid: null, sentinel: null };
-let route = null; let items = []; let lastBatch = 0; let loading = false; let error = '';
-let abort = null; let fetched = new Set(); let gridSig = ''; let observer = null;
-function baseQuery() {
-  return { tag: route.tag || undefined, country: route.country || undefined, mode: route.mode !== 'default' ? route.mode : undefined, limit: LIMIT };
-}
-const cacheKey = () => JSON.stringify(baseQuery());
-function paintSentinel() { if (el.sentinel) el.sentinel.hidden = !(route && route.kind === 'home' && lastBatch >= LIMIT && !loading); }
+let route = null; let items = []; let loading = false; let error = '';
+let abort = null; let gridSig = ''; let observer = null;
+let nextOffset = 0; let hasMore = true;
+
+const queryFor = (offset) => ({ ...baseQuery(route), offset });
+function paintSentinel() { if (el.sentinel) el.sentinel.hidden = !(route && route.kind === 'home' && hasMore && !loading); }
 function paintAll() {
   const state = getState();
   paintChips(el.chips, route, state, { navigate: (path) => emit('rf:navigate', { path }) });
   if (el.recent) renderRecentStrip(el.recent, state);
   paintSentinel();
-  const sig = state.route + '|' + cacheKey() + '|' + items.map((s) => s.id).join(',') + '|' + (state.currentStation ? state.currentStation.id : '') + '|' + state.favorites.map((s) => s.id).join(',');
+  const sig = state.route + '|' + cacheKey(baseQuery(route)) + '|' + items.map((s) => s.id).join(',') + '|' + (state.currentStation ? state.currentStation.id : '') + '|' + state.favorites.map((s) => s.id).join(',');
   if (sig !== gridSig) { paintGrid(el.grid, { items, loading, error, onRetry: () => load(false) }); gridSig = sig; }
 }
 function closeObserver() { if (observer) { observer.disconnect(); observer = null; } }
@@ -31,27 +31,23 @@ function watchSentinel() {
   observer.observe(el.sentinel);
 }
 async function load(append) {
-  if (!route || route.kind !== 'home') return;
-  if (append && (loading || lastBatch < LIMIT)) return;
-  const key = cacheKey();
-  if (!append) {
-    const state = getState();
-    items = state.stationsCache && state.stationsCache.key === key && Array.isArray(state.stationsCache.items) ? state.stationsCache.items : [];
-    lastBatch = items.length >= LIMIT ? LIMIT : items.length;
-    error = '';
-    if (fetched.has(key)) { loading = false; paintAll(); return; }
-    loading = true; paintAll();
-  } else { loading = true; paintSentinel(); }
+  if (!route || route.kind !== 'home' || loading || (append && !hasMore)) return;
+  const offset = append ? nextOffset : route.startOffset;
+  const key = cacheKey(baseQuery(route));
+  if (!append) { items = []; error = ''; nextOffset = offset; hasMore = true; }
+  loading = true; paintAll();
   if (abort) abort.abort();
   const controller = new AbortController(); abort = controller;
   try {
-    const data = await getStations({ ...baseQuery(), offset: append ? items.length : 0 }, controller.signal);
-    if (controller !== abort || cacheKey() !== key) return;
+    const data = await getStations(queryFor(offset), controller.signal);
+    if (controller !== abort || route === null) return;
     const batch = data.stations || [];
-    items = append ? [...items, ...batch] : batch;
-    lastBatch = batch.length; loading = false; error = ''; fetched.add(key);
-    if (cacheKey() === key) dispatch({ stationsCache: { key, items, offset: items.length } });
+    items = append ? mergeStations(items, batch) : mergeStations([], batch);
+    const meta = readPageMeta(data, offset, batch.length);
+    nextOffset = meta.nextOffset; hasMore = meta.hasMore; loading = false; error = '';
+    dispatch({ stationsCache: { key, items, offset: nextOffset, nextOffset, hasMore } });
     paintAll();
+    if (hasMore) watchSentinel();
   } catch (err) {
     if ((err && err.name === 'AbortError') || controller !== abort) return;
     loading = false; error = err.message || 'network error';
@@ -61,7 +57,8 @@ async function load(append) {
 }
 function renderRoute(path) {
   if (!el.root) return;
-  route = parseRoute(path); items = []; lastBatch = 0; loading = false; error = ''; gridSig = '';
+  route = parseRoute(path); items = []; loading = false; error = ''; gridSig = ''; hasMore = true;
+  route.startOffset = isRandomHome(route) ? randomPopularOffset() : 0; nextOffset = route.startOffset;
   if (abort) { abort.abort(); abort = null; }
   closeObserver();
   if (route.kind === 'favorites') { renderFavoritesPage(el.root, getState()); return; }

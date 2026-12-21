@@ -9,6 +9,8 @@ pub mod cube_ai_gateway_parse;
 pub mod cube_radio_browser;
 #[path = "cube-radio-browser-fetch.rs"]
 pub mod cube_radio_browser_fetch;
+#[path = "cube-radio-browser-page.rs"]
+pub mod cube_radio_browser_page;
 #[path = "cube-radio-browser-parse.rs"]
 pub mod cube_radio_browser_parse;
 #[path = "cube-station-view.rs"]

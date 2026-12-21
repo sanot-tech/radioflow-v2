@@ -52,6 +52,7 @@
   add('header is sticky', q('#rf-header') ? getComputedStyle(q('#rf-header')).position === 'sticky' : false);
   add('logo is link home', Boolean(q('a.rf-logo')) && q('a.rf-logo').getAttribute('data-link') === '/');
   add('tiles count >= 1', tiles.length >= 1, tiles.length);
+  add('first page has 24+ tiles', tiles.length >= 24, tiles.length);
   const interactive = qa('button, a[href], input, select, textarea').filter(vis);
   let unnamed = 0;
   for (const el of interactive) { const name = el.getAttribute('aria-label') || el.getAttribute('title') || clean(el.textContent) || el.getAttribute('placeholder') || ''; if (!name) unnamed += 1; }
