@@ -1,5 +1,5 @@
 {
-  "checks": 626,
+  "checks": 627,
   "devices": [
     {
       "device": "desktop",
@@ -123,7 +123,7 @@
             "pass": true
           },
           {
-            "detail": "10/11",
+            "detail": "8/11",
             "name": "station images loaded",
             "pass": true
           },
@@ -623,31 +623,6 @@
             "pass": true
           },
           {
-            "detail": "Rai Radio",
-            "name": "tile name: Rai Radio",
-            "pass": true
-          },
-          {
-            "detail": "",
-            "name": "tile play: Rai Radio",
-            "pass": true
-          },
-          {
-            "detail": "",
-            "name": "tile favorite: Rai Radio",
-            "pass": true
-          },
-          {
-            "detail": "2",
-            "name": "tile badges: Rai Radio",
-            "pass": true
-          },
-          {
-            "detail": "320x218",
-            "name": "tile box: Rai Radio",
-            "pass": true
-          },
-          {
             "detail": "France Inter",
             "name": "tile name: France Inter",
             "pass": true
@@ -670,6 +645,31 @@
           {
             "detail": "320x218",
             "name": "tile box: France Inter",
+            "pass": true
+          },
+          {
+            "detail": "Rai Radio",
+            "name": "tile name: Rai Radio",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "tile play: Rai Radio",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "tile favorite: Rai Radio",
+            "pass": true
+          },
+          {
+            "detail": "2",
+            "name": "tile badges: Rai Radio",
+            "pass": true
+          },
+          {
+            "detail": "320x218",
+            "name": "tile box: Rai Radio",
             "pass": true
           },
           {
@@ -808,7 +808,7 @@
             "pass": true
           },
           {
-            "detail": "Playing the best match from 8 stations I found.SMOOTH JAZZeasy listening · The United States Of…▶Smooth Jazz Loungejazz · Brazil▶IBIZA CHILLOUT LOUNGE Ambient D",
+            "detail": "Playing the best match from 8 stations I found.SMOOTH JAZZeasy listening · USA▶Smooth Jazz Loungejazz · Brazil▶IBIZA CHILLOUT LOUNGE Ambient Deep House Balearic",
             "name": "desktop chat replies",
             "pass": true
           },
@@ -864,7 +864,7 @@
           "eqOpen": true,
           "eqStation": "RadioFlow Test Tone",
           "infiniteScrollLoaded": false,
-          "lastAssistant": "Playing the best match from 8 stations I found.SMOOTH JAZZeasy listening · The United States Of…▶Smooth Jazz Loungejazz · Brazil▶IBIZA CHILLOUT LOUNGE Ambient D",
+          "lastAssistant": "Playing the best match from 8 stations I found.SMOOTH JAZZeasy listening · USA▶Smooth Jazz Loungejazz · Brazil▶IBIZA CHILLOUT LOUNGE Ambient Deep House Balearic",
           "miniDockClip": "0.0%",
           "miniDockVisible": true,
           "miniHiddenAtTop": true,
@@ -1041,7 +1041,7 @@
             "pass": true
           },
           {
-            "detail": "4/7",
+            "detail": "6/7",
             "name": "station images loaded",
             "pass": true
           },
@@ -1541,31 +1541,6 @@
             "pass": true
           },
           {
-            "detail": "Rai Radio",
-            "name": "tile name: Rai Radio",
-            "pass": true
-          },
-          {
-            "detail": "",
-            "name": "tile play: Rai Radio",
-            "pass": true
-          },
-          {
-            "detail": "",
-            "name": "tile favorite: Rai Radio",
-            "pass": true
-          },
-          {
-            "detail": "2",
-            "name": "tile badges: Rai Radio",
-            "pass": true
-          },
-          {
-            "detail": "320x218",
-            "name": "tile box: Rai Radio",
-            "pass": true
-          },
-          {
             "detail": "France Inter",
             "name": "tile name: France Inter",
             "pass": true
@@ -1588,6 +1563,31 @@
           {
             "detail": "320x218",
             "name": "tile box: France Inter",
+            "pass": true
+          },
+          {
+            "detail": "Rai Radio",
+            "name": "tile name: Rai Radio",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "tile play: Rai Radio",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "tile favorite: Rai Radio",
+            "pass": true
+          },
+          {
+            "detail": "2",
+            "name": "tile badges: Rai Radio",
+            "pass": true
+          },
+          {
+            "detail": "320x218",
+            "name": "tile box: Rai Radio",
             "pass": true
           },
           {
@@ -1709,12 +1709,19 @@
             "detail": "",
             "name": "tablet countries tool opens countries panel",
             "pass": true
+          },
+          {
+            "detail": "United States Of America",
+            "name": "tablet country names hide leading The",
+            "pass": true
           }
         ],
         "extra": {
           "countryDialogOpen": true,
+          "countryFirst": "United States Of America",
           "countryFocused": true,
           "countryItems": 120,
+          "countryNamesNoThe": true,
           "countryPanelOnlyCountries": true,
           "dialogTitle": "Genres & Countries",
           "genreDialogOpen": true,
@@ -2370,31 +2377,6 @@
             "pass": true
           },
           {
-            "detail": "Rai Radio",
-            "name": "tile name: Rai Radio",
-            "pass": true
-          },
-          {
-            "detail": "",
-            "name": "tile play: Rai Radio",
-            "pass": true
-          },
-          {
-            "detail": "",
-            "name": "tile favorite: Rai Radio",
-            "pass": true
-          },
-          {
-            "detail": "2",
-            "name": "tile badges: Rai Radio",
-            "pass": true
-          },
-          {
-            "detail": "360x196",
-            "name": "tile box: Rai Radio",
-            "pass": true
-          },
-          {
             "detail": "France Inter",
             "name": "tile name: France Inter",
             "pass": true
@@ -2417,6 +2399,31 @@
           {
             "detail": "360x196",
             "name": "tile box: France Inter",
+            "pass": true
+          },
+          {
+            "detail": "Rai Radio",
+            "name": "tile name: Rai Radio",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "tile play: Rai Radio",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "tile favorite: Rai Radio",
+            "pass": true
+          },
+          {
+            "detail": "2",
+            "name": "tile badges: Rai Radio",
+            "pass": true
+          },
+          {
+            "detail": "360x196",
+            "name": "tile box: Rai Radio",
             "pass": true
           },
           {
@@ -3067,7 +3074,7 @@
             "pass": true
           },
           {
-            "detail": "300x199",
+            "detail": "300x188",
             "name": "tile box: Nostalgie HQ",
             "pass": true
           },
@@ -3092,7 +3099,7 @@
             "pass": true
           },
           {
-            "detail": "300x199",
+            "detail": "300x188",
             "name": "tile box: Heart 80s",
             "pass": true
           },
@@ -3117,7 +3124,7 @@
             "pass": true
           },
           {
-            "detail": "300x199",
+            "detail": "300x188",
             "name": "tile box: Bollywood Gaane Purane",
             "pass": true
           },
@@ -3142,7 +3149,7 @@
             "pass": true
           },
           {
-            "detail": "300x199",
+            "detail": "300x197",
             "name": "tile box: BBC World Service",
             "pass": true
           },
@@ -3167,33 +3174,8 @@
             "pass": true
           },
           {
-            "detail": "300x199",
+            "detail": "300x197",
             "name": "tile box: Deutschlandfunk DLF MP3 128k",
-            "pass": true
-          },
-          {
-            "detail": "Rai Radio",
-            "name": "tile name: Rai Radio",
-            "pass": true
-          },
-          {
-            "detail": "",
-            "name": "tile play: Rai Radio",
-            "pass": true
-          },
-          {
-            "detail": "",
-            "name": "tile favorite: Rai Radio",
-            "pass": true
-          },
-          {
-            "detail": "2",
-            "name": "tile badges: Rai Radio",
-            "pass": true
-          },
-          {
-            "detail": "300x199",
-            "name": "tile box: Rai Radio",
             "pass": true
           },
           {
@@ -3217,8 +3199,33 @@
             "pass": true
           },
           {
-            "detail": "300x188",
+            "detail": "300x197",
             "name": "tile box: France Inter",
+            "pass": true
+          },
+          {
+            "detail": "Rai Radio",
+            "name": "tile name: Rai Radio",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "tile play: Rai Radio",
+            "pass": true
+          },
+          {
+            "detail": "",
+            "name": "tile favorite: Rai Radio",
+            "pass": true
+          },
+          {
+            "detail": "2",
+            "name": "tile badges: Rai Radio",
+            "pass": true
+          },
+          {
+            "detail": "300x188",
+            "name": "tile box: Rai Radio",
             "pass": true
           },
           {
