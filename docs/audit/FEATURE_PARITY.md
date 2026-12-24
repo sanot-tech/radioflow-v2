@@ -1,6 +1,6 @@
 # ✅ Feature Parity Matrix (live reference → v2)
 
-All rows are implemented and covered by 496 Rust tests and 691 native CDP checks
+All rows are implemented and covered by 497 Rust tests and 692 native CDP checks
 (4 devices, 0 failed). Production Vercel report: `artifacts/vercel-screenshots/report.json`.
 
 | Feature | Reference source | v2 cube(s) | Verified by |
@@ -29,5 +29,5 @@ All rows are implemented and covered by 496 Rust tests and 691 native CDP checks
 | AI station descriptions, Shazam recognition, Supabase auth, Capacitor, news scraping, client provider keys | old extras | removed by decision | audit docs |
 | Guide modal, settings, notifications, FPS overlay | `ProjectGuide.tsx`, `SettingsDialog.tsx` | `cube-guide.js`, `cube-dialogs.js`, `cube-notifications.js`, `cube-fps.js` | CDP/contract |
 | Responsive mobile/tablet/car layout | old mobile behaviour + requested | `cube-responsive.css`, `cube-car.css` | CDP 4 devices |
-| Event-driven reconnect on pause/end/error (buffering keeps playing), offline/online resume, auto-skip | old error/25 s skip behaviour improved | `cube-player.js`, `cube-player-queue.js`, transport | CDP pause/end recovery + tests |
+| Event-driven reconnect on pause/end/error and silent post-start stall (waiting/stalled), offline/online resume, auto-skip | old error/25 s skip behaviour improved; Vercel/proxy cut leaves audio frozen with waiting/stalled and no error | `cube-player.js`, `cube-player-transport.js`, `cube-player-queue.js` | CDP stall/pause/end recovery + tests |
 | Stream relay: SSRF-checked redirect hops, no gzip on live audio, HLS/playlist entries filtered | streaming reliability fix | `cube-relay-open.rs`, `cube-http.rs`, `cube-stream-url.rs`, `cube-radio-browser-parse.rs` | unit tests + live stream probes |

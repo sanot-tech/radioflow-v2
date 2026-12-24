@@ -141,11 +141,11 @@ RF_HOST=127.0.0.1 RF_PORT=8787 cargo run --release --bin radioflow-relay
 ```bash
 cargo fmt --all -- --check
 cargo clippy --offline --all-targets --all-features -- -D warnings
-cargo test --offline --all-targets        # 496 tests
+cargo test --offline --all-targets        # 497 tests
 cargo build --offline --features cdp --bin rf-cdp
 ./target/debug/rf-cdp --url http://127.0.0.1:8787 --out artifacts/screenshots
 ```
-Expected: 496 Rust tests pass; CDP prints `TOTAL checks=691 failed=0` for desktop,
+Expected: 497 Rust tests pass; CDP prints `TOTAL checks=692 failed=0` for desktop,
 tablet, mobile and car (local relay); screenshots and `report.json` update; guards verify
 passports, ≤100 lines, no timers and embedded files. See `aura.md`.
 
@@ -169,7 +169,9 @@ passports, ≤100 lines, no timers and embedded files. See `aura.md`.
 - Do not lowercase only in the UI: tag matching is normalized in the query law.
 - Do not add fake visualizer fallback or per-frame allocations.
 - Do not add JS timers; playback recovery is event-driven. A user Pause must stay
-  paused, while unexpected Pause/ended/error reconnect; normal buffering never reconnects.
+  paused, while unexpected Pause/ended/error reconnect. After `playing`, a
+  `waiting`/`stalled` event means the live connection silently died, so reconnect
+  the same station; ignore waiting/stalled during startup (phase `loading`).
 - Do not grow files past 100 lines; guards fail. Do not move the equalizer out of
   the Now Playing cube or let it open without a station.
 - Vercel Hobby functions (native Rust runtime included) have a 300 s invocation
@@ -189,9 +191,15 @@ passports, ≤100 lines, no timers and embedded files. See `aura.md`.
   artwork-backed stylized cards and player backdrop, Record & Download row, all
   Radio Browser genres/countries, signed image proxy, genre normalization/empty
   results fix, event-driven reconnect on pause/end/error + offline/online
-  resume + auto-skip, car/phone/tablet layouts, 691 CDP checks.
+  resume + auto-skip, car/phone/tablet layouts, 692 CDP checks.
 - **Streaming reliability fix** — the global gzip middleware was compressing
   `audio/mpeg` streams, which buffered frames and produced microgaps; audio/image/
   tone routes now bypass compression. Relay follows up to 5 SSRF-checked redirects.
   HLS/playlist catalogue entries are filtered out. Vercel production was moved to
   the native Rust runtime Beta (standalone server, Fluid compute, `fra1`).
+- 2026-12-24 — silent freeze fix: after ~2 minutes a live stream can be cut with
+  only `waiting`/`stalled` events (no `error`, `ended` is absent, time freezes at
+  readyState 2). Player now reconnects on waiting/stalled while already playing,
+  ignores startup buffering, and uses a play sequence token for AbortError races.
+  Verified with a local stalling server (repeated automatic recoveries) and a
+  desktop CDP `stallRecovered=true` check.

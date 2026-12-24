@@ -31,5 +31,5 @@
 - [x] 5. Mirror dock, scroll buttons, endless scroll, stylized cards/player backdrop.
 - [x] 6. Event-driven reconnect on pause/end/error (normal buffering never reconnects), offline/online resume, auto-skip, SSRF redirect hops, no audio compression, HLS filtering.
 - [x] 7. Optional AI gateway + local fallback; YouTube enhancer extension.
-- [x] 8. 496 Rust tests, 691 CDP checks (4 devices), 300+ guards, Vercel production on the native Rust runtime Beta (Fluid compute, `fra1`) + private VPS fallback.
+- [x] 8. 497 Rust tests, 692 CDP checks (4 devices), 300+ guards, Vercel production on the native Rust runtime Beta (Fluid compute, `fra1`) + private VPS fallback.
 - [x] 9. Public GitHub repository, compact professional README, refreshed screenshots, v0.3.0 tag.

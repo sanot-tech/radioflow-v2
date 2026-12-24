@@ -1,6 +1,13 @@
 # Changelog
 
 ## [Unreleased]
+### Fixed
+- Radio no longer freezes forever after a stream drops silently: when
+  `waiting`/`stalled` fires after playback has started, the player immediately
+  reconnects the same station; startup buffering is ignored until `playing`.
+  play() `AbortError` races are ignored only for stale attempts (sequence token)
+  and retried when current, so a reconnect can no longer leave phase stuck.
+
 ### Changed
 - Initial home feed now starts at a random rank inside the popular (clickcount)
   pool and fills a full 24+ station page even when HLS/playlist entries are
