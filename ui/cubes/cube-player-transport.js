@@ -8,15 +8,13 @@ export function errorText(el) {
 /** Bind audio element events to controller hooks; switching guards pause noise while changing src. */
 export function bindAudioEvents(el, hooks) {
   el.addEventListener('playing', hooks.onPlaying);
-  el.addEventListener('waiting', hooks.onStalled);
-  el.addEventListener('stalled', hooks.onStalled);
+  el.addEventListener('waiting', hooks.onWaiting);
   el.addEventListener('pause', hooks.onPause);
   el.addEventListener('ended', hooks.onEnded);
   el.addEventListener('error', hooks.onError);
   return () => {
     el.removeEventListener('playing', hooks.onPlaying);
-    el.removeEventListener('waiting', hooks.onStalled);
-    el.removeEventListener('stalled', hooks.onStalled);
+    el.removeEventListener('waiting', hooks.onWaiting);
     el.removeEventListener('pause', hooks.onPause);
     el.removeEventListener('ended', hooks.onEnded);
     el.removeEventListener('error', hooks.onError);

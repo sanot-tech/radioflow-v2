@@ -24,6 +24,7 @@ const PLAYER: &str = include_str!("../ui/cubes/cube-player.js");
 const PLAYER_UI: &str = include_str!("../ui/cubes/cube-player-ui.js");
 const PLAYER_QUEUE: &str = include_str!("../ui/cubes/cube-player-queue.js");
 const PLAYER_TRANSPORT: &str = include_str!("../ui/cubes/cube-player-transport.js");
+const PLAYER_WATCHDOG: &str = include_str!("../ui/cubes/cube-player-watchdog.js");
 const EQ_VIEW: &str = include_str!("../ui/cubes/cube-eq-view.js");
 const EQ_PANEL: &str = include_str!("../ui/cubes/cube-eq-panel.js");
 const SELECT: &str = include_str!("../ui/cubes/cube-select-dialogs.js");
@@ -173,13 +174,18 @@ t!(player_reconnect_on_pause_end_error, {
     }
 });
 t!(player_recovers_from_silent_stream_stall, {
-    assert!(PLAYER.contains("onStalled()"));
+    assert!(PLAYER.contains("onWaiting()"));
     assert!(PLAYER.contains("currentPhase === 'playing'"));
     assert!(PLAYER.contains("stream stalled"));
     assert!(PLAYER.contains("const seq = ++playSeq"));
     assert!(PLAYER.contains("if (seq !== playSeq) return"));
-    assert!(PLAYER_TRANSPORT.contains("addEventListener('waiting', hooks.onStalled)"));
-    assert!(PLAYER_TRANSPORT.contains("addEventListener('stalled', hooks.onStalled)"));
+    assert!(PLAYER.contains("createWatchdog(audio"));
+    assert!(PLAYER_TRANSPORT.contains("addEventListener('waiting', hooks.onWaiting)"));
+    assert!(!PLAYER_TRANSPORT.contains("'stalled'"));
+    assert!(PLAYER_WATCHDOG.contains("requestAnimationFrame(tick)"));
+    assert!(PLAYER_WATCHDOG.contains("cancelAnimationFrame(raf)"));
+    assert!(PLAYER_WATCHDOG.contains("el.currentTime !== lastTime"));
+    assert!(!PLAYER_WATCHDOG.contains("setTimeout"));
     assert!(!PLAYER.contains("stalls"));
 });
 t!(player_offline_online_resume, {

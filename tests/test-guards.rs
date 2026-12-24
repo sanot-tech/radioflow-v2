@@ -34,7 +34,14 @@ fn file_cube_guards_cover_300_plus_invariants() {
         let is_rs = rel.ends_with(".rs");
         let is_code = rel.ends_with(".rs") || rel.ends_with(".js") || rel.ends_with(".css") || rel.ends_with(".html");
         guards.push((format!("{rel}|passport-name"), text.contains("🧊 CUBE"), rel.clone()));
-        guards.push((format!("{rel}|passport-date"), text.contains("📅 DATE: 2026-12-21") || text.contains("2026-12-21"), rel.clone()));
+        let passport_date_ok = text.lines().any(|line| {
+            if !line.contains("📅") {
+                return false;
+            }
+            let bytes = line.as_bytes();
+            bytes.windows(10).any(|w| w[0..4].iter().all(u8::is_ascii_digit) && w[4] == b'-' && w[5..7].iter().all(u8::is_ascii_digit) && w[7] == b'-' && w[8..10].iter().all(u8::is_ascii_digit))
+        });
+        guards.push((format!("{rel}|passport-date"), passport_date_ok, rel.clone()));
         guards.push((format!("{rel}|passport-purpose"), text.contains("🎯"), rel.clone()));
         if is_code {
             guards.push((format!("{rel}|loc<=100"), lines <= 100, format!("{lines} lines")));

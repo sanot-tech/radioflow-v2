@@ -16,7 +16,7 @@
     const a = audio();
     out.stallRecovered = await new Promise((resolve) => {
       let done = false; const onPlay = () => { if (!done) { done = true; resolve(true); } };
-      a.addEventListener('playing', onPlay); a.dispatchEvent(new Event('stalled'));
+      a.addEventListener('playing', onPlay); a.dispatchEvent(new Event('waiting'));
       (async () => { for (let i = 0; i < 200 && !done; i += 1) await raf(); if (!done) { a.removeEventListener('playing', onPlay); resolve(false); } })();
     });
     await playing(160);

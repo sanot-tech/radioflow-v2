@@ -5,10 +5,11 @@ import { ensureAudioGraph } from './cube-audio-engine.js';
 import { streamUrl } from './cube-api.js';
 import { bindAudioEvents, errorText, armGestureResume } from './cube-player-transport.js';
 import { addRecent, pickNext } from './cube-player-queue.js';
+import { createWatchdog } from './cube-player-watchdog.js';
 
 const audio = () => document.getElementById('rf-audio');
 let switching = false; let currentPhase = 'idle'; let cancelGesture = null;
-let wantPlaying = false; let failures = 0; let offline = false; let playSeq = 0;
+let wantPlaying = false; let failures = 0; let offline = false; let playSeq = 0; let watchdog = null;
 const failed = new Set();
 function setPhase(phase, error = '') { currentPhase = phase; emit('rf:player', { phase, station: getState().currentStation, error }); }
 function handleError(message) { setPhase('error', message); emit('rf:toast', { message: `Radio error: ${message}`, kind: 'error' }); }
@@ -72,8 +73,8 @@ function step(direction) { const state = getState(); const list = state.queue.le
 function bindAudio() {
   const el = audio(); if (!el) return;
   bindAudioEvents(el, {
-    onPlaying() { failures = 0; switching = false; wantPlaying = true; dispatch({ wasPlaying: true }); setPhase('playing'); },
-    onStalled() { if (!switching && currentPhase === 'playing' && wantPlaying) onStreamFailure('stream stalled'); },
+    onPlaying() { failures = 0; switching = false; wantPlaying = true; dispatch({ wasPlaying: true }); setPhase('playing'); if (watchdog) watchdog.kick(); },
+    onWaiting() { if (!switching && currentPhase === 'playing' && wantPlaying) onStreamFailure('stream stalled'); },
     onPause() { if (switching || el.ended || currentPhase === 'error') return; if (!wantPlaying) { dispatch({ wasPlaying: false }); setPhase('paused'); return; } onStreamFailure('stream paused'); },
     onEnded() { if (switching) return; if (!wantPlaying) { dispatch({ wasPlaying: false }); setPhase('paused'); return; } onStreamFailure('stream ended'); },
     onError() { if ((switching && !el.src) || !getState().currentStation || !wantPlaying) return; onStreamFailure(errorText(el)); },
@@ -89,6 +90,7 @@ function restore() {
 }
 export function initPlayer() {
   bindAudio(); bindNetwork();
+  watchdog = createWatchdog(audio, () => wantPlaying && currentPhase === 'playing' && !switching && !document.hidden, () => onStreamFailure('stream stalled'));
   on('rf:play-station', (event) => { const d = event.detail || {}; if (d.station) selectStation(d.station, { queue: d.queue, autoplay: d.autoplay !== false }); });
   on('rf:player-toggle', toggle); on('rf:player-pause', pauseFromSystem); on('rf:player-play', playFromSystem);
   on('rf:player-prev', () => step(-1)); on('rf:player-next', () => step(1));
