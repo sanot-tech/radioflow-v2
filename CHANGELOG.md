@@ -2,11 +2,13 @@
 
 ## [Unreleased]
 ### Fixed
-- Radio no longer freezes forever after a stream drops silently: when
-  `waiting`/`stalled` fires after playback has started, the player immediately
-  reconnects the same station; startup buffering is ignored until `playing`.
-  play() `AbortError` races are ignored only for stale attempts (sequence token)
-  and retried when current, so a reconnect can no longer leave phase stuck.
+- Radio no longer freezes forever after a stream drops silently: `waiting` after
+  playback started reconnects the same station immediately; an rAF progress
+  watchdog (`cube-player-watchdog.js`) reconnects when `currentTime` stops
+  advancing without any event (Firefox behaviour), while healthy `stalled`
+  buffering events and startup buffering are ignored. play() `AbortError` races
+  are ignored only for stale attempts (sequence token) and retried when current,
+  so a reconnect can no longer leave phase stuck.
 
 ### Changed
 - Initial home feed now starts at a random rank inside the popular (clickcount)

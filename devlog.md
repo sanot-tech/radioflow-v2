@@ -170,8 +170,9 @@ passports, ≤100 lines, no timers and embedded files. See `aura.md`.
 - Do not add fake visualizer fallback or per-frame allocations.
 - Do not add JS timers; playback recovery is event-driven. A user Pause must stay
   paused, while unexpected Pause/ended/error reconnect. After `playing`, a
-  `waiting`/`stalled` event means the live connection silently died, so reconnect
-  the same station; ignore waiting/stalled during startup (phase `loading`).
+  `waiting` event reconnects the same station; ignore `stalled` (Firefox fires it
+  during healthy buffering) and ignore startup buffering (phase `loading`). The
+  rAF progress watchdog reconnects when currentTime freezes with no event.
 - Do not grow files past 100 lines; guards fail. Do not move the equalizer out of
   the Now Playing cube or let it open without a station.
 - Vercel Hobby functions (native Rust runtime included) have a 300 s invocation
@@ -197,9 +198,14 @@ passports, ≤100 lines, no timers and embedded files. See `aura.md`.
   tone routes now bypass compression. Relay follows up to 5 SSRF-checked redirects.
   HLS/playlist catalogue entries are filtered out. Vercel production was moved to
   the native Rust runtime Beta (standalone server, Fluid compute, `fra1`).
-- 2026-12-24 — silent freeze fix: after ~2 minutes a live stream can be cut with
-  only `waiting`/`stalled` events (no `error`, `ended` is absent, time freezes at
-  readyState 2). Player now reconnects on waiting/stalled while already playing,
-  ignores startup buffering, and uses a play sequence token for AbortError races.
-  Verified with a local stalling server (repeated automatic recoveries) and a
-  desktop CDP `stallRecovered=true` check.
+- 2026-12-24 — silent freeze fix: after ~2 minutes a live stream can be cut
+  without `error`/`ended`. Chrome emits `waiting`/`stalled` at the cutoff;
+  Firefox emits `stalled` even during healthy buffering and emits nothing at
+  freeze. Player now reconnects on `waiting` while playing (ignoring `stalled`
+  and startup buffering) and runs an rAF progress watchdog
+  (`cube-player-watchdog.js`) that reconnects when `currentTime` stops advancing
+  (Firefox caught after ~2.5 s of frozen time). play() AbortError is guarded by a
+  sequence token. Verified with local stalling-server probes in Chrome and
+  Firefox (repeated automatic recoveries, no false reconnect every 4 s in
+  Firefox), a desktop CDP `stallRecovered=true` check, and a live Vercel probe
+  where a stream cut at ~76 s resumed automatically.

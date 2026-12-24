@@ -113,8 +113,8 @@ Verified on 2026-12-21:
 | Rust test suite | **497 passed** across 19 test binaries |
 | Native CDP audit | **692 checks passed, 0 failed** on desktop 1440×900, tablet 820×1180, mobile 390×844, car 1024×600 |
 | File and architecture guards | **300+ invariants**: passports, dates, purpose, ≤100 lines, no timers, no panics/unsafe in production sources, embedded UI presence |
-| Playback recovery | Unexpected pause recovery, stream-end reconnect, silent stream-stall reconnect (waiting/stalled while playing), offline/online resume, failed-station auto-skip, 8-mode visualizer cycle, infinite scroll, mirror dock split at 49.7% scroll, Audio Center open and reload persistence |
-| Frontend weight | **50,029 B gzip** complete UI (old live React bundle: ~186,400 B gzip, ~3.7× heavier) |
+| Playback recovery | Unexpected pause recovery, stream-end reconnect, silent stream-stall reconnect (`waiting` while playing plus an rAF progress watchdog for browsers that emit no stop event, tested in Chrome and Firefox; `stalled` during healthy buffering is ignored), offline/online resume, failed-station auto-skip, 8-mode visualizer cycle, infinite scroll, mirror dock split at 49.7% scroll, Audio Center open and reload persistence |
+| Frontend weight | **50,470 B gzip** complete UI (old live React bundle: ~186,400 B gzip, ~3.7× heavier) |
 | Security checks | signed relay/image tokens, SSRF and redirect validation, audio/image content-type allowlists, size limits, server-only AI key |
 
 The Vercel production deployment (native Rust runtime) was verified with the same CDP runner (692/692 checks, 0 failed); results are stored in `artifacts/vercel-screenshots/`. The same binary is deployed to the private VPS fallback (screenshots in `artifacts/vps-screenshots/`).
