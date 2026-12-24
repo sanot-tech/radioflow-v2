@@ -8,7 +8,7 @@ import { addRecent, pickNext } from './cube-player-queue.js';
 
 const audio = () => document.getElementById('rf-audio');
 let switching = false; let currentPhase = 'idle'; let cancelGesture = null;
-let wantPlaying = false; let failures = 0; let offline = false;
+let wantPlaying = false; let failures = 0; let offline = false; let playSeq = 0;
 const failed = new Set();
 function setPhase(phase, error = '') { currentPhase = phase; emit('rf:player', { phase, station: getState().currentStation, error }); }
 function handleError(message) { setPhase('error', message); emit('rf:toast', { message: `Radio error: ${message}`, kind: 'error' }); }
@@ -16,11 +16,12 @@ function playCurrent() {
   const el = audio(); const station = getState().currentStation;
   if (!el || !station) { emit('rf:toast', { message: 'Choose a station first', kind: 'info' }); return; }
   ensureAudioGraph(el); setPhase('loading');
-  const promise = el.play();
+  const seq = ++playSeq; const promise = el.play();
   if (promise && typeof promise.catch === 'function') {
     promise.catch((err) => {
+      if (seq !== playSeq) return;
       if (err && err.name === 'NotAllowedError') { setPhase('paused'); if (!cancelGesture) cancelGesture = armGestureResume(() => { wantPlaying = true; playCurrent(); }); return; }
-      if (err && err.name === 'AbortError') return;
+      if (err && err.name === 'AbortError') { if (wantPlaying) queueMicrotask(() => { if (seq === playSeq && wantPlaying) playCurrent(); }); return; }
       onStreamFailure(err && err.message ? err.message : 'play failed');
     });
   }
@@ -72,6 +73,7 @@ function bindAudio() {
   const el = audio(); if (!el) return;
   bindAudioEvents(el, {
     onPlaying() { failures = 0; switching = false; wantPlaying = true; dispatch({ wasPlaying: true }); setPhase('playing'); },
+    onStalled() { if (!switching && currentPhase === 'playing' && wantPlaying) onStreamFailure('stream stalled'); },
     onPause() { if (switching || el.ended || currentPhase === 'error') return; if (!wantPlaying) { dispatch({ wasPlaying: false }); setPhase('paused'); return; } onStreamFailure('stream paused'); },
     onEnded() { if (switching) return; if (!wantPlaying) { dispatch({ wasPlaying: false }); setPhase('paused'); return; } onStreamFailure('stream ended'); },
     onError() { if ((switching && !el.src) || !getState().currentStation || !wantPlaying) return; onStreamFailure(errorText(el)); },

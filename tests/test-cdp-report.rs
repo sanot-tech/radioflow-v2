@@ -171,3 +171,7 @@ t!(desktop_infinite_scroll_loads_more, {
     assert_eq!(device("desktop")["extra"]["infiniteScrollLoaded"], true);
     assert!(device("desktop")["metrics"]["tiles"].as_u64().unwrap_or(0) >= 24);
 });
+
+t!(desktop_recovers_silent_stall, {
+    assert_eq!(device("desktop")["extra"]["stallRecovered"], true);
+});

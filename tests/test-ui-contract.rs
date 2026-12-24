@@ -172,13 +172,15 @@ t!(player_reconnect_on_pause_end_error, {
         assert!(PLAYER.contains(m), "missing {m}");
     }
 });
-t!(player_keeps_playing_through_buffering, {
-    assert!(!PLAYER.contains("onStalled"));
-    assert!(!PLAYER.contains("onWaiting"));
-    assert!(!PLAYER.contains("stream stalled"));
+t!(player_recovers_from_silent_stream_stall, {
+    assert!(PLAYER.contains("onStalled()"));
+    assert!(PLAYER.contains("currentPhase === 'playing'"));
+    assert!(PLAYER.contains("stream stalled"));
+    assert!(PLAYER.contains("const seq = ++playSeq"));
+    assert!(PLAYER.contains("if (seq !== playSeq) return"));
+    assert!(PLAYER_TRANSPORT.contains("addEventListener('waiting', hooks.onStalled)"));
+    assert!(PLAYER_TRANSPORT.contains("addEventListener('stalled', hooks.onStalled)"));
     assert!(!PLAYER.contains("stalls"));
-    assert!(!PLAYER_TRANSPORT.contains("addEventListener('waiting'"));
-    assert!(!PLAYER_TRANSPORT.contains("addEventListener('stalled'"));
 });
 t!(player_offline_online_resume, {
     assert!(PLAYER.contains("addEventListener('offline'"));

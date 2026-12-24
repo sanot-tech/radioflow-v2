@@ -14,6 +14,12 @@
   if (mode === 'desktop') {
     startTone(); await playing(); await raf();
     const a = audio();
+    out.stallRecovered = await new Promise((resolve) => {
+      let done = false; const onPlay = () => { if (!done) { done = true; resolve(true); } };
+      a.addEventListener('playing', onPlay); a.dispatchEvent(new Event('stalled'));
+      (async () => { for (let i = 0; i < 200 && !done; i += 1) await raf(); if (!done) { a.removeEventListener('playing', onPlay); resolve(false); } })();
+    });
+    await playing(160);
     out.pauseRecovered = await new Promise((resolve) => {
       let done = false; const onPlay = () => { if (!done) { done = true; resolve(true); } };
       a.addEventListener('playing', onPlay); a.pause();

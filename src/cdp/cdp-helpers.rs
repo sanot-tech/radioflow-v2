@@ -56,6 +56,7 @@ pub fn add_device_checks(result: &mut serde_json::Value, name: &str, extra: &ser
 pub fn add_desktop_checks(result: &mut serde_json::Value, extra: &serde_json::Value, center: &serde_json::Value, restored: &serde_json::Value) {
     add_check(result, "desktop audio graph built", extra.pointer("/audio/built").and_then(serde_json::Value::as_bool) == Some(true), "");
     add_check(result, "desktop station playing", text(extra, "playingPhase") == "Playing", text(extra, "playingPhase"));
+    add_check(result, "desktop recovers silent stream stall", bool_of(extra, "stallRecovered"), "");
     add_check(result, "desktop recovers unexpected pause", bool_of(extra, "pauseRecovered"), "");
     add_check(result, "desktop recovers stream end", bool_of(extra, "toneReconnected"), "");
     add_check(result, "desktop eight visualizer modes", bool_of(extra, "modeCycleOk"), "");
